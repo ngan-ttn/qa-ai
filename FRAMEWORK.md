@@ -211,24 +211,20 @@ Workflow definitions must not duplicate the internal capability logic owned by i
 The complete QA-AI repository may additionally contain:
 
 ```text
-docs/
-examples/
-datasets/
 scripts/
-output/
+workspace/
 ```
 
-These components support framework development and usage but are not mandatory runtime dependencies of the default Skill Pack.
+These components support operational usage but are not mandatory for reading skill/workflow contracts alone.
 
 Their responsibilities are:
 
 | Component | Responsibility |
 |---|---|
-| `docs/` | Framework architecture and project documentation |
-| `examples/` | Curated examples demonstrating expected framework usage |
-| `datasets/` | Evaluation, benchmark, and regression datasets |
-| `scripts/` | Validation, packaging, evaluation, export, and execution utilities |
-| `output/` | QA artifacts generated during actual framework usage |
+| `scripts/` | Validation, packaging, export, workspace, and execution utilities |
+| `workspace/` | Project/feature sources, canonical artifacts, exports, and execution evidence |
+
+Runtime artifacts belong under `workspace/` when project work is persisted.
 
 ### 2.3 Dependency Direction
 
@@ -279,8 +275,8 @@ skills/
 shared/
     → Which reusable QA knowledge and supporting assets are applied
 
-output/
-    → Which generated QA artifacts are retained
+workspace/
+    → Which project/feature QA artifacts are retained
 ```
 
 When information already has a clear owner, another component should reference that owner instead of duplicating the content.
@@ -1681,10 +1677,10 @@ Artifacts that are not part of the workflow should not be created merely to fill
 When QA-AI is executed in a repository environment that supports artifact persistence, generated deliverables should follow the applicable structure under:
 
 ```text
-output/
+workspace/projects/<project-id>/features/<feature-id>/
 ```
 
-Standalone artifacts and project-level packages should follow the output architecture defined by the repository.
+Standalone artifacts and project-level packages should follow the workspace architecture defined by the repository.
 
 When the AI runtime cannot directly write to the repository, it should still generate content that conforms to the same artifact contract so that it can be saved or exported without structural reinterpretation.
 
@@ -2071,15 +2067,15 @@ Workflow definitions are authoritative for:
 - Review stages.
 - Workflow outputs.
 
-### 17.4 Output
+### 17.4 Workspace Output
 
 ```text
-output/
+workspace/projects/<project-id>/features/<feature-id>/
 ```
 
-Provides the repository location for generated QA deliverables when artifact persistence is available.
+Provides the repository location for project/feature QA deliverables when artifact persistence is available.
 
-Output structure is governed by applicable repository standards and output conventions.
+Workspace structure is governed by `shared/standards/Workspace.md` and applicable output conventions.
 
 ### 17.5 Manifest
 

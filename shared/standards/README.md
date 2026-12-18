@@ -1,29 +1,19 @@
-# Standards
+# Shared Standards
 
-## Overview
-
-The `shared/standards/` directory contains the core standards that define how documentation, prompts, knowledge, roadmap progress, operational workspaces, artifact exports, test execution evidence, and AI-generated outputs are created and maintained across this repository.
-
-These standards establish a consistent foundation for contributors and AI assistants so repository artifacts follow shared conventions regardless of domain or purpose.
-
-This directory serves as the **single source of truth** for repository-wide standards.
+The `shared/standards/` directory contains the core standards that define how documentation, prompts, knowledge, operational workspaces, artifact exports, test execution evidence, and AI-generated outputs are created and maintained across this repository.
 
 ---
 
-## Objectives
+## Purpose
 
-The standards aim to:
+These standards exist to:
 
-- establish consistent conventions across the repository;
-- improve readability and maintainability;
-- encourage reusable documentation and prompts;
-- standardize AI-generated outputs;
-- define quality gates for reusable knowledge;
-- keep roadmap progress tied to validated repository state;
-- govern project workspace identity, provenance, lifecycle, revisions, dependencies, and freshness;
-- preserve canonical artifact semantics across operational exports;
-- govern execution run/result history, defect linkage, retest semantics, and count reconciliation;
-- support future expansion without introducing inconsistencies.
+- keep documentation and prompts consistent;
+- keep AI-generated outputs reviewable and maintainable;
+- keep knowledge articles structured and quality-gated;
+- keep workspace lifecycle and provenance explicit;
+- keep export and execution evidence auditable;
+- support reusable skills and workflows without redefining local conventions.
 
 ---
 
@@ -37,10 +27,10 @@ The standards aim to:
 | `Output.md` | Defines quality and formatting standards for AI-generated outputs. |
 | `Prompt.md` | Defines principles for reusable and maintainable prompts. |
 | `Knowledge-Article.md` | Defines structure, depth, quality gates, ownership, and freeze criteria for knowledge articles. |
-| `Roadmap-Progress.md` | Defines component status tracking, phase aggregation, roadmap synchronization, and the future automation contract. |
 | `Workspace.md` | Defines canonical project/feature workspace structure, source/artifact identity, revision preservation, lifecycle, dependency, provenance, and freshness rules. |
 | `Export.md` | Defines canonical-source preservation, normalized export models, XLSX/CSV rendering, provenance, freshness, profiles, and export-integrity validation. |
 | `Execution.md` | Defines execution runs/results, canonical statuses, lifecycle, provenance, blockers, defect linkage, retest history, current disposition, and summary reconciliation. |
+| `Change-Intelligence.md` | Defines change-set, impact, and incremental QA planning contracts for change-driven QA work. |
 
 ---
 
@@ -51,10 +41,7 @@ Before creating or modifying repository artifacts:
 1. identify the applicable standard or standards;
 2. review the corresponding document;
 3. follow the defined conventions and quality gates;
-4. update the relevant source-of-truth metadata when tracked component status changes;
-5. apply the standards consistently throughout the artifact.
-
-For roadmap-tracked work, file creation alone must not be interpreted as completion. The component must satisfy its defined quality gate before its progress status is promoted.
+4. apply the standards consistently throughout the artifact.
 
 Operational project artifacts under `workspace/` must additionally follow `Workspace.md`; lifecycle and freshness are separate dimensions and project artifact approval must not be inferred from AI generation/self-review.
 
@@ -73,7 +60,7 @@ All standards in this directory are based on:
 - **Reusability** — design rules that apply across domains and workflows.
 - **Maintainability** — keep standards easy to evolve intentionally.
 - **Scalability** — support repository growth without major restructuring.
-- **Traceability** — connect implementation state to the standards and progress records that govern it.
+- **Traceability** — connect implementation state to the standards that govern it.
 - **Quality before status** — do not promote an artifact or component merely because a physical file exists.
 
 ---
@@ -92,8 +79,7 @@ These standards are referenced by:
 - `workspace/`
 - `scripts/export/`
 - `scripts/execution/`
-- `docs/11-Roadmap.md`
-- `roadmap-status.json`
+- `scripts/change_intelligence/`
 
 ---
 
@@ -101,4 +87,4 @@ These standards are referenced by:
 
 Standards should be updated only when a repository-wide convention needs to be introduced, refined, or replaced.
 
-Changes must preserve consistency across existing artifacts wherever possible. Changes to roadmap tracking semantics require corresponding review of `roadmap-status.json`, `docs/11-Roadmap.md`, and any automation that consumes them. Changes to workspace lifecycle/provenance semantics require corresponding review of `workspace/`, `shared/schemas/`, and `scripts/workspace/`. Changes to export semantics require corresponding review of `shared/schemas/` and `scripts/export/`. Changes to execution semantics require corresponding review of `shared/schemas/`, `workspace/`, and `scripts/execution/`.
+Changes must preserve consistency across existing artifacts wherever possible. Changes to workspace lifecycle/provenance semantics require corresponding review of `workspace/`, `shared/schemas/`, and `scripts/workspace/`. Changes to export semantics require corresponding review of `shared/schemas/` and `scripts/export/`. Changes to execution semantics require corresponding review of `shared/schemas/`, `workspace/`, and `scripts/execution/`. Changes to change-intelligence semantics require corresponding review of `shared/schemas/` and `scripts/change_intelligence/`.

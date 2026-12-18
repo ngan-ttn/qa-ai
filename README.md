@@ -2,9 +2,9 @@
 
 > **A reusable, platform-independent AI framework for Software Quality Assurance**
 
-QA-AI is a structured framework for enabling AI systems to perform software Quality Assurance activities consistently using reusable QA knowledge, skills, workflows, standards, examples, evaluation assets, deterministic tooling, and platform adapters.
+QA-AI is a structured framework for enabling AI systems to perform software Quality Assurance activities consistently using reusable QA knowledge, skills, workflows, standards, and deterministic tooling.
 
-Instead of embedding QA behavior inside long platform-specific prompts, QA-AI separates reusable QA capabilities into maintainable framework components and keeps platform-specific integrations as thin consumers of the canonical core.
+Instead of embedding QA behavior inside long platform-specific prompts, QA-AI separates reusable QA capabilities into maintainable framework components that local AI runtimes consume directly from this repository.
 
 ---
 
@@ -21,10 +21,9 @@ Build a reusable QA framework where QA knowledge and capabilities remain indepen
 - Separate QA knowledge from platform-specific prompting.
 - Reduce duplicated prompt engineering.
 - Define reusable QA skills and workflows.
-- Provide controlled examples and evaluation datasets.
 - Support measurable QA output quality.
-- Provide deterministic validation, evaluation, export, and roadmap tooling.
-- Support multiple AI runtimes without redefining canonical QA behavior.
+- Provide deterministic validation, export, workspace, and execution tooling.
+- Support local AI runtimes without redefining canonical QA behavior.
 - Keep framework components maintainable, reviewable, and extensible.
 
 ---
@@ -59,12 +58,11 @@ Platform Integration
 | Knowledge | Provide reusable QA, testing, API, database, and domain knowledge. |
 | Skills | Define focused reusable QA capabilities with explicit input/output contracts. |
 | Workflows | Coordinate multiple QA capabilities into ordered processes. |
-| Examples | Demonstrate expected input-to-output transformations and traceability. |
-| Datasets | Provide controlled requirements, golden references, evaluation definitions, benchmarks, and fixture models. |
-| Scripts | Provide deterministic validation, knowledge, prompt, workflow, evaluation, export, utility, and roadmap automation. |
-| Platform Integration | Adapt the platform-independent framework for supported AI runtimes without redefining QA semantics. |
+| Scripts | Provide deterministic validation, export, workspace, and execution utilities. |
+| Workspace | Persist project/feature sources and generated QA artifacts. |
+| Platform Integration | Local runtimes open the repository root via `CLAUDE.md` / `.cursor/` without redefining QA semantics. |
 
-Detailed architecture is defined in `docs/01-Architecture.md`.
+Detailed architecture is defined in `FRAMEWORK.md`.
 
 ---
 
@@ -78,9 +76,7 @@ QA-AI/
 ├── VERSION
 ├── LICENSE
 ├── manifest.json
-├── roadmap-status.json
 │
-├── docs/
 ├── shared/
 │   ├── standards/
 │   ├── templates/
@@ -91,15 +87,11 @@ QA-AI/
 │
 ├── skills/
 ├── workflows/
-├── examples/
-├── datasets/
 ├── scripts/
-└── adapters/
+├── workspace/
+├── CLAUDE.md
+└── .cursor/
 ```
-
-### `docs/`
-
-Contains canonical framework architecture, concepts, design decisions, development guidance, usage guidance, versioning, contribution rules, and the implementation roadmap.
 
 ### `shared/`
 
@@ -145,70 +137,37 @@ workflows/
 └── regression-analysis/
 ```
 
-### `examples/`
-
-Contains representative input and expected-output examples for standalone QA capabilities and end-to-end artifact generation.
-
-### `datasets/`
-
-Contains controlled assets used to evaluate QA-AI behavior.
-
-```text
-datasets/
-├── requirements/
-├── golden-output/
-├── evaluation/
-├── benchmark/
-└── fixtures/
-```
-
-The dataset architecture distinguishes canonical definitions from runtime execution artifacts.
-
-```text
-Fixture Model → Fixture Instance
-Benchmark Definition → Benchmark Execution → Benchmark Record
-```
-
-Runtime instances and benchmark records are created only when actual execution requires them.
-
 ### `scripts/`
 
 Contains the frozen deterministic tooling baseline.
 
 ```text
 scripts/
-??? validation/           4
-??? knowledge/            3
-??? prompts/              2
-??? workflows/            3
-??? evaluation/           4
-??? export/               8
-??? utils/                3
-??? roadmap/              3
-??? workspace/            6
-??? execution/            6
-??? change_intelligence/  5
-??? release/              4
-                         ??
-                         51 scripts / 12 groups
+├── validation/
+├── knowledge/
+├── prompts/
+├── workflows/
+├── export/
+├── utils/
+├── workspace/
+├── execution/
+└── change_intelligence/
 ```
 
-These scripts validate repository contracts, knowledge/catalog state, workflow behavior, evaluation semantics, export/package behavior, metadata/output consistency, and roadmap synchronization.
+These scripts validate repository contracts and support export, workspace, execution, and change-intelligence checks.
 
-### `adapters/`
+### Runtime entrypoints
 
-Contains platform-specific integration packages that consume the canonical QA-AI core.
-
-Frozen Phase 13 baseline:
+Local AI runtimes open this repository directly and use root entrypoints:
 
 ```text
-adapters/
-├── chatgpt/
-├── claude/
-└── cursor/
+CLAUDE.md          → Claude Code project instructions
+.cursor/rules/     → Cursor always-on / task rules
+.cursor/commands/  → Cursor slash commands
+AGENTS.md          → optional GPT Codex instructions when present
 ```
 
-Adapters own platform-native loading, packaging, routing, and installation mechanics. They do not redefine skill behavior, workflow contracts, shared standards, knowledge content, or evaluation semantics.
+These files route to `skills/`, `workflows/`, and `shared/`. They do not redefine canonical QA semantics.
 
 ---
 
@@ -229,7 +188,7 @@ Adapters own platform-native loading, packaging, routing, and installation mecha
 | Benchmark Definition | A canonical definition of how a comparison should be performed. |
 | Adapter | A platform-native integration layer that consumes the canonical QA-AI core. |
 
-Detailed terminology is defined in `docs/02-Core-Concepts.md` and `shared/glossary/`.
+Detailed terminology is defined in `FRAMEWORK.md` and `shared/glossary/`.
 
 ---
 
@@ -279,21 +238,15 @@ Missing project information must remain explicit. QA-AI does not treat common pr
 
 ## Documentation
 
-Canonical framework documentation is maintained under `docs/`.
+Operational contracts live in:
 
 | Document | Purpose |
 |---|---|
-| `01-Architecture.md` | Framework and repository architecture |
-| `02-Core-Concepts.md` | Core framework terminology |
-| `03-Design-Decisions.md` | Architectural design rationale |
-| `04-Repository-Convention.md` | Repository conventions |
-| `05-Skill-Development-Guide.md` | Skill development guidance |
-| `06-Knowledge-Management.md` | Knowledge architecture and management |
-| `07-Versioning.md` | Versioning strategy |
-| `08-Workflow-Design.md` | Workflow design guidance |
-| `09-Contribution.md` | Contribution guidance |
-| `10-How-To-Use.md` | Framework usage guidance |
-| `11-Roadmap.md` | Canonical implementation roadmap |
+| `FRAMEWORK.md` | Framework operating model |
+| `CLAUDE.md` | Claude Code root instructions |
+| `.cursor/rules/` | Cursor root rules |
+| `skills/` / `workflows/` | Capability and orchestration contracts |
+| `shared/` | Standards, templates, checklists, knowledge |
 
 ---
 
@@ -305,18 +258,14 @@ Canonical framework documentation is maintained under `docs/`.
 git clone <repository-url>
 ```
 
-### 2. Read the core documentation
+### 2. Read the core contracts
 
 Recommended order:
 
 1. `README.md`
 2. `FRAMEWORK.md`
-3. `docs/01-Architecture.md`
-4. `docs/02-Core-Concepts.md`
-5. `docs/03-Design-Decisions.md`
-6. `docs/04-Repository-Convention.md`
-7. `docs/10-How-To-Use.md`
-8. `docs/11-Roadmap.md`
+3. `CLAUDE.md` or `.cursor/rules/`
+4. `skills/README.md` and `workflows/README.md`
 
 ### 3. Explore reusable QA behavior
 
@@ -324,16 +273,10 @@ Recommended order:
 shared/
 skills/
 workflows/
+workspace/
 ```
 
-### 4. Explore examples and evaluation assets
-
-```text
-examples/
-datasets/
-```
-
-### 5. Run deterministic validation
+### 4. Run operational validation
 
 Representative validation entry points include:
 
@@ -343,31 +286,23 @@ python scripts/validation/validate_metadata.py
 python scripts/validation/validate_links.py
 python scripts/validation/validate_outputs.py
 python scripts/knowledge/validate_catalog.py
-python scripts/roadmap/validate_progress.py
-python scripts/roadmap/update_roadmap.py --check
-```
-
-Platform adapter validation:
-
-```bash
-python adapters/validate_adapters.py
 ```
 
 ---
 
 ## Platform Integration
 
-Phase 13 provides a frozen baseline for three supported runtimes.
+Supported local runtimes open the QA-AI repository root and edit files in place.
 
 | Platform | Integration Model | Status |
 |---|---|---|
-| ChatGPT | Custom GPT Instructions + bounded generated Knowledge bundles | Frozen |
-| Claude | Claude Code repository-root `CLAUDE.md` + canonical repository references | Frozen |
-| Cursor | Repository-root `.cursor/rules/*.mdc` + `.cursor/commands/*.md` | Frozen |
+| Claude Code | Repository-root `CLAUDE.md` + canonical repository paths | Active |
+| Cursor | Repository-root `.cursor/rules/*.mdc` + `.cursor/commands/*.md` | Active |
+| GPT Codex | Repository-root `AGENTS.md` when present + canonical repository paths | Optional |
 
-Platform adapters may translate loading, packaging, routing, and invocation mechanics, but canonical QA behavior remains owned by the platform-independent core.
+ChatGPT Custom GPT Knowledge-upload packaging is not part of the current operating model.
 
-See `adapters/README.md` and `adapters/Integration-Contract.md` for the supported runtime topology and installation constraints.
+Canonical QA behavior remains owned by `FRAMEWORK.md`, `skills/`, `workflows/`, and `shared/`.
 
 ---
 
@@ -430,30 +365,23 @@ The implemented and quality-gated baseline currently covers **Phase 1 through Ph
 Current frozen baseline:
 
 ```text
-Latest Frozen Phase: Phase 13 — Platform Integration
-Canonical Skill Library: 11/11
-Knowledge Baseline: 181/181
-Canonical Scripts: 51 / 12 groups
-Platform Adapters: ChatGPT + Claude + Cursor (3/3 Frozen)
+Canonical Skill Library: 11
+Canonical Workflows: 3
+Knowledge Baseline: 181 articles
+Local runtimes: Claude Code + Cursor (+ optional GPT Codex via AGENTS.md)
 ```
-
-Machine-readable status is maintained in `roadmap-status.json`; the synchronized human-readable roadmap is `docs/11-Roadmap.md`.
 
 ---
 
-## Current and Future Scope
+## Current Scope
 
-Phase 1–13 is the implemented and quality-gated baseline.
+This repository is oriented to operational QA artifact generation.
 
-Future expansion is intentionally **not predefined by stale placeholders**. Any subsequent roadmap phase must be explicitly proposed, scoped, reviewed, and added to the canonical roadmap before implementation begins.
-
-A future capability or adapter should not be added merely because a platform or QA topic exists. New scope must demonstrate a distinct responsibility, avoid overlap with the 11-skill baseline, preserve framework contracts, and pass the applicable quality gates.
+Local AI runtimes open the repository root, follow `skills/` and `workflows/`, and persist deliverables under `workspace/`.
 
 ---
 
 ## Versioning
-
-QA-AI follows the versioning strategy defined in `docs/07-Versioning.md`.
 
 Repository-level version: `VERSION`  
 Release/change history: `CHANGELOG.md`
@@ -464,44 +392,25 @@ Release/change history: `CHANGELOG.md`
 
 Before modifying framework components, review:
 
-- `docs/04-Repository-Convention.md`
-- `docs/05-Skill-Development-Guide.md`
-- `docs/06-Knowledge-Management.md`
-- `docs/08-Workflow-Design.md`
-- `docs/09-Contribution.md`
+- `FRAMEWORK.md`
+- `skills/README.md`
+- `workflows/README.md`
+- `shared/standards/`
 
-Changes should preserve established ownership boundaries, source priority, artifact contracts, and adapter/core separation.
-
----
-
-## Roadmap
-
-The canonical implementation roadmap is maintained in `docs/11-Roadmap.md`.
-
-The roadmap defines:
-
-- completed and frozen implementation phases;
-- phase dependencies;
-- tracked component baselines;
-- phase exit/freeze criteria;
-- progress synchronization rules;
-- explicitly approved future expansion when such scope is added.
-
-`roadmap-status.json` is the machine-readable source of truth for tracked phase status.
+Changes should preserve established ownership boundaries, source priority, and artifact contracts.
 
 ---
 
 ## Project Status
 
-**Active Development — Stable Phase 1–13 Baseline**
+**Active — local-first operational baseline**
 
-```text
-Latest Frozen Phase: Phase 13 — Platform Integration
-Current State: Phase 1–13 implemented and quality-gated
-Next Phase: Not yet defined
-```
+Operational focus:
 
-Before any Phase 14 implementation, the new phase must first be defined and reviewed in the canonical roadmap.
+- canonical skills and workflows;
+- workspace persistence for project artifacts;
+- local runtime entrypoints (`CLAUDE.md`, `.cursor/`, optional `AGENTS.md`);
+- deterministic validation/export/execution tooling.
 
 ---
 
@@ -515,24 +424,18 @@ QA-AI is released under the MIT License. Repository licensing terms are defined 
 
 QA-AI provides a structured, reusable foundation for AI-assisted Software Quality Assurance.
 
-The frozen Phase 1–13 baseline combines:
-
 ```text
 QA Knowledge
     ↓
 Standards and Templates
     ↓
-11 Canonical Skills
+Canonical Skills
     ↓
-3 Canonical Workflows
+Canonical Workflows
     ↓
-Examples
+Workspace Artifacts
     ↓
-Datasets and Evaluation
-    ↓
-25 Deterministic Scripts
-    ↓
-ChatGPT + Claude + Cursor Adapters
+Deterministic Scripts
 ```
 
-The framework now has a quality-gated, multi-platform baseline. Any next roadmap phase should be defined from verified repository gaps rather than from outdated planned placeholders.
+Local AI runtimes open this repository and consume the canonical core directly.

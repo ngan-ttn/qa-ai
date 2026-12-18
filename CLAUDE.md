@@ -10,7 +10,6 @@ Use QA-AI as a platform-independent QA framework. Do not redefine canonical QA b
 - Shared standards: @shared/standards/README.md
 - Templates/checklists/prompt patterns: @shared/templates/README.md @shared/checklists/README.md @shared/prompt-patterns/README.md
 - Knowledge: @shared/knowledge/README.md
-- Evaluation: @datasets/README.md
 
 Load the specific owning skill/workflow and only the relevant shared/knowledge sources for the current task rather than reading the entire repository by default.
 

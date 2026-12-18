@@ -171,7 +171,7 @@ The skill may output logical data requirements instead of concrete values when a
 | `shared/knowledge/api/` | Payload/API constraints when relevant |
 | `shared/knowledge/database/` | Data types, integrity, relationships, persistence context |
 | `shared/knowledge/domain/` | Business entities, rules, and domain constraints |
-| `datasets/fixtures/` | Canonical fixture models when they are applicable inputs |
+| Project fixture models | Canonical fixture models when they are applicable project inputs |
 
 Fixture models define reusable structures; this skill does not automatically provision runtime fixture instances.
 

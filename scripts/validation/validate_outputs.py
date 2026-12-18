@@ -19,23 +19,13 @@ UNRESOLVED_MARKERS = re.compile(r"\b(TODO|TBD|FIXME)\b|YYYY-MM-DD", re.I)
 HEADING = re.compile(r"^#{1,6}\s+\S", re.M)
 TESTCASE_SECTION_PER_ITEM = re.compile(r"^#{2,6}\s+TC(?:-[A-Z0-9]+)+\b", re.M | re.I)
 
-# Table-oriented output contracts apply to current curated examples/golden references.
-# Historical runtime evidence under output/ or benchmark run records is intentionally
-# excluded from this representation check because it must remain immutable evidence.
+# Table-oriented output contracts apply to curated expected-output artifacts.
 CANONICAL_TABLE_HEADERS = {
     "Business-Rules.md": "| Rule ID | Rule Type | Business Rule | Conditions / Inputs | Expected Outcome / Constraint | Source Traceability | Dependencies | Status |",
     "Risk-Analysis.md": "| Risk ID | Area / Feature | Risk Description | Trigger / Cause | Impact | Likelihood | Severity / Exposure | Mitigation / QA Focus | Traceability | Status |",
     "Test-Scenarios.md": "| Scenario ID | Module / Feature | Scenario | Type | Preconditions / Conditions | Expected Behavior | Requirement / Rule Traceability | Risk Traceability | Priority |",
     "Test-Cases.md": "| Test Case ID | Module / Function | Scenario ID | Test Case Title | Preconditions / Setup | Test Steps | Test Data | Expected Result | Priority | Traceability |",
     "Regression-Analysis.md": "| Impact ID | Area / Module | Change Relationship | Regression Scope / Behavior to Revalidate | Impact Type | Evidence / Traceability | Priority | Existing Coverage Reference | Decision |",
-}
-
-GOLDEN_SUFFIX_HEADERS = {
-    "-Business-Rules.md": CANONICAL_TABLE_HEADERS["Business-Rules.md"],
-    "-Risk-Analysis.md": CANONICAL_TABLE_HEADERS["Risk-Analysis.md"],
-    "-Test-Scenarios.md": CANONICAL_TABLE_HEADERS["Test-Scenarios.md"],
-    "-Test-Cases.md": CANONICAL_TABLE_HEADERS["Test-Cases.md"],
-    "-Regression-Analysis.md": CANONICAL_TABLE_HEADERS["Regression-Analysis.md"],
 }
 
 REGRESSION_TIER_MARKERS = (
@@ -57,46 +47,22 @@ def canonical_header_for(path: Path) -> str | None:
     rel = relative_to_repo(path)
     if "/expected-output/" in f"/{rel}":
         return CANONICAL_TABLE_HEADERS.get(path.name)
-    if rel.startswith("datasets/golden-output/"):
-        for suffix, header in GOLDEN_SUFFIX_HEADERS.items():
-            if path.name.endswith(suffix):
-                return header
     return None
 
 
 def is_curated_testcase(path: Path) -> bool:
     rel = relative_to_repo(path)
-    return (
-        ("/expected-output/" in f"/{rel}" and path.name == "Test-Cases.md")
-        or (rel.startswith("datasets/golden-output/") and path.name.endswith("-Test-Cases.md"))
-    )
+    return "/expected-output/" in f"/{rel}" and path.name == "Test-Cases.md"
 
 
 def is_curated_regression(path: Path) -> bool:
     rel = relative_to_repo(path)
-    return (
-        ("/expected-output/" in f"/{rel}" and path.name == "Regression-Analysis.md")
-        or (rel.startswith("datasets/golden-output/") and path.name.endswith("-Regression-Analysis.md"))
-    )
+    return "/expected-output/" in f"/{rel}" and path.name == "Regression-Analysis.md"
 
 
 def is_curated_coverage_review(path: Path) -> bool:
     rel = relative_to_repo(path)
     return "/expected-output/" in f"/{rel}" and path.name == "Coverage-Review.md"
-
-
-def should_check_authoring_markers(path: Path) -> bool:
-    """Return whether unresolved authoring markers are defects for this artifact.
-
-    Generated ChatGPT Knowledge bundles are deterministic concatenations of canonical
-    framework sources. They intentionally preserve template authoring tokens such as
-    ``YYYY-MM-DD`` and ``TBD`` when those tokens are part of the source documentation,
-    so treating them as unresolved generated-output work produces false positives.
-    Curated expected outputs, golden outputs, and other generated deliverables remain
-    subject to the unresolved-marker check.
-    """
-    rel = relative_to_repo(path)
-    return not rel.startswith("output/chatgpt-knowledge/")
 
 
 def validate_testcase_contract(text: str) -> list[str]:
@@ -137,10 +103,9 @@ def validate_file(path: Path) -> list[str]:
     if path.suffix.lower() == ".md":
         if not HEADING.search(text):
             errors.append("Markdown artifact has no heading")
-        if should_check_authoring_markers(path):
-            hit = UNRESOLVED_MARKERS.search(text)
-            if hit:
-                errors.append(f"unresolved authoring marker: {hit.group(0)}")
+        hit = UNRESOLVED_MARKERS.search(text)
+        if hit:
+            errors.append(f"unresolved authoring marker: {hit.group(0)}")
 
         required_header = canonical_header_for(path)
         if required_header and required_header not in text:
@@ -157,12 +122,12 @@ def validate_file(path: Path) -> list[str]:
 
 def is_output_artifact(path: Path) -> bool:
     rel = relative_to_repo(path)
-    return "/expected-output/" in f"/{rel}" or rel.startswith("datasets/golden-output/") or rel.startswith("output/")
+    return "/expected-output/" in f"/{rel}" or "/artifacts/" in f"/{rel}"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paths", nargs="*", default=["examples", "datasets/golden-output", "output"])
+    parser.add_argument("paths", nargs="*", default=["workspace"])
     args = parser.parse_args()
     checked = 0
     issues = 0
