@@ -34,6 +34,29 @@ To preview the inbox with 2 local sample tickets:
 python .\poll.py --sample
 ```
 
+## Test report (theo dự án và FRS)
+
+Dashboard có hai tab: **Ticket chờ test** (inbox) và **Báo cáo test**.
+
+Tab **Báo cáo test** đi từ tổng quan xuống chi tiết:
+
+1. **Tất cả dự án:** số test case theo status (`PASS` / `FAIL` / `NOT RUN` / `PENDING`), donut tỷ lệ, bug theo priority (`Critical` / `High` / `Medium` / `Low`) và theo status (`Open` / `In Progress` / `Resolved` / `Closed`), bảng mỗi dự án một dòng.
+2. **Bấm một dự án** (hoặc chọn ở ô **Dự án**): các số liệu trên chuyển sang dự án đó, bảng liệt kê các FRS của dự án.
+3. **Bấm một FRS:** số liệu của FRS đó, file FRS nguồn, danh sách file test case, test case có bug, và test case `FAIL` chưa có `BUG ID`.
+
+Đường dẫn phía trên (Tất cả dự án › dự án › FRS) dùng để quay lại. Dự án và lựa chọn **Gồm file mẫu** được nhớ trong trình duyệt.
+
+Quy tắc dữ liệu:
+
+- Một dự án có nhiều FRS (mỗi FRS là một feature trong `workspace/projects/<project>/features/<feature>`). Một FRS có thể có nhiều file test case.
+- Nguồn: file Excel export, đọc sheet `Test Cases` (không cần Excel, không cần thêm thư viện). Dashboard quét `workspace/projects/*/features/*/exports/**/Test-Cases*.xlsx`. Tổng bug là số dòng có `BUG ID`, cùng quy tắc với sheet `Report Test Case`.
+- Mỗi FRS cộng dồn **tất cả** file `Test-Cases*.xlsx` của feature đó. Nếu cùng một Test Case ID xuất hiện ở nhiều file trong cùng FRS thì chỉ tính một lần (file sửa gần nhất được ưu tiên) và dashboard báo số dòng trùng.
+- File có chữ `sample`, `demo`, `example`, `template` trong tên không được tính vào dự án thật. Ô **Gồm file mẫu** thêm nhóm "Mẫu" (chỉ file `shared/templates/export/Test-Cases.example.xlsx`), kèm cảnh báo là chưa phải kết quả thật.
+- File chưa có cột `Status` vẫn được tính vào tổng số test case, phần status hiện là `Chưa ghi`. Giá trị lạ hoặc để trống được đếm riêng, không bị bỏ sót.
+- Cập nhật Status/BUG ID trong Excel rồi lưu, dashboard tự đọc lại sau tối đa 15 giây hoặc khi bấm **Làm mới**.
+
+API: `GET /api/overview?samples=1|0` (số liệu theo dự án và FRS), `GET /api/testcases?file=<id>` (chi tiết một file, chỉ nhận file nằm trong danh sách đã quét).
+
 ## Files to fill later
 
 Edit `.env` in this folder:
@@ -76,3 +99,7 @@ The scheduled task runs only while this Windows user is logged on, because the n
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\uninstall_task.ps1
 ```
+
+## Pending
+
+Các phần chưa làm (chờ thông tin / kết nối Jira, OpenProject): xem [PENDING.md](PENDING.md).

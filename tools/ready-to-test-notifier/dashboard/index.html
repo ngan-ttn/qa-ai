@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QC Ready to test</title>
+  <title>QC Dashboard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,46 +11,114 @@
     <header class="header">
       <div>
         <p class="eyebrow">QA-AI local dashboard</p>
-        <h1>Ready to test</h1>
-        <p class="subtitle">Hàng đợi ticket đang assign cho QC. Copy ID hoặc link rồi dán cho agent verify.</p>
+        <h1>QC Dashboard</h1>
       </div>
       <button type="button" id="refreshBtn" class="btn">Làm mới</button>
     </header>
 
-    <section class="stats" aria-label="Tóm tắt hàng đợi">
-      <article class="stat">
-        <p class="stat-label">Ticket đang chờ</p>
-        <p class="stat-value" id="ticketCount">0</p>
-      </article>
-      <article class="stat">
-        <p class="stat-label">Lần quét cuối</p>
-        <p class="stat-value small" id="scannedAt">Chưa có</p>
-      </article>
-      <article class="stat">
-        <p class="stat-label">Jira</p>
-        <p class="stat-value small" id="jiraStatus">Chưa điền credential</p>
-      </article>
-      <article class="stat">
-        <p class="stat-label">OpenProject</p>
-        <p class="stat-value small" id="opStatus">Chưa điền credential</p>
-      </article>
+    <nav class="tabs" role="tablist" aria-label="Màn hình">
+      <button type="button" class="tab" role="tab" data-tab="inbox" id="tabInbox">Ticket chờ test <span class="tab-badge" id="tabTicketCount">0</span></button>
+      <button type="button" class="tab" role="tab" data-tab="report" id="tabReport">Báo cáo test</button>
+    </nav>
+
+    <!-- Tab 1: ticket inbox -->
+    <section id="viewInbox" role="tabpanel" aria-labelledby="tabInbox">
+      <p class="hint">Ticket đang assign cho QC. Copy ID hoặc link rồi dán cho agent verify.</p>
+      <section class="stats" aria-label="Tóm tắt hàng đợi">
+        <article class="stat">
+          <p class="stat-label">Ticket đang chờ</p>
+          <p class="stat-value" id="ticketCount">0</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">Lần quét cuối</p>
+          <p class="stat-value small" id="scannedAt">Chưa có</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">Jira</p>
+          <p class="stat-value small" id="jiraStatus">Chưa điền credential</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">OpenProject</p>
+          <p class="stat-value small" id="opStatus">Chưa điền credential</p>
+        </article>
+      </section>
+
+      <p id="banner" class="banner" hidden></p>
+      <p id="copyStatus" class="copy-status" hidden></p>
+
+      <section class="panel">
+        <div id="emptyState" class="empty">
+          <p class="empty-title">Chưa có ticket Ready to test.</p>
+          <p>Khi job 5 phút tìm thấy ticket, danh sách sẽ hiện ở đây.</p>
+        </div>
+        <div class="ticket-list" id="ticketList" hidden></div>
+      </section>
     </section>
 
-    <p id="banner" class="banner" hidden></p>
-    <p id="copyStatus" class="copy-status" hidden></p>
+    <!-- Tab 2: test report by project and requirement (FRS) -->
+    <section id="viewReport" role="tabpanel" aria-labelledby="tabReport" hidden>
+      <section class="panel">
+        <div class="toolbar">
+          <nav class="crumbs" id="crumbs" aria-label="Vị trí"></nav>
+          <div class="controls">
+            <label class="picker">
+              <span>Dự án</span>
+              <select id="projectSelect" aria-label="Chọn dự án"></select>
+            </label>
+            <label class="check"><input type="checkbox" id="includeSamples"> Gồm file mẫu</label>
+          </div>
+        </div>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Inbox</h2>
-        <p>Mỗi ticket chỉ cần copy ID hoặc link. Không cần vào Jira/OpenProject để tự tìm.</p>
-      </div>
-      <div id="emptyState" class="empty">
-        <p>Chưa có ticket Ready to test.</p>
-        <p>Khi job 5 phút tìm thấy ticket, danh sách sẽ hiện ở đây.</p>
-      </div>
-      <div class="ticket-list" id="ticketList" hidden></div>
+        <p id="reportBanner" class="banner" hidden></p>
+
+        <div id="reportEmpty" class="empty" hidden>
+          <p class="empty-title">Chưa có dữ liệu test case.</p>
+          <p>Export test case ra Excel vào workspace/projects/&lt;project&gt;/features/&lt;feature&gt;/exports/.</p>
+        </div>
+
+        <div id="reportBody" hidden>
+          <div class="kpis" id="kpis"></div>
+
+          <div class="summary-grid">
+            <article class="card">
+              <h3>Tỷ lệ test case theo status</h3>
+              <div class="donut-wrap">
+                <svg id="donut" viewBox="0 0 42 42" role="img" aria-label="Tỷ lệ test case theo status"></svg>
+                <div class="legend vertical" id="donutLegend"></div>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Bug <span class="count-chip" id="bugTotal">0</span></h3>
+              <div id="bugSummary"></div>
+            </article>
+          </div>
+
+          <div class="list-head">
+            <h3 id="listTitle">Các dự án</h3>
+            <p class="muted" id="listHint"></p>
+          </div>
+          <div class="table-wrap">
+            <table class="report-table list-table" id="listTable">
+              <thead>
+                <tr>
+                  <th>Tên</th>
+                  <th class="num">Test case</th>
+                  <th class="bar-col">Tiến độ</th>
+                  <th class="num">PASS</th>
+                  <th class="num">FAIL</th>
+                  <th class="num">Bug</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <section class="card detail" id="detail" hidden></section>
+        </div>
+      </section>
     </section>
   </main>
   <script src="app.js"></script>
+  <script src="report.js"></script>
 </body>
 </html>

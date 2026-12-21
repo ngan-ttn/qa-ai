@@ -5,11 +5,14 @@ import argparse
 import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
+
+import testcase_report
 
 DASHBOARD_DIR = Path(__file__).resolve().parent
 TOOL_DIR = DASHBOARD_DIR.parent
 INBOX_PATH = TOOL_DIR / "state" / "inbox.json"
+REPO_ROOT = TOOL_DIR.parents[1]
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 
@@ -41,14 +44,72 @@ def read_inbox() -> dict:
     return data
 
 
+def read_overview(include_samples: bool) -> dict:
+    return testcase_report.overview(testcase_report.discover(REPO_ROOT), include_samples)
+
+
+def read_testcases(selected_id: str | None) -> dict:
+    items = testcase_report.discover(REPO_ROOT)
+    workbooks = []
+    for item in items:
+        try:
+            summary = testcase_report.summarize(item["path"])
+            error = summary.get("error")
+            total, has_execution = summary["total"], summary["has_execution"]
+        except Exception as exc:  # unreadable or locked workbook
+            error, total, has_execution = f"Không đọc được file: {exc}", 0, False
+        workbooks.append({
+            "id": item["id"], "label": item["label"], "sample": item["sample"],
+            "total": total, "has_execution": has_execution, "error": error,
+        })
+    ids = [w["id"] for w in workbooks]
+    chosen = selected_id if selected_id in ids else (ids[0] if ids else None)
+    payload = {"workbooks": workbooks, "selected": chosen, "summary": None}
+    if chosen:
+        item = next(i for i in items if i["id"] == chosen)
+        try:
+            payload["summary"] = testcase_report.public(testcase_report.summarize(item["path"]))
+        except Exception as exc:
+            payload["summary"] = {"error": f"Không đọc được file: {exc}"}
+        payload["sample"] = item["sample"]
+    return payload
+
+
 class DashboardHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(DASHBOARD_DIR), **kwargs)
+
+    def end_headers(self) -> None:
+        # Local tool: always revalidate so edited CSS/JS show up without a hard refresh.
+        if not any(h.lower().startswith(b"cache-control") for h in getattr(self, "_headers_buffer", [])):
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
 
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
         if path == "/api/inbox":
             payload = json.dumps(read_inbox(), ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        if path == "/api/overview":
+            query = parse_qs(urlparse(self.path).query)
+            include = (query.get("samples") or ["1"])[0] != "0"
+            payload = json.dumps(read_overview(include), ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        if path == "/api/testcases":
+            query = parse_qs(urlparse(self.path).query)
+            payload = json.dumps(read_testcases((query.get("file") or [None])[0]), ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Cache-Control", "no-store")

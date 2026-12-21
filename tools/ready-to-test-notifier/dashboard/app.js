@@ -125,6 +125,7 @@ async function loadInbox() {
   const data = await response.json();
   const tickets = Array.isArray(data.tickets) ? data.tickets : [];
   ticketCountEl.textContent = String(tickets.length);
+  document.getElementById("tabTicketCount").textContent = String(tickets.length);
   scannedAtEl.textContent = formatTime(data.scanned_at);
   jiraStatusEl.textContent = connectionLabel(data.connections?.jira);
   opStatusEl.textContent = connectionLabel(data.connections?.openproject);
@@ -153,3 +154,21 @@ loadInbox().catch((error) => {
 setInterval(() => {
   loadInbox().catch(() => {});
 }, 15000);
+
+// Tabs: ticket inbox / test report
+const TAB_KEY = "qc-dashboard-tab";
+
+function showTab(name) {
+  const tab = name === "report" ? "report" : "inbox";
+  document.getElementById("viewInbox").hidden = tab !== "inbox";
+  document.getElementById("viewReport").hidden = tab !== "report";
+  document.querySelectorAll(".tab").forEach((button) => {
+    const active = button.dataset.tab === tab;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  localStorage.setItem(TAB_KEY, tab);
+}
+
+document.querySelectorAll(".tab").forEach((button) => button.addEventListener("click", () => showTab(button.dataset.tab)));
+showTab(localStorage.getItem(TAB_KEY));
