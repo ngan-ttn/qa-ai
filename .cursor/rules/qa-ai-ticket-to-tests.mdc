@@ -12,3 +12,4 @@ When the user provides a Jira/OpenProject/other ticket link or key:
 3. **Bug / Defect** → Path B → `workflows/bug-verification` (PASS/FAIL/Reproduced/Not reproduced/Blocked branches + comment).
 4. Prefer `/from-ticket` as the router; `/verify-bug` when already verifying a bug; `/log-bug` when filing a newly observed defect; `/from-ticket-generate-tests` for Task Path A only.
 5. Do not invent missing ticket/project behavior or verification evidence.
+6. For logging or verifying bugs, also follow the conventions in `.agent/rules/bug-ticket-conventions.md` (comment title/scenario table/evidence per scenario, PASS/FAIL status transition, bug fields).

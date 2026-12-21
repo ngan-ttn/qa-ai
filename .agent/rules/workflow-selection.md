@@ -12,7 +12,7 @@
 ## Boundaries
 
 - `ticket-intake` owns intake and type routing only. Path A delegates to `testcase-generation`; Path B delegates to `bug-verification`.
-- `bug-verification` owns verification mode, outcome branching, evidence comment, and recommended next actions. It does not auto-change ticket status unless the user asks.
+- `bug-verification` owns verification mode, per-scenario status, outcome branching, the evidence comment, and the `retest-fix` PASS/FAIL status transition (see `bug-ticket-conventions.md`). It does not change resolution, assignee, or priority unless the user asks, and it does not transition status for `confirm-bug` or `Blocked`.
 - `bug-logging` owns drafting, reviewing, and filing a new defect. It does not verify an existing ticket or invent evidence, expected results, severity, or tracker fields.
 - `testcase-generation` does not own coverage review, regression impact, or execution.
 - `testcase-quality-review` does not generate or modify tests; it produces coverage findings only.

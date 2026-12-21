@@ -21,6 +21,8 @@ Conditional:
 10. `ticket-to-tests.md` — points to `workflows/ticket-intake` (Task→`testcase-generation`, existing Bug→`bug-verification`, new defect→`bug-logging`)
 11. `incremental-regeneration.md` — revision-aware `Regenerate` with a prior canonical baseline
 12. `workspace-lifecycle.md` — project/feature workspace, approval, freshness, execution evidence
+13. `bug-ticket-conventions.md` — logging a new bug (title, fields, priority/layer/platform/labels) and verification comments (title color, scenario table, evidence per scenario, PASS/FAIL status transition)
+14. `export-conventions.md` — exporting scenarios/test cases/coverage/regression to XLSX/CSV (canonical source, columns, allowed Status / Bug Priority / Bug Status values)
 
 ## Ownership
 

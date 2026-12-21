@@ -12,6 +12,7 @@ Verify or retest a Bug/Defect like normal QC through `workflows/bug-verification
    - follow bug steps;
    - compare observed vs expected;
    - capture screenshot and/or video evidence.
-7. Classify one outcome (`PASS`/`FAIL`/`Blocked` or `Reproduced`/`Not reproduced`/`Blocked`).
-8. For PASS/FAIL (and Reproduced/Not reproduced): post a ticket comment including scenarios executed, data used, expected vs observed, and image/video evidence.
-9. Do **not** invent evidence or root cause. Do **not** change status unless the user asks.
+7. Give each scenario a status (`PASS`/`FAIL`/`Blocked`). For `retest-fix`: all scenarios `PASS` → ticket `PASS`; any `FAIL` → ticket `FAIL`. For `confirm-bug`: `Reproduced`/`Not reproduced`/`Blocked`.
+8. Post a ticket comment titled `[QC verification - Status PASS]` (green) or `[QC verification - Status FAIL]` (red), with environment/build, data used, and a scenario table `STT | Scenario | Evidence | Status`. Put each scenario's own image/video/file evidence inside that row's Evidence cell (no separate evidence section; one row = one scenario = its own evidence).
+9. `retest-fix` only: after commenting, move the ticket to the project's PASS status (PASS) or `Fail`/`Re-Open` status (FAIL), using a status the tracker actually offers; if unclear, ask once and do not guess. No transition for `confirm-bug` or `Blocked`.
+10. Do **not** invent evidence or root cause. Do **not** change resolution, assignee, or priority unless the user asks.

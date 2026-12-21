@@ -10,7 +10,7 @@ The `bug-verification` workflow defines how a QC verifier works a Bug/Defect tic
 4. compare observed behavior with expected behavior;
 5. for `PASS` / `FAIL` (and equivalent confirm outcomes), comment on the ticket with evidence (image and/or video) and the scenarios actually performed to mark verification done.
 
-It owns hands-on verification orchestration, evidence capture, outcome branching, and ticket commenting. It does not invent evidence, invent root cause, change code, or auto-transition ticket status unless the user explicitly asks.
+It owns hands-on verification orchestration, evidence capture, outcome branching, ticket commenting, and the retest-fix PASS/FAIL status transition. It does not invent evidence, invent root cause, or change code, and it does not change resolution, assignee, or priority unless the user explicitly asks.
 
 ---
 
@@ -158,51 +158,65 @@ If access, build, data, or unclear steps prevent execution, stop as `Blocked`.
 
 ### Step 6: Classify Outcome
 
-Assign exactly one outcome for the active mode, based on system observation vs expected.
+Assign a **status to each executed scenario** (`PASS` / `FAIL` / `Blocked`) from system observation vs expected, then derive the ticket outcome.
+
+#### `retest-fix` ticket status rule
+
+| Scenario results | Ticket status |
+|---|---|
+| Every scenario `PASS` | `PASS` |
+| At least one scenario `FAIL` | `FAIL` (even if the other scenarios passed) |
+| No `FAIL`, but at least one scenario `Blocked` | `Blocked` (do not claim `PASS`) |
+
+#### `confirm-bug`
+
+Assign `Reproduced` / `Not reproduced` / `Blocked` from the observation. The per-scenario `PASS` / `FAIL` aggregation above applies to `retest-fix` only.
 
 ### Step 7: Comment with Evidence and Scenarios
 
-For **`PASS` / `FAIL` / `Reproduced` / `Not reproduced`**, post a structured ticket comment that includes:
+For **`PASS` / `FAIL` / `Reproduced` / `Not reproduced`**, post a structured ticket comment made of:
 
-1. **Outcome** (`PASS` / `FAIL` / `Reproduced` / `Not reproduced`)
-2. **Mode** + environment/build/system
-3. **Verifier** / runtime
-4. **Scenarios executed** (checklist of what was run to verify this bug)
-5. **Data used** (summary of inputs entered)
-6. **Observed vs expected**
-7. **Evidence**: attached/linked images and/or video (required for PASS/FAIL whenever capture is possible; if capture failed, state why and keep textual observation)
-8. **Recommended next handling** (do not auto-change status unless user asks)
+1. **Title line** `[QC verification - Status <Outcome>]`
+   - `PASS` → status text in **green**;
+   - `FAIL` → status text in **red**;
+   - apply color with the tracker's supported rich-text/color markup; if the tracker cannot render color, keep the plain `Status PASS` / `Status FAIL` text and note it;
+   - color is defined for `PASS` / `FAIL` only. For `Reproduced` / `Not reproduced` use the plain outcome text.
+2. **Context**: mode, environment/build/system, verifier/runtime, data used.
+3. **Scenario table** with one row per scenario actually executed:
+
+   | Column | Content |
+   |---|---|
+   | `STT` | Sequential number |
+   | `Scenario` | What was run, including the key steps and the expected result checked |
+   | `Evidence` | The evidence of **that scenario only**, placed **inside this cell** (not in a separate section): image embedded inline, video/file as an attached link. Several items per cell are allowed. Required whenever capture is possible; if capture failed, write the reason in the cell and keep the textual observation |
+   | `Status` | `PASS` / `FAIL` / `Blocked` for that scenario (`Reproduced` / `Not reproduced` for `confirm-bug`) |
+
+   Evidence rules:
+   - one row = one scenario = its own evidence; never share one screenshot/video across scenarios unless it genuinely shows both, and then reference it in each row;
+   - name each file so it maps to its row (for example `S1-...png`, `S2-...png`);
+   - the failing scenario's evidence must show the observed (actual) result;
+   - do not add a global evidence list outside the table.
+
+4. **Notes / blockers**, and for `FAIL` the observed vs expected of the failing scenario(s).
+5. **Recommended next handling** (see Step 8/9).
 
 For **`Blocked`**, comment blockers and missing access/info; evidence optional.
 
 #### Comment skeleton
 
 ```text
-[Bug verification]
-Outcome: PASS | FAIL | Reproduced | Not reproduced | Blocked
+[QC verification - Status PASS]        <- PASS in green
+[QC verification - Status FAIL]        <- FAIL in red
+
 Mode: retest-fix | confirm-bug
 Environment/Build: ...
 System: ...
+Data used: ...
 
-Scenarios executed:
-1. ...
-2. ...
-
-Data used:
-- ...
-
-Steps performed:
-1. ...
-2. ...
-
-Expected:
-- ...
-
-Observed:
-- ...
-
-Evidence:
-- screenshot/video: ...
+| STT | Scenario | Evidence | Status |
+|---|---|---|---|
+| 1 | ... | [image of scenario 1] [video of scenario 1] [file] | PASS |
+| 2 | ... | [image of scenario 2] | FAIL |
 
 Notes / blockers:
 - ...
@@ -210,37 +224,50 @@ Notes / blockers:
 
 ### Step 8: Branch Next Actions
 
-#### `retest-fix` + `PASS`
+#### `retest-fix` + `PASS` (all scenarios `PASS`)
 
-- Comment with scenarios + image/video evidence.
-- Recommend verify-done / ready to close per project process.
-- Do not auto-close unless the user asks.
+- Comment with the scenario table and evidence.
+- Move the ticket to the project's PASS / verified status (see Step 9).
 
-#### `retest-fix` + `FAIL`
+#### `retest-fix` + `FAIL` (at least one scenario `FAIL`)
 
-- Comment with scenarios + image/video evidence of the failure.
-- Recommend keep open / reopen / return to dev with evidence.
+- Comment with the scenario table and evidence of the failing scenario(s).
+- Move the ticket to `Fail` or `Re-Open`, whichever the project uses (see Step 9).
 - Do not invent root cause.
 
 #### `confirm-bug` + `Reproduced`
 
-- Comment with scenarios + evidence showing the defect.
-- Recommend actionable for triage/dev.
+- Comment with the scenario table and evidence showing the defect.
+- Recommend actionable for triage/dev. No status change unless the user asks.
 
 #### `confirm-bug` + `Not reproduced`
 
-- Comment with scenarios + evidence of actual behavior.
-- Ask reporter for missing environment/data/timing; do not silently invalidate.
+- Comment with the scenario table and evidence of actual behavior.
+- Ask reporter for missing environment/data/timing; do not silently invalidate. No status change unless the user asks.
 
 #### Any mode + `Blocked`
 
-- Comment blockers only; do not claim PASS/FAIL.
+- Comment blockers only; do not claim PASS/FAIL. No status change.
 
 ### Step 9: Ticket Update Policy
 
 Always (when authorized/tool-available): post the verification comment and attach/link evidence.
 
-Only when the user explicitly requests: change status, resolution, assignee, or severity/priority.
+**Status transition for `retest-fix`** (authorized by this workflow):
+
+| Ticket status | Transition |
+|---|---|
+| `PASS` | Move the ticket to the project's PASS / verified status |
+| `FAIL` | Move the ticket to the project's `Fail` or `Re-Open` status, depending on the project |
+
+Rules:
+
+- Resolve the target status from the transitions the tracker actually offers for that ticket/project. Do not invent a status name.
+- If the PASS or Fail/Re-Open target is missing or ambiguous, do not guess: keep the comment, ask once which status to use, and report it as pending.
+- Post the comment first, then transition. If the transition fails, report the tool blocker and leave the comment in place.
+- `confirm-bug` outcomes and `Blocked` do not trigger a transition unless the user explicitly asks.
+
+Only when the user explicitly requests: change resolution, assignee, or severity/priority.
 
 If comment/attachment fails, keep local evidence files and report the tool blocker.
 
@@ -250,7 +277,7 @@ If comment/attachment fails, keep local evidence files and report the tool block
 
 | Skill / capability | Purpose |
 |---|---|
-| `bug-report-reviewer` | Optional report-quality gate before execution |
+| `skills/bug-report-reviewer` | Optional report-quality gate before execution |
 | QC/runtime execution (browser, app, device, computer-use) | Open system, enter data, run steps, capture evidence |
 | Ticket tool (Jira/OpenProject/etc.) | Fetch ticket, comment, attach evidence |
 
@@ -297,7 +324,8 @@ The workflow is complete when:
 - for `PASS` / `FAIL` / `Reproduced` / `Not reproduced`:
   - scenarios executed are listed;
   - expected vs observed is stated;
-  - image and/or video evidence is attached/linked, or inability to capture is explicitly explained;
+  - each scenario row carries its own image/video/file evidence in the `Evidence` cell, or its inability to capture is explicitly explained in that cell;
   - a structured ticket comment was posted, or posting failure is explicit;
 - no fabricated screenshots/videos/outcomes/root cause were introduced;
-- no unauthorized status/assignee/resolution change was made.
+- the `retest-fix` PASS/FAIL transition was applied (or its blocker/pending decision is explicit);
+- no unauthorized assignee/resolution/priority change was made.
