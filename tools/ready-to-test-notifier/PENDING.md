@@ -55,8 +55,8 @@ Liên quan: `tools/ready-to-test-notifier/` (job nhắc + dashboard), `workflows
 
 ### 4.1 Job nhắc Ready to test
 
-1. Toast cho một ticket mới chạy qua `pythonw` (chuyển ticket mới sang Ready to Test và assign cho QC).
-2. Toast khi khóa màn hình, và mỗi ticket chỉ báo 1 lần.
+1. Toast cho một ticket mới chạy qua `pythonw`: đã kiểm tra thật với KAN-3 (toast hiện "Ready to test: KAN-3", lần quét sau `new=0`, không báo lại). Xong.
+2. Còn lại: toast khi khóa màn hình.
 3. Kiểm tra bộ lọc OpenProject trên instance thật (nếu dùng).
 4. Bỏ cảnh báo thiếu credential trên dashboard sau khi cả hai tracker kết nối (hiện Jira đã ổn).
 
