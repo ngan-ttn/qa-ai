@@ -157,13 +157,14 @@ VIDEO_EXT = (".mp4", ".webm", ".mov", ".m4v")
 def media_node(name: str) -> dict:
     media_id = MEDIA.get(name) or f"<media id of {name} - resolved when sent>"
     attrs: dict[str, Any] = {"type": "file", "id": media_id, "collection": ""}
-    layout = "center"
+    single: dict[str, Any] = {"layout": "center"}
     if name.lower().endswith(VIDEO_EXT):
-        # videos get the wide layout and a 16:9 frame so the player is not a small box
-        layout = "wide"
+        # videos fill the container width (100%) with a 16:9 frame; the wide layout breaks out of
+        # lists and table cells and gets cropped by the page sidebar
+        single.update({"width": 100, "widthType": "percentage"})
         attrs.update({"width": 1280, "height": 720})
     return {
-        "type": "mediaSingle", "attrs": {"layout": layout},
+        "type": "mediaSingle", "attrs": single,
         "content": [{"type": "media", "attrs": attrs}],
     }
 

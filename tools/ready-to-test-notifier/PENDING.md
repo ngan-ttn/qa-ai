@@ -14,7 +14,7 @@ Liên quan: `tools/ready-to-test-notifier/` (job nhắc + dashboard), `workflows
 - Status `Ready to Test` đã xác nhận trên project `KAN`; job quét tìm thấy `KAN-1` và dashboard hiển thị đúng.
 - `tools/jira-client/jira.py` đã làm và kiểm tra thật trên KAN: đọc (`whoami`, `project`, `get`, `search`, `transitions`) và ghi (tạo Bug, đính kèm ảnh, comment bảng, chuyển status). Ticket test: `KAN-4` (Bug, đã qua Reopened rồi Done, 2 comment verify, 7 file đính kèm; có thể xóa).
 - Task Windows `QA-AI Ready to Test Notifier` đã cài, chạy mỗi 5 phút bằng `pythonw.exe` (không nháy console); log ở `state/poll.log`. Kiểm tra nhanh bằng `status_task.ps1`.
-- Ảnh nhúng trực tiếp trong mô tả và comment Jira (`![alt](attachment:file)`), có lệnh `edit-comment`. Video nhúng được trong mô tả và comment (bố cục rộng, khung 16:9); mp4 AV1 không có preview, nên dùng mp4 H.264.
+- Ảnh nhúng trực tiếp trong mô tả và comment Jira (`![alt](attachment:file)`), có lệnh `edit-comment`. Video nhúng được trong mô tả và comment (rộng 100% khung chứa, khung 16:9); mp4 AV1 không có preview, nên dùng mp4 H.264.
 
 ## 1. Kết quả đọc Jira project KAN (2026-12-21, chỉ đọc)
 
