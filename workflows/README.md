@@ -8,6 +8,9 @@ A workflow defines how QA capabilities are sequenced, how artifacts move between
 
 Examples of workflows include:
 
+- Ticket intake and type-based routing
+- Bug verification with PASS/FAIL/Blocked branching
+- Bug logging of a newly observed defect to Jira or OpenProject
 - Requirement-based testcase generation
 - Testcase quality review
 - Regression impact analysis
@@ -256,6 +259,9 @@ Current workflows:
 
 | Workflow | Purpose |
 |---|---|
+| `ticket-intake` | Ingest a ticket link/key and route by type to test design or bug verification |
+| `bug-verification` | Verify/retest a bug, branch on PASS/FAIL/Reproduced/Not reproduced/Blocked, comment evidence |
+| `bug-logging` | Draft, review, and file a newly observed defect on Jira or OpenProject |
 | `testcase-generation` | Transform requirement information into structured test scenarios and test cases |
 | `testcase-quality-review` | Evaluate completeness, consistency, and traceability of structured test cases |
 | `regression-analysis` | Analyze regression impact and determine regression scope from validated QA artifacts |

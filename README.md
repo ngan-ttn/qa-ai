@@ -90,8 +90,11 @@ QA-AI/
 ├── scripts/
 ├── workspace/
 ├── CLAUDE.md
-└── .cursor/
+├── .cursor/
+└── .agent/
 ```
+
+`.agent/` is a portable snapshot (`rules/`, `skills/`, `workflows/`, `shared/`) for reuse in other AI runtimes or projects. Root `skills/`, `workflows/`, and `shared/` remain the canonical source of truth in this repository.
 
 ### `shared/`
 
@@ -132,10 +135,15 @@ Contains the canonical multi-step QA workflows.
 
 ```text
 workflows/
+├── ticket-intake/
+├── bug-verification/
+├── bug-logging/
 ├── testcase-generation/
 ├── testcase-quality-review/
 └── regression-analysis/
 ```
+
+Current baseline: **6 workflows**.
 
 ### `scripts/`
 
@@ -168,6 +176,8 @@ AGENTS.md          → optional GPT Codex instructions when present
 ```
 
 These files route to `skills/`, `workflows/`, and `shared/`. They do not redefine canonical QA semantics.
+
+For a portable pack that can be copied into another project, use `.agent/` (see `.agent/README.md`).
 
 ---
 

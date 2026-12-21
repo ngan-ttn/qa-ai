@@ -1,0 +1,50 @@
+# Canonical Output Discipline
+
+Canonical templates under `shared/templates/` are mandatory contracts, not optional examples.
+
+## Coverage Review
+
+Apply `coverage-status.md` for sufficiency semantics (`Covered`, `Weakly Covered`, `Gap`, `Blocked`).
+
+## Test Cases
+
+Follow `shared/templates/TestCase.md`:
+
+- executable `TC-*` inventory is **one** canonical Markdown table under `## Test Cases`;
+- do not render section-per-testcase blocks such as `### TC-*`;
+- do not use separate per-testcase steps tables;
+- ordered steps stay inside the `Test Steps` cell using numbered text separated by `<br>`;
+- clarification-dependent / Blocked items without an authoritative oracle must not become executable `TC-*` rows.
+
+## Business Rules and Scenarios
+
+- Business rule inventory follows `shared/templates/Business-Rule.md` table columns.
+- Scenario inventory follows `shared/templates/Scenario.md` table columns.
+- Do not replace the canonical inventory table with section-per-item rendering.
+
+## Regression Analysis
+
+Follow `shared/templates/Regression.md` and distinguish:
+
+1. `Minimum / Release-Gate Regression`
+2. `Recommended Regression`
+3. `Full Changed-Feature Verification`
+
+Do not choose scope tiers by target percentages or fixed testcase counts.
+When both Minimum and Recommended are present, Recommended must be a justified superset of Minimum.
+Selected scenario/testcase IDs in any tier must exist in the supplied coverage artifacts.
+
+## Markdown Table Integrity
+
+Before delivery, validate every Markdown table in the artifact:
+
+- header row, separator row, and every data row MUST contain the same number of cells;
+- every column boundary MUST be represented by a pipe character; never concatenate adjacent column labels into one header cell;
+- use the exact canonical column names and order required by the owning template;
+- the separator row MUST contain one valid separator cell per header cell;
+- ordered steps may use HTML line breaks inside a cell, but MUST NOT create nested tables or extra inventory rows;
+- if a table is malformed, correct it before delivery; do not treat a malformed table as acceptable because meaning can be inferred.
+
+## Count Reconciliation
+
+Every reported total, subtotal, percentage, ID range, coverage count, and regression-tier count must reconcile with actual unique generated/referenced IDs before delivery. A canonical-format or aggregate-count mismatch is a validation failure.

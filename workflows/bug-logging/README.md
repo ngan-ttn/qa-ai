@@ -1,0 +1,263 @@
+# Bug Logging Workflow
+
+## Purpose
+
+The `bug-logging` workflow defines how QC logs a newly observed defect:
+
+1. record the observed failure, steps, data, expected result, and evidence;
+2. draft one bug report from that observation;
+3. review the draft for completeness and reproducibility;
+4. create one Bug/Defect ticket on Jira or OpenProject when the tracker is available and creation is authorized.
+
+It owns new-defect orchestration, report drafting, the review gate, and tracker creation. It does not invent evidence, invent expected behavior, invent root cause, verify an existing ticket, or change an existing ticket's status.
+
+---
+
+## When To Use
+
+Use this workflow when:
+
+- QC observed a new failure and wants it logged on Jira or OpenProject;
+- a failed check during testing needs a new defect ticket;
+- a local bug-report draft should be reviewed and then filed.
+
+Do not use this workflow when:
+
+- an existing Bug/Defect must be confirmed or retested (`workflows/bug-verification`);
+- the ticket is a Task/Story/Feature needing test design (`workflows/ticket-intake` Path A);
+- only report-quality review is requested with no filing intent (`skills/bug-report-reviewer` alone).
+
+A failed retest of an existing bug stays on that ticket through `bug-verification`. Open a new defect with this workflow only when the user asks to log a separate issue.
+
+---
+
+## Input
+
+### Required Input
+
+- An observed failure, or a draft description that includes actual behavior and the steps that produced it.
+
+### Optional Input
+
+- Target tracker: `jira` or `openproject`;
+- project/key or OpenProject project identifier;
+- environment/build, module, screen, account/role, and test data;
+- expected result grounded in a requirement, acceptance criterion, business rule, test case, or accepted design;
+- screenshots, video, logs, or other evidence already captured;
+- related requirement, scenario, or test-case IDs;
+- layer (`FE` / `BE`) and platform (`WEB` / `MB`) when already known;
+- existing tracker labels, when the project or tool already defines them;
+- authorization to create the tracker ticket and attach evidence;
+- existing defect references used to check duplication.
+
+If the tracker tool or credentials are unavailable, continue through the local draft and review, then stop at `Draft`.
+
+---
+
+## Workflow Flow
+
+```text
+Observed failure / draft notes
+        ↓
+Capture observation and evidence
+        ↓
+Draft one bug report
+        ↓
+bug-report-reviewer
+        ↓
+Blocking findings? ── yes ──► Blocked (do not create ticket)
+        ↓ no
+Tracker available and create authorized?
+        ├─ yes ──► create one Jira or OpenProject Bug/Defect + attach evidence ──► Logged
+        └─ no  ──► keep local draft ──► Draft
+```
+
+---
+
+## Workflow Steps
+
+### Step 1: Capture the Observation
+
+Record only what was observed or supplied:
+
+| Item | Rule |
+|---|---|
+| Affected function | From the observation |
+| Environment / build | From the run or user; leave unknown if absent |
+| Module and screen | From the observation or user; do not invent a screen name |
+| Preconditions and data | Exact values used; do not invent business-valid data |
+| Steps | Ordered steps that produced the failure |
+| Actual result | Observable behavior |
+| Expected result | Only from a supplied requirement, rule, AC, test case, or accepted design; otherwise mark it as needing confirmation |
+| Evidence | Screenshots, video, or files actually captured; if capture failed, say why |
+
+Do not add root cause or affected-user counts that were not supplied.
+
+Then classify the ticket fields required by `shared/templates/Bug-Report.md`:
+
+| Field | Rule |
+|---|---|
+| Reporter | Always `Ngan Nguyen` |
+| Priority | Assign exactly one of `Critical`, `High`, `Medium`, `Low` from the observed impact, and record the reason |
+| Layer | `FE` or `BE` from the observed failure location |
+| Platform | `WEB` or `MB` from the platform actually used |
+| Labels | Apply only labels that already exist on the project or tracker; leave empty when none match |
+
+If layer, platform, or priority cannot be judged from the observation, ask once. Do not invent those values.
+
+### Step 2: Check Supplied Duplicate References
+
+If the user or project context supplies existing defect keys, compare the new observation with those references.
+
+- Note a possible duplicate only when a supplied reference describes the same observable failure.
+- Do not search-invent a duplicate, and do not declare two defects duplicates without that evidence.
+- If a supplied reference is the same issue, stop and recommend updating that ticket instead of creating another one.
+
+### Step 3: Draft the Bug Ticket
+
+Write one defect using the canonical ticket structure in `shared/templates/Bug-Report.md`.
+
+#### Title
+
+```text
+[môi trường][module - screen] - Defect Summary
+```
+
+- `môi trường` is the supplied environment name, for example a build or test environment label.
+- `module - screen` is the supplied module and screen.
+- `Defect Summary` is the concise observed failure.
+- Do not invent environment, module, or screen. If a title segment is missing, ask once or keep the draft `Blocked`/`Draft` rather than filing an incomplete title.
+
+#### Body
+
+```text
+## Environment
+- Build: ...
+- Browser: ...
+
+## Preconditions
+- ...
+
+## Steps to Reproduce
+1. ...
+2. ...
+3. ...
+
+## Actual Result
+... [observed failure]
+Evidence: screenshot / video / file
+
+## Expected Result
+... [specific expected behavior from the requirement or test case]
+```
+
+Rules for this body:
+
+- Environment records the supplied build and browser, plus other supplied environment facts when present.
+- Preconditions list the setup actually used.
+- Steps are the minimum ordered reproduction steps.
+- Actual Result describes the observed failure and points to the attached image, video, or file evidence.
+- Expected Result states the specific expected behavior from the requirement or test case. Do not write a vague expected result.
+- Keep one defect per ticket. Put unconfirmed expectations and missing evidence outside Actual Result.
+- Include the ticket fields Reporter, Priority, Layer, Platform, and Labels from this workflow and the canonical template.
+
+### Step 4: Review the Draft
+
+Execute `skills/bug-report-reviewer` against the draft. Apply `shared/checklists/Bug-Report.md` as the review criteria.
+
+- Blocking findings stay visible.
+- Do not rewrite facts to make the report look stronger.
+- Confirm that Priority is one of `Critical`, `High`, `Medium`, `Low` and that the reason matches the observed impact.
+- Confirm Reporter is `Ngan Nguyen`, Layer is `FE` or `BE`, and Platform is `WEB` or `MB`.
+- Do not assign severity unless the user or project definition supplies it.
+- If any blocking finding remains, outcome is `Blocked`. Do not create a tracker ticket.
+
+### Step 5: Resolve the Tracker
+
+Choose exactly one target:
+
+- `jira` when the user names Jira;
+- `openproject` when the user names OpenProject;
+- ask once when both are possible and the user did not choose.
+
+Do not create the same defect on both trackers.
+
+### Step 6: Create the Ticket or Keep the Draft
+
+Create the ticket only when all of these are true:
+
+- review outcome has no blocking finding;
+- the user authorized filing;
+- the selected tracker tool and credentials are available;
+- the target project is known.
+
+File the reviewed ticket with the title, ticket fields, and body from Step 3. Set Reporter to `Ngan Nguyen`. Set Priority, Layer, and Platform on the matching tracker fields when those fields exist; otherwise keep them in the ticket body. Apply only labels that already exist on the tracker. Use the project issue type for Bug/Defect when that type is known from the tracker. Do not invent custom fields, workflow statuses, components, or extra assignees.
+
+Attach the image, video, or file evidence to Actual Result when the tracker accepts it. If attachment fails, keep the local files and record the tool error on the draft.
+
+If the tracker, project, or authorization is missing, keep the local report and set outcome `Draft`.
+
+### Step 7: Record the Logging Result
+
+Assign exactly one outcome:
+
+| Outcome | Meaning |
+|---|---|
+| `Logged` | One tracker ticket was created; key and URL are recorded |
+| `Draft` | The ticket draft passed review, or is ready aside from tracker access, but no ticket was created |
+| `Blocked` | Observation or review is not sufficient to file |
+
+For `Logged`, return the tracker, issue key, URL, summary, and evidence links. Optionally record the external key with `scripts/execution/link_defect.py` only when an existing execution run and a `BUG-*` id are already in scope. Do not create an execution run just to store the link.
+
+---
+
+## Required Skills
+
+| Skill | Purpose |
+|---|---|
+| `skills/bug-report-reviewer` | Review the draft for completeness, reproducibility, evidence, and actionability before filing |
+
+Ticket creation uses the available Jira or OpenProject tool. It is not a QA-AI skill.
+
+---
+
+## Required Resources
+
+| Resource | Purpose |
+|---|---|
+| `shared/templates/Bug-Report.md` | Canonical bug-ticket title and body |
+| `shared/checklists/Bug-Report.md` | Review criteria |
+| `shared/knowledge/qa/Defect-Reporting.md` | Reporting boundaries |
+| `shared/knowledge/qa/Defect-Severity-and-Priority.md` | Keep priority as urgency; use the project scale `Critical` / `High` / `Medium` / `Low` |
+| `skills/bug-report-reviewer` | Pre-file review gate |
+| Tracker tool (Jira or OpenProject) | Create the issue and attach evidence when available |
+
+---
+
+## Output
+
+- Bug ticket draft with the project title `[môi trường][module - screen] - Defect Summary`, ticket fields, and the Step 3 body
+- Structured Bug Report Review
+- Exactly one outcome: `Logged`, `Draft`, or `Blocked`
+- For `Logged`: tracker name, issue key, URL, title, reporter, priority, layer, platform, labels, and evidence attachment result
+- For `Draft` or `Blocked`: the missing tracker access or blocking findings
+
+---
+
+## Validation
+
+The workflow is complete when:
+
+- one defect was drafted from supplied observation;
+- the ticket title follows `[môi trường][module - screen] - Defect Summary`, or a missing title segment is explicit;
+- the ticket body contains Environment, Preconditions, Steps to Reproduce, Actual Result with evidence, and Expected Result;
+- Reporter is `Ngan Nguyen`;
+- Priority is exactly one of `Critical`, `High`, `Medium`, `Low`, with a reason grounded in the observed impact;
+- Layer is `FE` or `BE`, and Platform is `WEB` or `MB`, or the missing classification was asked and left explicit;
+- Labels are either existing tracker labels or explicitly empty;
+- `bug-report-reviewer` ran, or the reason it could not run is explicit;
+- exactly one outcome was recorded;
+- `Logged` includes one tracker key and URL, and evidence attachment success or failure is stated;
+- `Draft` explains why no ticket was created;
+- `Blocked` lists the blocking gaps and confirms no ticket was created;
+- no evidence, expected result, root cause, severity, duplicate, custom field, extra assignee, or new label name was invented.

@@ -1,0 +1,23 @@
+# Workflow Selection
+
+| Goal | Workflow |
+|---|---|
+| Ticket link/key → route by type | `workflows/ticket-intake` |
+| Bug confirm/retest → PASS/FAIL/Blocked branches + comment | `workflows/bug-verification` |
+| New observed defect → draft, review, file on Jira or OpenProject | `workflows/bug-logging` |
+| Requirement already local → analyze → scenarios → test cases | `workflows/testcase-generation` |
+| Existing scenarios/test cases → completeness / consistency / traceability review | `workflows/testcase-quality-review` |
+| Authoritative change + baseline → regression scope tiers | `workflows/regression-analysis` |
+
+## Boundaries
+
+- `ticket-intake` owns intake and type routing only. Path A delegates to `testcase-generation`; Path B delegates to `bug-verification`.
+- `bug-verification` owns verification mode, outcome branching, evidence comment, and recommended next actions. It does not auto-change ticket status unless the user asks.
+- `bug-logging` owns drafting, reviewing, and filing a new defect. It does not verify an existing ticket or invent evidence, expected results, severity, or tracker fields.
+- `testcase-generation` does not own coverage review, regression impact, or execution.
+- `testcase-quality-review` does not generate or modify tests; it produces coverage findings only.
+- `regression-analysis` does not generate tests, execute regression, or approve releases.
+- Change Intelligence (when used) plans incremental QA actions (`Reuse` / `Review` / `Regenerate` / `Revalidate` / `Re-execute` / `Blocked`). It does not replace `regression-impact`, does not generate artifacts, and does not approve or execute tests.
+- Preserve workflow stage order. Downstream stages consume validated upstream artifacts rather than reinterpreting the raw source independently.
+- Valid existing upstream artifacts should be reused instead of regenerated when they remain applicable.
+- If regression scope cannot establish an authoritative change delta or sufficient baseline, stop short of a confirmed regression conclusion and surface the gap.

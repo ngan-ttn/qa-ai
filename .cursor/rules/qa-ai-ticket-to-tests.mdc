@@ -1,0 +1,14 @@
+---
+description: Route ticket links through ticket-intake; bugs through bug-verification
+alwaysApply: false
+---
+
+# QA-AI Ticket Routing
+
+When the user provides a Jira/OpenProject/other ticket link or key:
+
+1. Read and follow `workflows/ticket-intake/README.md`.
+2. **Task / Story / Feature / Improvement** → Path A → `workflows/testcase-generation`.
+3. **Bug / Defect** → Path B → `workflows/bug-verification` (PASS/FAIL/Reproduced/Not reproduced/Blocked branches + comment).
+4. Prefer `/from-ticket` as the router; `/verify-bug` when already verifying a bug; `/log-bug` when filing a newly observed defect; `/from-ticket-generate-tests` for Task Path A only.
+5. Do not invent missing ticket/project behavior or verification evidence.

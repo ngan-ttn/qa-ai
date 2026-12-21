@@ -18,7 +18,7 @@ Each template provides a standardized document structure that can be adapted to 
 | `Scenario.md` | Define high-level test scenarios covering functional and business behaviors. | Hybrid + scenario inventory table |
 | `TestCase.md` | Create detailed and executable test cases for validation. | Hybrid + executable testcase table |
 | `Regression.md` | Define regression impact and revalidation scope after change. | Hybrid + regression-impact table |
-| `Bug-Report.md` | Record software defects using a consistent reporting structure. | Section-based |
+| `Bug-Report.md` | Log a defect ticket with the canonical title and body structure. | Section-based |
 | `Knowledge-Article.md` | Structure reusable knowledge articles. | Section-based |
 
 ---

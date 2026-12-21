@@ -1,0 +1,41 @@
+Ingest a **Task / Story / Feature** ticket then generate QA analysis and tests through the canonical QA-AI testcase-generation workflow.
+
+## Goal
+
+Task-type ticket (Jira / OpenProject / pasted issue) → workspace source → analyze → business rules → scenarios → test cases.
+
+For mixed routing by ticket type (Task vs Bug), prefer `/from-ticket` → `workflows/ticket-intake`.
+
+Do **not** use this command for Bug verification (use `/from-ticket` Path B). Do **not** use `workflows/regression-analysis` unless the user explicitly asks for regression impact on an existing suite.
+
+## Steps
+
+1. Identify the ticket source:
+   - Jira via Atlassian MCP when available; or
+   - OpenProject via the configured tool/export; or
+   - user-pasted ticket content when no tool is connected.
+2. If Atlassian/OpenProject tools are unavailable, stop the tool-ingest portion, say so, and continue only from pasted/authoritative content the user provides.
+3. Initialize or reuse a feature workspace under `workspace/projects/<project-id>/features/<feature-id>/` with `scripts/workspace/init_workspace.py` when needed.
+4. Persist the ticket body as a source file under `source/requirements/` (or `source/supporting/` if not authoritative alone) and register it with `scripts/workspace/register_source.py`.
+5. Read `workflows/testcase-generation/README.md` and execute skills in order:
+   - `skills/requirement-analyzer`
+   - `skills/business-rule-extractor`
+   - `skills/scenario-generator`
+   - `skills/testcase-generator`
+6. Write canonical artifacts under `artifacts/`:
+   - `Requirement-Analysis.md`
+   - `Business-Rules.md`
+   - `Test-Scenarios.md`
+   - `Test-Cases.md`
+7. Register generated artifacts with `scripts/workspace/register_artifact.py` and preserve dependency links (source → analysis → rules → scenarios → cases).
+8. Treat the registered ticket/source as the oracle. Do not invent missing project behavior, thresholds, UI copy, APIs, or post-conditions.
+9. Keep clarification-dependent / Blocked behavior outside executable `TC-*` rows.
+10. Follow `shared/templates/TestCase.md`: one canonical Markdown table under `## Test Cases`; no section-per-testcase blocks.
+11. Reconcile all reported ID/count totals with actual unique rows before delivery.
+12. Run applicable validators (`validate_workspace`, `validate_outputs`, `validate_markdown_tables`) when artifacts are written.
+
+## User inputs to collect if missing
+
+- project-id / feature-id (or confirm creating them)
+- ticket key/URL, or pasted ticket text
+- whether the ticket alone is authoritative, or supporting docs also apply
