@@ -4,8 +4,12 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,8 +20,12 @@ if str(EXPORT_DIR) not in sys.path:
 from parse_testcases import parse as parse_testcases
 from parse_coverage import parse as parse_coverage
 from parse_regression import parse as parse_regression
+from parse_scenarios import parse as parse_scenarios
 
-PARSERS = {"test-cases": parse_testcases, "coverage-review": parse_coverage, "regression-analysis": parse_regression}
+PARSERS = {"test-scenarios": parse_scenarios, "test-cases": parse_testcases, "coverage-review": parse_coverage, "regression-analysis": parse_regression}
+
+SC_HEADERS = ["Scenario ID", "Module / Feature", "Scenario", "Type", "Preconditions / Conditions", "Expected Behavior", "Requirement / Rule Traceability", "Risk Traceability", "Priority"]
+SC_KEYS = ["scenario_id", "module_feature", "scenario", "type", "preconditions_conditions", "expected_behavior", "requirement_rule_traceability", "risk_traceability", "priority"]
 
 TC_HEADERS = ["Test Case ID", "Module / Function", "Scenario ID", "Test Case Title", "Preconditions / Setup", "Test Steps", "Test Data", "Expected Result", "Priority", "Traceability"]
 TC_KEYS = ["test_case_id", "module_function", "scenario_id", "title", "preconditions_setup", "steps", "test_data", "expected_result", "priority", "traceability"]
@@ -37,6 +45,9 @@ REGRESSION_HEADERS = ["Impact ID", "Area / Module", "Change Relationship", "Regr
 REGRESSION_KEYS = ["impact_id", "area_module", "change_relationship", "behavior_to_revalidate", "impact_type", "evidence_traceability", "priority", "existing_coverage_reference", "decision"]
 
 COLUMN_WIDTHS = {
+    "Scenario ID": 16, "Module / Feature": 24, "Scenario": 44, "Type": 22,
+    "Preconditions / Conditions": 44, "Expected Behavior": 55,
+    "Requirement / Rule Traceability": 38, "Risk Traceability": 20,
     "Test Case ID": 16, "Module / Function": 24, "Scenario ID": 18, "Test Case Title": 36,
     "Preconditions / Setup": 40, "Test Steps": 55, "Test Data": 36, "Expected Result": 55,
     "Priority": 14, "Traceability": 34, "Status": 16, "BUG ID": 16,
@@ -61,10 +72,14 @@ def git_revision() -> str:
         return "unknown"
 
 
+BR_RE = re.compile(r"\s*<br\s*/?>\s*", re.I)
+
+
 def _string(value: object) -> str:
     if isinstance(value, list):
         return "\n".join(str(x) for x in value)
-    return "" if value is None else str(value)
+    # Markdown <br> inside any cell is a presentation line break; render it as a real one.
+    return "" if value is None else BR_RE.sub("\n", str(value))
 
 
 def _record_rows(records: list[dict[str, object]], keys: list[str]) -> list[list[str]]:
@@ -73,6 +88,8 @@ def _record_rows(records: list[dict[str, object]], keys: list[str]) -> list[list
 
 def _rows(model: dict[str, object]) -> tuple[list[str], list[list[str]], str]:
     kind = model["artifact_type"]
+    if kind == "test-scenarios":
+        return SC_HEADERS, _record_rows(model["records"], SC_KEYS), "Test Scenarios"
     if kind == "test-cases":
         return TC_HEADERS, _record_rows(model["records"], TC_KEYS), "Test Cases"
     if kind == "coverage-review":
@@ -248,7 +265,11 @@ def _pie(ws, title: str, first: int, last: int, colors: list[str], anchor: str) 
     chart.dataLabels = DataLabelList()
     chart.dataLabels.showPercent = True
     chart.dataLabels.showVal = False
-    chart.dataLabels.showCatName = True
+    # Legend already names each slice; label only the percentage and hide it for empty slices
+    # so zero-value labels do not pile up on top of each other.
+    chart.dataLabels.showCatName = False
+    chart.dataLabels.numFmt = "0%;;;"
+    chart.dataLabels.dLblPos = "bestFit"
     chart.dataLabels.showSerName = False
     chart.dataLabels.showLeaderLines = True
     chart.width = 15
@@ -349,6 +370,19 @@ def _add_status_validation(ws, record_count: int) -> None:
     ws.add_data_validation(bug_status_list)
 
 
+def _fix_chart_numfmt(path: Path) -> None:
+    """openpyxl omits sourceLinked on data-label number formats; set it explicitly so Excel honours the format."""
+    with tempfile.TemporaryDirectory() as tmp:
+        fixed = Path(tmp) / path.name
+        with zipfile.ZipFile(path) as src, zipfile.ZipFile(fixed, "w", zipfile.ZIP_DEFLATED) as dst:
+            for item in src.infolist():
+                data = src.read(item.filename)
+                if item.filename.startswith("xl/charts/chart"):
+                    data = data.replace(b'<numFmt formatCode="0%;;;"/>', b'<numFmt formatCode="0%;;;" sourceLinked="0"/>')
+                dst.writestr(item, data)
+        shutil.move(str(fixed), path)
+
+
 def _write_xlsx(model: dict[str, object], output: Path) -> None:
     try:
         from openpyxl import Workbook
@@ -386,6 +420,7 @@ def _write_xlsx(model: dict[str, object], output: Path) -> None:
 
     output.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output)
+    _fix_chart_numfmt(output)
 
 
 def export(source: Path, artifact_type: str, fmt: str, output: Path, profile: str) -> Path:

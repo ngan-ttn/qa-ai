@@ -15,6 +15,7 @@ Canonical Markdown
 
 | Script | Responsibility |
 |---|---|
+| `parse_scenarios.py` | Parse the single canonical Test Scenario table into normalized records. |
 | `parse_testcases.py` | Parse the single canonical Test Case table into normalized records. |
 | `parse_coverage.py` | Parse the canonical Coverage Review finding inventory and preserve canonical statuses. |
 | `parse_regression.py` | Parse regression impact records and the three canonical scope tiers. |
@@ -30,6 +31,8 @@ Canonical Markdown
 Phase 17 supports the `generic` profile only unless a vendor import contract is independently verified.
 
 ```bash
+python scripts/export/export_artifact.py artifacts/Test-Scenarios.md --type test-scenarios --format xlsx --output exports/generic/Test-Scenarios.xlsx
+python scripts/export/validate_export.py artifacts/Test-Scenarios.md exports/generic/Test-Scenarios.xlsx --type test-scenarios
 python scripts/export/export_artifact.py artifacts/Test-Cases.md --type test-cases --format xlsx --output exports/generic/Test-Cases.xlsx
 python scripts/export/validate_export.py artifacts/Test-Cases.md exports/generic/Test-Cases.xlsx --type test-cases
 ```

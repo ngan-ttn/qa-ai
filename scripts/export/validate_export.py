@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -14,8 +15,12 @@ if str(EXPORT_DIR) not in sys.path:
 from parse_testcases import parse as parse_testcases
 from parse_coverage import parse as parse_coverage
 from parse_regression import parse as parse_regression
+from parse_scenarios import parse as parse_scenarios
 
-PARSERS = {"test-cases": parse_testcases, "coverage-review": parse_coverage, "regression-analysis": parse_regression}
+PARSERS = {"test-scenarios": parse_scenarios, "test-cases": parse_testcases, "coverage-review": parse_coverage, "regression-analysis": parse_regression}
+
+SC_HEADERS = ["Scenario ID", "Module / Feature", "Scenario", "Type", "Preconditions / Conditions", "Expected Behavior", "Requirement / Rule Traceability", "Risk Traceability", "Priority"]
+SC_KEYS = ["scenario_id", "module_feature", "scenario", "type", "preconditions_conditions", "expected_behavior", "requirement_rule_traceability", "risk_traceability", "priority"]
 
 TC_HEADERS = ["Test Case ID", "Module / Function", "Scenario ID", "Test Case Title", "Preconditions / Setup", "Test Steps", "Test Data", "Expected Result", "Priority", "Traceability"]
 TC_KEYS = ["test_case_id", "module_function", "scenario_id", "title", "preconditions_setup", "steps", "test_data", "expected_result", "priority", "traceability"]
@@ -40,14 +45,20 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+BR_RE = re.compile(r"\s*<br\s*/?>\s*", re.I)
+
+
 def _norm(value: object) -> str:
     if value is None:
         return ""
-    return str(value).replace("\r\n", "\n").replace("\r", "\n").strip()
+    # <br> in Markdown and a real line break in XLSX/CSV are semantically equal.
+    return BR_RE.sub("\n", str(value).replace("\r\n", "\n").replace("\r", "\n")).strip()
 
 
 def _expected(model: dict[str, object]) -> tuple[list[str], list[list[str]]]:
     artifact_type = model["artifact_type"]
+    if artifact_type == "test-scenarios":
+        return SC_HEADERS, [[_norm(r[k]) for k in SC_KEYS] for r in model["records"]]
     if artifact_type == "test-cases":
         return TC_HEADERS, [[_norm("\n".join(r[k]) if k == "steps" else r[k]) for k in TC_KEYS] for r in model["records"]]
     if artifact_type == "coverage-review":
@@ -156,6 +167,13 @@ def validate(source: Path, export_path: Path, artifact_type: str) -> list[str]:
             errors.append("duplicate Test Case ID found in export")
         if set(source_ids) != set(export_ids):
             errors.append("Test Case ID set mismatch between source and export")
+    if artifact_type == "test-scenarios" and expected_headers and actual_headers:
+        source_ids = [row[0] for row in expected_rows]
+        export_ids = [row[0] for row in normalized_actual]
+        if len(set(export_ids)) != len(export_ids):
+            errors.append("duplicate Scenario ID found in export")
+        if set(source_ids) != set(export_ids):
+            errors.append("Scenario ID set mismatch between source and export")
     if artifact_type == "coverage-review" and expected_headers and actual_headers:
         source_ids = [row[0] for row in expected_rows]
         export_ids = [row[0] for row in normalized_actual]

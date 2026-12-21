@@ -26,6 +26,7 @@ An edited export MUST NOT silently replace or redefine the canonical Markdown so
 
 Phase 17 baseline supports:
 
+- `Test-Scenarios.md`;
 - `Test-Cases.md`;
 - `Coverage-Review.md`;
 - `Regression-Analysis.md`;
@@ -48,6 +49,12 @@ Unknown or unresolved values remain explicit. Export tooling MUST NOT manufactur
 ## Strict Parsing
 
 Parsers MUST consume the canonical artifact representation. They MUST fail rather than silently reinterpret noncanonical structures when required headers or inventory representations are missing.
+
+For Test Scenarios:
+
+- the source inventory is the single table under `## Test Scenarios`;
+- each `SC-*` appears exactly once;
+- the 9 canonical column names and order from `shared/templates/Scenario.md` are preserved.
 
 For Test Cases:
 
@@ -121,6 +128,8 @@ Generic spreadsheets SHOULD:
 - preserve UTF-8 text and identifiers.
 
 Styling is operational only and MUST NOT encode new QA semantics.
+
+A test-scenario XLSX is a single `Test Scenarios` sheet with the 9 canonical columns and the same `#002060` header styling. It adds no execution columns, report sheet, or charts. CSV is the same 9 columns.
 
 A test-case XLSX keeps the 10 canonical columns first, then adds execution columns that are not part of the Markdown source:
 
