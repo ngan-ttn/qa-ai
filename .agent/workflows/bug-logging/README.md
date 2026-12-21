@@ -191,7 +191,7 @@ Create the ticket only when all of these are true:
 - the selected tracker tool and credentials are available;
 - the target project is known.
 
-File the reviewed ticket with the title, ticket fields, and body from Step 3. Set Reporter to `Ngan Nguyen`. Set Priority, Layer, and Platform on the matching tracker fields when those fields exist; otherwise keep them in the ticket body. Apply only labels that already exist on the tracker. Use the project issue type for Bug/Defect when that type is known from the tracker. Do not invent custom fields, workflow statuses, components, or extra assignees.
+File the reviewed ticket with the title and body from Step 3. Set the ticket fields on the tracker's own fields (the Details panel on Jira), not in the description, and do not repeat them in the body: Reporter `Ngan Nguyen` (on Jira this is the account that creates the ticket), Priority on the Priority field, and Layer and Platform as labels `FE`/`BE` and `WEB`/`MB` when the tracker has no dedicated Layer/Platform field (Jira project KAN has none). Apply any other label only when it already exists on the tracker. Keep Layer and Platform in the body only when the tracker has no usable field or label for them. Use the project issue type for Bug/Defect when that type is known from the tracker. Do not invent custom fields, workflow statuses, components, or extra assignees.
 
 Attach the image, video, or file evidence to Actual Result when the tracker accepts it. If attachment fails, keep the local files and record the tool error on the draft.
 

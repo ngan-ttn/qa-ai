@@ -181,7 +181,7 @@ For **`PASS` / `FAIL` / `Reproduced` / `Not reproduced`**, post a structured tic
    - `FAIL` → status text in **red**;
    - apply color with the tracker's supported rich-text/color markup; if the tracker cannot render color, keep the plain `Status PASS` / `Status FAIL` text and note it;
    - color is defined for `PASS` / `FAIL` only. For `Reproduced` / `Not reproduced` use the plain outcome text.
-2. **Context**: mode, environment/build/system, verifier/runtime, data used.
+2. **Context**: short lines only: `Environment/Build` (build/version and system under test) and `Data used`. Omit the `Data used` line entirely when no test data was used. Do not repeat the mode (the title and status already convey it) or a separate system line.
 3. **Scenario table** with one row per scenario actually executed:
 
    | Column | Content |
@@ -208,10 +208,8 @@ For **`Blocked`**, comment blockers and missing access/info; evidence optional.
 [QC verification - Status PASS]        <- PASS in green
 [QC verification - Status FAIL]        <- FAIL in red
 
-Mode: retest-fix | confirm-bug
 Environment/Build: ...
-System: ...
-Data used: ...
+Data used: ...        <- omit this line when no test data was used
 
 | STT | Scenario | Evidence | Status |
 |---|---|---|---|
@@ -220,6 +218,8 @@ Data used: ...
 
 Notes / blockers:
 - ...
+
+Please re-check the fix: ...        <- FAIL only: closing line asking the dev to re-check
 ```
 
 ### Step 8: Branch Next Actions
@@ -233,6 +233,7 @@ Notes / blockers:
 
 - Comment with the scenario table and evidence of the failing scenario(s).
 - Move the ticket to `Fail` or `Re-Open`, whichever the project uses (see Step 9).
+- End the comment with one closing line asking the developer to re-check, for example `Please re-check the fix: the failing scenario(s) above still reproduce.` Do not @mention anyone unless the user names the dev.
 - Do not invent root cause.
 
 #### `confirm-bug` + `Reproduced`

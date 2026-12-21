@@ -476,6 +476,9 @@ $appId = '{{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}}\\WindowsPowerShell\\v1.0\\pow
         text=True,
         timeout=20,
         check=False,
+        # pythonw.exe has no console/stdin: give the child a null stdin and no console window
+        stdin=subprocess.DEVNULL,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     if completed.returncode != 0:
         detail = (completed.stderr or completed.stdout or "toast failed").strip()

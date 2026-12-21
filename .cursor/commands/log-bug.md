@@ -9,12 +9,14 @@ Log a newly observed defect through `workflows/bug-logging`.
    - Layer `FE` | `BE`
    - Platform `WEB` | `MB`
    - Labels only when matching labels already exist on the project or tracker
+   - On Jira put these in Details, not in the description: Priority field, plus Layer and Platform as labels (`--layer`, `--platform` of `tools/jira-client`)
    - body: Environment, Preconditions, Steps to Reproduce, Actual Result plus evidence, Expected Result
 4. Do not invent missing title segments, layer, platform, or priority. Ask once when those cannot be judged.
 5. Review it with `skills/bug-report-reviewer` and `shared/checklists/Bug-Report.md`.
 6. If review findings block filing, stop at `Blocked` and do not create a ticket.
 7. Otherwise choose one tracker, `jira` or `openproject`. Ask once if the user did not choose.
 8. Create one Bug/Defect ticket only when the user authorized filing and the tracker tool, credentials, and project are available. Use the template title, fields, and body, and attach image/video/file evidence to Actual Result.
+8a. No Atlassian MCP tool available? For Jira use `python tools/jira-client/jira.py create ...` (see `tools/jira-client/README.md`). It is a dry run until `--yes`; add `--yes` only after the user authorized filing. It stops if the project has no `Bug` issue type; ask the user, do not substitute. Images/videos in the body are embedded inline with the markdown image syntax whose target is attachment:<file name> (README: Evidence).
 9. If the tracker is not connected, keep the local draft and return `Draft`.
 10. Do **not** invent evidence, expected behavior, root cause, severity, duplicates, custom fields, extra assignees, or new label names.
 11. Do **not** use this command to retest an existing bug. Use `/verify-bug` for that.

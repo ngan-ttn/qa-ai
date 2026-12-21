@@ -17,6 +17,7 @@ Owner: `workflows/bug-logging`, template `shared/templates/Bug-Report.md`.
   - The same four priority values are used by the `Bug Priority` column in the test-case export workbook (`export-conventions.md`).
   - Layer: `FE` or `BE`. Platform: `WEB` or `MB`.
   - Labels: only labels that already exist in the target tracker/project; otherwise leave empty. Never invent a label.
+- On Jira, set these in the ticket's Details, not in the description: Priority on the Priority field; Layer and Platform as labels (`FE`/`BE`, `WEB`/`MB`) because the project has no Layer/Platform field. These two labels are the only labels added without checking the existing list. Do not repeat the ticket fields in the body.
 - If Priority, Layer, or Platform cannot be judged from the observation, ask once instead of guessing.
 - Never fabricate evidence, root cause, severity, or duplicate links. Without a connected tracker the result is `Draft`, not `Logged`.
 
@@ -25,7 +26,7 @@ Owner: `workflows/bug-logging`, template `shared/templates/Bug-Report.md`.
 Owner: `workflows/bug-verification`.
 
 - Comment title: `[QC verification - Status PASS]` (status text green) or `[QC verification - Status FAIL]` (status text red). If the tracker cannot render color, keep plain text and note it. Color is defined for PASS/FAIL only.
-- Comment body: mode, environment/build/system, data used, a scenario table, notes/blockers.
+- Comment body: Environment/Build and Data used (short lines; no mode or separate system line; omit Data used when no test data was used), a scenario table, notes/blockers. For FAIL, end with one line asking the dev to re-check (no @mention unless the user names the dev).
 - Scenario table columns: `STT | Scenario | Evidence | Status`.
 - Each row's `Evidence` cell holds the image/video/file of **that scenario only**. No shared evidence section outside the table. If capture is impossible, write the reason in the cell.
 - Each scenario gets its own status (`PASS` / `FAIL` / `Blocked`).

@@ -3,6 +3,9 @@ $ErrorActionPreference = "Stop"
 $taskName = "QA-AI Ready to Test Notifier"
 $toolDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $python = (Get-Command python -ErrorAction Stop).Source
+# Prefer pythonw.exe (no console window every 5 minutes). Output still goes to state\poll.log.
+$pythonw = Join-Path (Split-Path -Parent $python) "pythonw.exe"
+if (Test-Path $pythonw) { $python = $pythonw }
 $poller = Join-Path $toolDir "poll.py"
 
 if (-not (Test-Path $poller)) {
