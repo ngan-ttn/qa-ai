@@ -32,7 +32,7 @@ Use this template when:
 ### Ticket Fields
 
 ```text
-Reporter: Ngan Nguyen
+Reporter: <the QC's own tracker account>
 Priority: Critical | High | Medium | Low
 Layer: FE | BE
 Platform: WEB | MB
@@ -69,7 +69,7 @@ Evidence: screenshot / video / file
 | Section | Description |
 |----------|-------------|
 | Title | `[môi trường][module - screen] - Defect Summary`. Use only supplied environment, module, and screen values. |
-| Reporter | Always `Ngan Nguyen` for this logging flow. |
+| Reporter | The QC's own account on the tracker. The display name follows the tracker and project (for example `Ngan Nguyen` or `Ngân Nguyễn`); do not force one spelling. |
 | Priority | One of `Critical`, `High`, `Medium`, or `Low`, assigned from the observed impact. |
 | Layer | `FE` when the observed failure is in the client/UI layer; `BE` when the observed failure is in the server, API, or data layer. |
 | Platform | `WEB` when the failure was observed on web; `MB` when the failure was observed on mobile. |
@@ -103,7 +103,7 @@ When documenting defects:
 
 - Use the title format `[môi trường][module - screen] - Defect Summary`.
 - Do not invent a missing environment, module, screen, layer, or platform.
-- Set Reporter to `Ngan Nguyen`.
+- Set Reporter to the QC's own tracker account.
 - Assign one priority from `Critical`, `High`, `Medium`, `Low` and state the observed reason.
 - Classify Layer as `FE` or `BE`, and Platform as `WEB` or `MB`, from the observed execution.
 - Apply labels only when matching labels already exist on the project or tracker.
@@ -121,7 +121,7 @@ When documenting defects:
 A completed bug report should:
 
 - Identify the environment, module, screen, and observed failure in the title.
-- Set Reporter to `Ngan Nguyen`.
+- Set Reporter to the QC's own tracker account.
 - Assign one priority from the project scale.
 - Classify the defect as `FE` or `BE`, and as `WEB` or `MB`.
 - Record the build and browser used.

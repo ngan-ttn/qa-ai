@@ -4,7 +4,7 @@ Log a newly observed defect through `workflows/bug-logging`.
 2. Capture the observation: environment, module, screen, preconditions, data, steps, actual result, and evidence. Record expected result only when a requirement, rule, AC, test case, or accepted design supplies it.
 3. Draft one ticket with `shared/templates/Bug-Report.md`:
    - title `[môi trường][module - screen] - Defect Summary`
-   - Reporter `Ngan Nguyen`
+   - Reporter: the QC's own tracker account (display name follows the project, for example `Ngan Nguyen` or `Ngân Nguyễn`)
    - Priority `Critical` | `High` | `Medium` | `Low`, with a reason from the observed impact
    - Layer `FE` | `BE`
    - Platform `WEB` | `MB`

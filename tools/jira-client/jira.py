@@ -23,6 +23,9 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+# Some antivirus tools set SSLKEYLOGFILE to a path Python cannot open, which breaks every HTTPS call.
+os.environ.pop("SSLKEYLOGFILE", None)
+
 TOOL_DIR = Path(__file__).resolve().parent
 NOTIFIER_DIR = TOOL_DIR.parent / "ready-to-test-notifier"
 ENV_PATH = Path(os.environ.get("JIRA_ENV_FILE") or NOTIFIER_DIR / ".env")
@@ -148,11 +151,20 @@ IMAGE = re.compile(r"!\[([^\]]*)\]\(attachment:([^)]+)\)")
 MEDIA: dict[str, str] = {}
 
 
+VIDEO_EXT = (".mp4", ".webm", ".mov", ".m4v")
+
+
 def media_node(name: str) -> dict:
     media_id = MEDIA.get(name) or f"<media id of {name} - resolved when sent>"
+    attrs: dict[str, Any] = {"type": "file", "id": media_id, "collection": ""}
+    layout = "center"
+    if name.lower().endswith(VIDEO_EXT):
+        # videos get the wide layout and a 16:9 frame so the player is not a small box
+        layout = "wide"
+        attrs.update({"width": 1280, "height": 720})
     return {
-        "type": "mediaSingle", "attrs": {"layout": "center"},
-        "content": [{"type": "media", "attrs": {"type": "file", "id": media_id, "collection": ""}}],
+        "type": "mediaSingle", "attrs": {"layout": layout},
+        "content": [{"type": "media", "attrs": attrs}],
     }
 
 

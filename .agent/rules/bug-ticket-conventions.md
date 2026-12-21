@@ -12,7 +12,7 @@ Owner: `workflows/bug-logging`, template `shared/templates/Bug-Report.md`.
 - Body sections in order: Environment (Build, Browser), Preconditions, Steps to Reproduce, Actual Result (with evidence), Expected Result.
 - Expected Result comes from a requirement or test case. If none is supplied, record it as a gap or ask; do not invent it.
 - Ticket fields:
-  - Reporter: `Ngan Nguyen`.
+  - Reporter: the QC's own tracker account. The display name follows the tracker and project (for example `Ngan Nguyen` or `Ngân Nguyễn`); do not force one spelling.
   - Priority: exactly one of `Critical` / `High` / `Medium` / `Low`, with a one-line reason. The agent decides it from the Priority Assignment table in the template.
   - The same four priority values are used by the `Bug Priority` column in the test-case export workbook (`export-conventions.md`).
   - Layer: `FE` or `BE`. Platform: `WEB` or `MB`.

@@ -168,6 +168,20 @@ button:focus-visible, select:focus-visible, tr.clickable:focus-visible, input:fo
   font-size: 12px;
 }
 
+.issue-type {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ece9e1;
+  color: #4b4a45;
+  font-size: 12px;
+}
+
+.issue-type.is-bug {
+  background: #fde8e4;
+  color: #b3261e;
+}
+
 .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
 
 /* Report toolbar */

@@ -84,6 +84,7 @@ function renderTickets(tickets) {
       <div class="ticket-main">
         <div class="ticket-top">
           <span class="source">${escapeHtml(sourceLabel(ticket.source))}</span>
+          ${ticket.issue_type ? `<span class="issue-type${/bug|defect/i.test(ticket.issue_type) ? " is-bug" : ""}">${escapeHtml(ticket.issue_type)}</span>` : ""}
           <strong>${escapeHtml(key)}</strong>
           <span>${escapeHtml(ticket.status)}</span>
         </div>

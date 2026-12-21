@@ -88,10 +88,18 @@ powershell -ExecutionPolicy Bypass -File .\install_task.ps1
 
 The scheduled task runs only while this Windows user is logged on, because the notification is a local toast.
 
+## Check the task
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\status_task.ps1
+```
+
+Shows the task state, last run, last result (0 = OK), next run, and the last lines of `state\poll.log`. It exits with code 2 when the last result is not 0. When querying the task by hand, use the exact task name `QA-AI Ready to Test Notifier` (no wildcard).
+
 ## Matching rules
 
 - Status name: `Ready to test`
-- Assignee display name: `Ngan Nguyen`
+- Assignee display name: `Ngan Nguyen` by default; set `assignee_name` in `config.json` to the name used on the project (for example `Ngân Nguyễn`)
 - Trackers: Jira and OpenProject, all projects visible to the API account
 
 ## Stop

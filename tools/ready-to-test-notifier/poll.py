@@ -15,6 +15,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+# Some antivirus tools set SSLKEYLOGFILE to a path Python cannot open, which breaks every HTTPS call.
+os.environ.pop("SSLKEYLOGFILE", None)
+
 TOOL_DIR = Path(__file__).resolve().parent
 STATE_DIR = TOOL_DIR / "state"
 STATE_PATH = STATE_DIR / "notified.json"
@@ -35,6 +38,7 @@ class Ticket:
     status: str
     assignee: str
     url: str
+    issue_type: str = ""
 
     @property
     def state_key(self) -> str:
@@ -196,7 +200,7 @@ def fetch_jira_tickets(config: dict[str, Any], status_name: str, assignee_name: 
             body: dict[str, Any] = {
                 "jql": jql,
                 "maxResults": 50,
-                "fields": ["summary", "status", "assignee"],
+                "fields": ["summary", "status", "assignee", "issuetype"],
             }
             if next_token:
                 body["nextPageToken"] = next_token
@@ -215,7 +219,7 @@ def fetch_jira_tickets(config: dict[str, Any], status_name: str, assignee_name: 
                     "jql": jql,
                     "startAt": start_at,
                     "maxResults": 50,
-                    "fields": "summary,status,assignee",
+                    "fields": "summary,status,assignee,issuetype",
                 }
             )
             payload = None
@@ -246,6 +250,7 @@ def fetch_jira_tickets(config: dict[str, Any], status_name: str, assignee_name: 
                     status=str(status),
                     assignee=str(assignee),
                     url=f"{base}/browse/{key}",
+                    issue_type=str((fields.get("issuetype") or {}).get("name") or ""),
                 )
             )
 
@@ -334,6 +339,7 @@ def fetch_openproject_tickets(
                 status=str(status),
                 assignee=str(assignee),
                 url=f"{base}/work_packages/{ticket_id}",
+                issue_type=str((links.get("type") or {}).get("title") or ""),
             )
         )
     return tickets
@@ -384,6 +390,7 @@ def ticket_record(ticket: Ticket, notified_at: str) -> dict[str, Any]:
         "status": ticket.status,
         "assignee": ticket.assignee,
         "url": ticket.url,
+        "issue_type": ticket.issue_type,
         "notified_at": notified_at,
     }
 
@@ -425,6 +432,7 @@ def sample_tickets() -> list[Ticket]:
             status="Ready to test",
             assignee="Ngan Nguyen",
             url="https://jira.example.local/browse/QA-101",
+            issue_type="Task",
         ),
         Ticket(
             source="openproject",
@@ -434,6 +442,7 @@ def sample_tickets() -> list[Ticket]:
             status="Ready to test",
             assignee="Ngan Nguyen",
             url="https://openproject.example.local/work_packages/45",
+            issue_type="Bug",
         ),
     ]
 
@@ -627,6 +636,7 @@ def run(*, dry_run: bool, test_notify: bool, sample: bool) -> int:
             "status": ticket.status,
             "assignee": ticket.assignee,
             "url": ticket.url,
+            "issue_type": ticket.issue_type,
             "notified_at": utc_now(),
         }
         for key, ticket in current_keys.items()

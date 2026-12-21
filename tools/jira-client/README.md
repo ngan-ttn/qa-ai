@@ -63,7 +63,7 @@ Ví dụ title comment verify:
 [[green:[QC verification - Status PASS]]]
 ```
 
-Evidence: đính kèm bằng `--attach` rồi dẫn trong body bằng một link markdown có URL là `attachment:<tên file>` (ví dụ tên file `shot.png` thì URL là `attachment:shot.png`); công cụ đổi thành link tới file đã upload (mở được khi đã đăng nhập Jira). Thêm dấu `!` ngay trước link đó (cú pháp ảnh của markdown) thì ảnh/video được **nhúng hiển thị ngay** trong mô tả hoặc comment, kể cả trong ô Evidence của bảng; không có `!` thì chỉ là link. File phải có trên ticket (vừa `--attach` hoặc đã upload trước). Video dùng cùng cú pháp (chưa test thực tế).
+Evidence: đính kèm bằng `--attach` rồi dẫn trong body bằng một link markdown có URL là `attachment:<tên file>` (ví dụ tên file `shot.png` thì URL là `attachment:shot.png`); công cụ đổi thành link tới file đã upload (mở được khi đã đăng nhập Jira). Thêm dấu `!` ngay trước link đó (cú pháp ảnh của markdown) thì ảnh/video được **nhúng hiển thị ngay** trong mô tả hoặc comment, kể cả trong ô Evidence của bảng; không có `!` thì chỉ là link. File phải có trên ticket (vừa `--attach` hoặc đã upload trước). Video (`.mp4`, `.webm`, `.mov`, `.m4v`) dùng cùng cú pháp; công cụ nhúng video với bố cục rộng và khung 16:9 (video dọc hoặc tỉ lệ khác sẽ có viền). Phần xem trước phụ thuộc codec: mp4 AV1 (quay bằng Chrome DevTools) báo "Preview unavailable", nên dùng mp4 H.264; nếu không xem trước được thì vẫn tải về xem từ mục Attachments.
 
 ## Mã thoát
 

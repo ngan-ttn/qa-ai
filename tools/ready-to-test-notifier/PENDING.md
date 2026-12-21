@@ -13,7 +13,8 @@ Liên quan: `tools/ready-to-test-notifier/` (job nhắc + dashboard), `workflows
 - Jira Cloud `https://ngan1998tl.atlassian.net` kết nối được từ job nhắc (token trong `.env`, base URL trong `config.json`, cả hai không bị commit).
 - Status `Ready to Test` đã xác nhận trên project `KAN`; job quét tìm thấy `KAN-1` và dashboard hiển thị đúng.
 - `tools/jira-client/jira.py` đã làm và kiểm tra thật trên KAN: đọc (`whoami`, `project`, `get`, `search`, `transitions`) và ghi (tạo Bug, đính kèm ảnh, comment bảng, chuyển status). Ticket test: `KAN-4` (Bug, đã qua Reopened rồi Done, 2 comment verify, 7 file đính kèm; có thể xóa).
-- Task Windows `QA-AI Ready to Test Notifier` đã cài, chạy mỗi 5 phút bằng `pythonw.exe` (không nháy console); log ở `state/poll.log`.
+- Task Windows `QA-AI Ready to Test Notifier` đã cài, chạy mỗi 5 phút bằng `pythonw.exe` (không nháy console); log ở `state/poll.log`. Kiểm tra nhanh bằng `status_task.ps1`.
+- Ảnh nhúng trực tiếp trong mô tả và comment Jira (`![alt](attachment:file)`), có lệnh `edit-comment`. Video nhúng được trong mô tả và comment (bố cục rộng, khung 16:9); mp4 AV1 không có preview, nên dùng mp4 H.264.
 
 ## 1. Kết quả đọc Jira project KAN (2026-12-21, chỉ đọc)
 
@@ -41,13 +42,13 @@ Liên quan: `tools/ready-to-test-notifier/` (job nhắc + dashboard), `workflows
 
 | # | Việc | Ai | Trạng thái |
 |---|---|---|---|
-| 1 | Atlassian MCP: đăng nhập xong vẫn bị `401 after successful authentication` (log Cursor, đã thử nhiều lần, kể cả chọn đúng site `ngan1998tl`). Cần kiểm tra Rovo MCP đã bật ở https://admin.atlassian.com. Không bắt buộc vì đã có `tools/jira-client` | User (tùy chọn) | Tạm gác |
+| 1 | Atlassian MCP: đăng nhập xong vẫn bị `401 after successful authentication` (log Cursor, đã thử nhiều lần, kể cả chọn đúng site `ngan1998tl`, tắt plugin và chỉ giữ một mục trong `mcp.json`). Cần kiểm tra Rovo MCP đã bật ở https://admin.atlassian.com. Không bắt buộc vì đã có `tools/jira-client` | User (tùy chọn) | Tạm gác |
 | 2 | Thêm issue type `Bug` vào project KAN | User | Xong |
 | 3 | Status sau verify cho KAN: PASS → `Done`, FAIL → `Reopened` | User | Xong |
-| 4 | Cách lưu Layer (FE/BE) và Platform (WEB/MB): hiện không có field riêng, đề xuất ghi trong body ticket; label chỉ dùng khi đã tồn tại | User xác nhận | Chưa chốt |
-| 5 | Cách set Reporter = `Ngan Nguyen` (Jira mặc định là người tạo, tức chính tài khoản `Ngân Nguyễn`) | User xác nhận | Chưa chốt |
-| 6 | Xem `KAN-4` trên Jira: chữ xanh/đỏ, bảng, link evidence hiển thị đúng; ảnh hiện là link tới file đính kèm (chưa nhúng inline) | User xem giúp | Đã gửi, chờ xác nhận hiển thị |
-| 8 | `KAN-4` tự có label `QC`, `Test` dù không truyền label: kiểm tra có automation rule trên Jira đang gắn label không | User | Chưa rõ |
+| 4 | Cách lưu Layer (FE/BE) và Platform (WEB/MB): gắn label `FE`/`BE`, `WEB`/`MB` ở Details (Jira KAN không có field riêng); Ticket Fields không ghi lại trong mô tả | User | Xong |
+| 5 | Reporter: linh hoạt, là tài khoản của chính QC trên tracker (`Ngan Nguyen` hoặc `Ngân Nguyễn` tùy project); không ép một cách viết | User | Xong |
+| 6 | Xem `KAN-4` trên Jira: ảnh nhúng trực tiếp trong mô tả và trong ô Evidence của bảng comment | User | Xong (ảnh hiển thị được; video chưa test) |
+| 8 | Label `QC`, `Test` từng thấy trên `KAN-4` rồi mất: do người dùng thao tác tay (lỡ xóa), không phải automation rule | User | Xong (không cần xử lý) |
 | 7 | OpenProject: base URL và API key (nếu dùng) | User | Chưa có |
 
 ## 4. Việc kiểm tra thật (qua `tools/jira-client`, ghi cần người dùng cho phép)
@@ -82,7 +83,7 @@ Liên quan: `tools/ready-to-test-notifier/` (job nhắc + dashboard), `workflows
 | Phase | Nội dung |
 |---|---|
 | 2 | Trạng thái job và log: lần quét cuối, kết quả, lỗi, tình trạng task 5 phút |
-| 3 | Phân loại Task / Bug, trạng thái bàn giao cho agent |
+| 3 | Phân loại Task / Bug (đã hiện nhãn loại ticket ở Inbox); còn: trạng thái bàn giao cho agent |
 | 4 | Lịch sử verify (ticket, kết quả PASS/FAIL, ngày, evidence) |
 | 5 | Bộ lọc và ghi chú |
 
