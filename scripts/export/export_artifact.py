@@ -32,8 +32,8 @@ TC_KEYS = ["test_case_id", "module_function", "scenario_id", "title", "precondit
 TC_OPERATIONAL_HEADERS = ["Status", "BUG ID", "Bug Priority", "Bug Status", "Note"]
 TC_STATUSES = ["PASS", "FAIL", "NOT RUN", "PENDING"]
 TC_STATUS_COLORS = {"PASS": "70AD47", "FAIL": "FF5050", "NOT RUN": "BFBFBF", "PENDING": "FFD966"}
-BUG_PRIORITIES = ["High", "Medium", "Low"]
-BUG_PRIORITY_COLORS = {"High": "FF5050", "Medium": "FFD966", "Low": "70AD47"}
+BUG_PRIORITIES = ["Critical", "High", "Medium", "Low"]
+BUG_PRIORITY_COLORS = {"Critical": "C00000", "High": "FF5050", "Medium": "FFD966", "Low": "70AD47"}
 BUG_STATUSES = ["Open", "In Progress", "Resolved", "Closed"]
 BUG_STATUS_COLORS = {"Open": "FF5050", "In Progress": "FFD966", "Resolved": "5B9BD5", "Closed": "70AD47"}
 REPORT_SHEET = "Report Test Case"
@@ -362,7 +362,7 @@ def _add_status_validation(ws, record_count: int) -> None:
                 fill=PatternFill(fill_type="solid", start_color=color, end_color=color, fgColor=color),
             ),
         )
-    priority_list = DataValidation(type="list", formula1='"High,Medium,Low"', allow_blank=True)
+    priority_list = DataValidation(type="list", formula1='"Critical,High,Medium,Low"', allow_blank=True)
     priority_list.add(f"M2:M{record_count + 1}")
     ws.add_data_validation(priority_list)
     bug_status_list = DataValidation(type="list", formula1='"Open,In Progress,Resolved,Closed"', allow_blank=True)
