@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QC Ready to test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <p class="eyebrow">QA-AI local dashboard</p>
+        <h1>Ready to test</h1>
+        <p class="subtitle">Hàng đợi ticket đang assign cho QC. Copy ID hoặc link rồi dán cho agent verify.</p>
+      </div>
+      <button type="button" id="refreshBtn" class="btn">Làm mới</button>
+    </header>
+
+    <section class="stats" aria-label="Tóm tắt hàng đợi">
+      <article class="stat">
+        <p class="stat-label">Ticket đang chờ</p>
+        <p class="stat-value" id="ticketCount">0</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">Lần quét cuối</p>
+        <p class="stat-value small" id="scannedAt">Chưa có</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">Jira</p>
+        <p class="stat-value small" id="jiraStatus">Chưa điền credential</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">OpenProject</p>
+        <p class="stat-value small" id="opStatus">Chưa điền credential</p>
+      </article>
+    </section>
+
+    <p id="banner" class="banner" hidden></p>
+    <p id="copyStatus" class="copy-status" hidden></p>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Inbox</h2>
+        <p>Mỗi ticket chỉ cần copy ID hoặc link. Không cần vào Jira/OpenProject để tự tìm.</p>
+      </div>
+      <div id="emptyState" class="empty">
+        <p>Chưa có ticket Ready to test.</p>
+        <p>Khi job 5 phút tìm thấy ticket, danh sách sẽ hiện ở đây.</p>
+      </div>
+      <div class="ticket-list" id="ticketList" hidden></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

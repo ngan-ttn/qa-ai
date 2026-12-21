@@ -20,6 +20,10 @@ env/
 .env.*
 !.env.example
 
+# Local Ready-to-test notifier runtime
+tools/ready-to-test-notifier/config.json
+tools/ready-to-test-notifier/state/
+
 # Logs
 *.log
 

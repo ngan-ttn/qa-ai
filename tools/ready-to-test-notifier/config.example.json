@@ -1,0 +1,14 @@
+{
+  "status_name": "Ready to test",
+  "assignee_name": "Ngan Nguyen",
+  "notify_on_first_run": true,
+  "jira": {
+    "enabled": true,
+    "base_url": "",
+    "auth_mode": "cloud"
+  },
+  "openproject": {
+    "enabled": true,
+    "base_url": ""
+  }
+}
