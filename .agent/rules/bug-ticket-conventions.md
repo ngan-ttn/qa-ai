@@ -25,7 +25,7 @@ Owner: `workflows/bug-logging`, template `shared/templates/Bug-Report.md`.
 
 Owner: `workflows/bug-verification`.
 
-- Comment title: `[QC verification - Status PASS]` (status text green) or `[QC verification - Status FAIL]` (status text red). If the tracker cannot render color, keep plain text and note it. Color is defined for PASS/FAIL only.
+- Comment title: `[QC verification - Status PASS]` (status text green), `[QC verification - Status FAIL]` (status text red), or `[QC verification - Status Blocked]` (status text yellow). If the tracker cannot render color, keep plain text and note it. Color is defined for PASS/FAIL/Blocked only.
 - Comment body: Environment/Build and Data used (short lines; no mode or separate system line; omit Data used when no test data was used), a scenario table, notes/blockers. For FAIL, end with one line asking the dev to re-check (no @mention unless the user names the dev).
 - Scenario table columns: `STT | Scenario | Evidence | Status`.
 - Each row's `Evidence` cell holds the image/video/file of **that scenario only**. No shared evidence section outside the table. If capture is impossible, write the reason in the cell.
@@ -43,6 +43,7 @@ Owner: `workflows/bug-verification`.
 - The target status must be one the tracker actually offers for that ticket/project. If it is missing or ambiguous, ask once and report it as pending; do not guess a status name.
 - `confirm-bug` outcomes (`Reproduced` / `Not reproduced`) and `Blocked` do not transition status unless the user explicitly asks.
 - Exception: a ticket that needs stakeholder confirmation (its expected behavior is not defined by any requirement, rule, AC, or accepted design) moves to `Waiting to Confirm`, both when it is logged and when a verification ends `Blocked` for that reason. Comment first, then transition; use only a transition the tracker offers.
+- Status reconciliation: when a supplied ticket's latest QC verification comment already records PASS, FAIL, or a stakeholder-confirmation Blocked and no fix handover came after it, do not re-verify or re-comment. If the status does not match the verdict, move it to the matching status (PASS → verified/Done, FAIL → Fail/Re-Open, stakeholder Blocked → `Waiting to Confirm`) and report it as `Reconciled`.
 - Resolution, assignee, and priority change only when the user explicitly asks.
 
 ## Several Tickets in One Request

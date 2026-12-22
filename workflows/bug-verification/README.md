@@ -179,8 +179,9 @@ For **`PASS` / `FAIL` / `Reproduced` / `Not reproduced`**, post a structured tic
 1. **Title line** `[QC verification - Status <Outcome>]`
    - `PASS` → status text in **green**;
    - `FAIL` → status text in **red**;
+   - `Blocked` → status text in **yellow** (title `[QC verification - Status Blocked]`);
    - apply color with the tracker's supported rich-text/color markup; if the tracker cannot render color, keep the plain `Status PASS` / `Status FAIL` text and note it;
-   - color is defined for `PASS` / `FAIL` only. For `Reproduced` / `Not reproduced` use the plain outcome text.
+   - color is defined for `PASS` / `FAIL` / `Blocked` only. For `Reproduced` / `Not reproduced` use the plain outcome text.
 2. **Context**: short lines only: `Environment/Build` (build/version and system under test) and `Data used`. Omit the `Data used` line entirely when no test data was used. Do not repeat the mode (the title and status already convey it) or a separate system line.
 3. **Scenario table** with one row per scenario actually executed:
 
@@ -200,7 +201,7 @@ For **`PASS` / `FAIL` / `Reproduced` / `Not reproduced`**, post a structured tic
 4. **Notes / blockers**, and for `FAIL` the observed vs expected of the failing scenario(s).
 5. **Recommended next handling** (see Step 8/9).
 
-For **`Blocked`**, comment blockers and missing access/info; evidence optional.
+For **`Blocked`**, post a comment titled `[QC verification - Status Blocked]` (status text yellow) with the blockers and missing access/info; evidence optional.
 
 #### Comment skeleton
 
@@ -269,6 +270,15 @@ Rules:
 - Post the comment first, then transition. If the transition fails, report the tool blocker and leave the comment in place.
 - `confirm-bug` outcomes and `Blocked` do not trigger a transition unless the user explicitly asks, except one case: when the ticket needs stakeholder confirmation (the expected behavior is not defined by any requirement, rule, AC, or accepted design), post the comment first, then move the ticket to `Waiting to Confirm` using the transition the tracker offers. If that status is not offered, report it as pending and do not guess another status.
 
+#### Status reconciliation (verdict already recorded)
+
+When a supplied ticket's most recent QC verification comment (`[QC verification - Status ...]`) already records `PASS`, `FAIL`, or a stakeholder-confirmation `Blocked`, and no later fix handover exists after that comment (no newer dev comment, build, or status change by the dev):
+
+- do not re-verify and do not post a new comment;
+- if the ticket status does not match that verdict (for example a transition failed or was applied by mistake), move it to the matching status: `PASS` → the project's PASS / verified status, `FAIL` → `Fail` or `Re-Open`, stakeholder-confirmation `Blocked` → `Waiting to Confirm`;
+- use only a transition the tracker offers, and report the ticket in the summary with Outcome `Reconciled`;
+- if a newer fix handover exists after the comment, run the normal verification instead.
+
 Only when the user explicitly requests: change resolution, assignee, or severity/priority.
 
 If comment/attachment fails, keep local evidence files and report the tool blocker.
@@ -286,7 +296,7 @@ Use this section when the user supplies two or more tickets (keys, links, or pas
 5. **Missing information.** When mode or build is missing for some tickets, process the tickets that are ready first, then ask one consolidated question that lists every affected ticket.
 6. **Order.** Process in the supplied order, one ticket at a time, because the system under test and the browser are shared. Start each scenario from a clean state.
 7. **Authorization.** An explicit request to verify the listed tickets authorizes the comment and the status transition defined by this workflow for those tickets only. Do not write to any ticket that was not listed. Do not infer relations or duplicates between tickets unless the user names them.
-8. **Summary.** End with one table, one row per supplied ticket: `Ticket | Mode | Build | Scenarios (PASS / FAIL / Blocked) | Outcome | Status moved to | Comment link or blocker`. The row count must equal the number of supplied tickets, and each scenario count must match the executed scenarios in that ticket's comment.
+8. **Summary.** End with one table, one row per supplied ticket: `Ticket | Mode | Build | Scenarios (PASS / FAIL / Blocked) | Outcome | Status moved to | Comment link or blocker`. The row count must equal the number of supplied tickets, and each scenario count must match the executed scenarios in that ticket's comment. A ticket that only needed status reconciliation (see Step 9) has Outcome `Reconciled`, no new comment, and no scenario counts.
 
 ---
 

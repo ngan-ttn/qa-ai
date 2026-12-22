@@ -34,7 +34,7 @@ USER_AGENT = "qa-ai-jira-client/1.0"
 
 # Bug priority used by QA-AI -> Jira priority name (project decision, see PENDING.md).
 PRIORITY_MAP = {"Critical": "Highest", "High": "High", "Medium": "Medium", "Low": "Low"}
-COLORS = {"green": "#00875A", "red": "#DE350B"}
+COLORS = {"green": "#00875A", "red": "#DE350B", "yellow": "#FF991F"}
 
 
 class JiraError(Exception):
@@ -102,7 +102,7 @@ def request(method: str, path: str, body: Any = None, *, raw: bytes | None = Non
 INLINE = re.compile(
     r"\*\*(?P<b>.+?)\*\*"
     r"|`(?P<c>[^`]+)`"
-    r"|\[\[(?P<col>green|red):(?P<ct>.+?)\]\](?!\])"
+    r"|\[\[(?P<col>green|red|yellow):(?P<ct>.+?)\]\](?!\])"
     r"|\[(?P<lt>[^\]]+)\]\((?P<lu>[^)\s]+)\)"
 )
 
