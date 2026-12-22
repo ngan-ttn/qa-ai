@@ -8,6 +8,6 @@ Route a ticket link/key through the canonical QA-AI ticket-intake workflow.
    - Bug / Defect → Path B (`workflows/bug-verification`)
    - Ambiguous → ask once; do not run both by default.
 5. Persist/register workspace source when a feature workspace is used.
-6. Path A: preserve grounding, canonical `TC-*` table contract, and validators.
+6. Path A: after requirement analysis and before business rules, run the review gate of `workflows/testcase-generation` Step 1.1 (`shared/checklists/Requirement-Review.md`; compare the ticket with the project requirement source), report the result, and stop to ask the user when a finding is blocking. Preserve grounding, canonical `TC-*` table contract, and validators. After test cases exist, and only with user authorization, create one `Create Testcase` subtask under the ticket (`workflows/ticket-intake` Step 3A.1); skip it when no test cases were generated.
 7. Path B: follow `bug-verification` outcome branches; do not invent evidence; for `retest-fix`, move status to PASS or Fail/Re-Open only per the workflow rule (no transition for `confirm-bug`/`Blocked`; never change resolution/assignee/priority unless asked); do not generate SC/TC unless also requested.
 8. Collect missing inputs if needed: ticket URL/key, project-id/feature-id, type confirmation, verification mode, comment-posting authorization.

@@ -60,7 +60,7 @@ Tab **Báo cáo test** đi từ tổng quan xuống chi tiết:
 Quy tắc dữ liệu:
 
 - Một dự án có nhiều FRS (mỗi FRS là một feature trong `workspace/projects/<project>/features/<feature>`). Một FRS có thể có nhiều file test case.
-- Nguồn: file Excel export, đọc sheet `Test Cases` (không cần Excel, không cần thêm thư viện). Dashboard quét `workspace/projects/*/features/*/exports/**/Test-Cases*.xlsx`. Tổng bug là số dòng có `BUG ID`, cùng quy tắc với sheet `Report Test Case`.
+- Nguồn: file Excel export, đọc sheet `Test Cases` (không cần Excel, không cần thêm thư viện). Dashboard quét `workspace/projects/*/features/*/exports/**/Test-Cases*.xlsx` và cấu trúc phẳng `workspace/projects/*/TestCase/<ticket>/Test-Cases*.xlsx` (dự án Demo; mỗi thư mục ticket là một module, nguồn là `Requirement/<ticket>/<ticket>.md`). Tổng bug là số dòng có `BUG ID`, cùng quy tắc với sheet `Report Test Case`.
 - Mỗi FRS cộng dồn **tất cả** file `Test-Cases*.xlsx` của feature đó. Nếu cùng một Test Case ID xuất hiện ở nhiều file trong cùng FRS thì chỉ tính một lần (file sửa gần nhất được ưu tiên) và dashboard báo số dòng trùng.
 - File có chữ `sample`, `demo`, `example`, `template` trong tên không được tính vào dự án thật. Ô **Gồm file mẫu** thêm nhóm "Mẫu" (chỉ file `shared/templates/export/Test-Cases.example.xlsx`), kèm cảnh báo là chưa phải kết quả thật.
 - File chưa có cột `Status` vẫn được tính vào tổng số test case, phần status hiện là `Chưa ghi`. Giá trị lạ hoặc để trống được đếm riêng, không bị bỏ sót.

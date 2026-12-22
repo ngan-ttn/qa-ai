@@ -19,6 +19,7 @@ Do **not** use this command for Bug verification (use `/from-ticket` Path B). Do
 4. Persist the ticket body as a source file under `source/requirements/` (or `source/supporting/` if not authoritative alone) and register it with `scripts/workspace/register_source.py`.
 5. Read `workflows/testcase-generation/README.md` and execute skills in order:
    - `skills/requirement-analyzer`
+   - review gate (`workflows/testcase-generation` Step 1.1, `shared/checklists/Requirement-Review.md`): report the review result and the differences between the ticket and other sources; stop and ask the user when a finding is blocking
    - `skills/business-rule-extractor`
    - `skills/scenario-generator`
    - `skills/testcase-generator`
@@ -33,6 +34,7 @@ Do **not** use this command for Bug verification (use `/from-ticket` Path B). Do
 10. Follow `shared/templates/TestCase.md`: one canonical Markdown table under `## Test Cases`; no section-per-testcase blocks.
 11. Reconcile all reported ID/count totals with actual unique rows before delivery.
 12. Run applicable validators (`validate_workspace`, `validate_outputs`, `validate_markdown_tables`) when artifacts are written.
+13. Optional, only with user authorization: create one `Create Testcase` subtask under the ticket as described in `workflows/ticket-intake` Step 3A.1. Do it after the test cases exist; skip it when none were generated.
 
 ## User inputs to collect if missing
 

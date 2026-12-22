@@ -462,12 +462,18 @@ def cmd_create(args) -> None:
         raise JiraError(f"Issue type '{args.type}' does not exist in {args.project}. Available: {', '.join(types)}. Ask the user; do not substitute silently.")
     if args.priority not in PRIORITY_MAP:
         raise JiraError(f"--priority must be one of {', '.join(PRIORITY_MAP)} (mapped to Jira: {PRIORITY_MAP})")
+    if args.parent and args.type != "Subtask":
+        raise JiraError("--parent is only valid with --type Subtask")
+    if args.type == "Subtask" and not args.parent:
+        raise JiraError("--type Subtask needs --parent <KEY> (the parent task)")
     body = read_text_arg(args)
     files = check_files(args.attach)
     fields: dict[str, Any] = {
         "project": {"key": args.project}, "issuetype": {"name": args.type}, "summary": args.title,
         "description": md_to_adf(body), "priority": {"name": PRIORITY_MAP[args.priority]},
     }
+    if args.parent:
+        fields["parent"] = {"key": args.parent}
     # Layer and Platform have no dedicated Jira field in KAN: they go in Details as labels.
     # Layer is optional: it is only labelled when the QC could determine it.
     labels = [args.layer, args.platform] + [x.strip() for x in (args.labels or "").split(",") if x.strip()]
@@ -544,6 +550,40 @@ def cmd_transition(args) -> None:
     out({"key": args.key, "status": request("GET", f"/rest/api/3/issue/{args.key}?fields=status")["fields"]["status"]["name"]})
 
 
+def link_types() -> list[dict]:
+    return request("GET", "/rest/api/3/issueLinkType")["issueLinkTypes"]
+
+
+def cmd_link_types(args) -> None:
+    out([{"name": t["name"], "outward": t["outward"], "inward": t["inward"]} for t in link_types()])
+
+
+def cmd_link(args) -> None:
+    """Link two issues. The first key is the inward issue, the second the outward issue (the text of the type's outward side reads 'first <outward> second')."""
+    types = link_types()
+    hits = [t for t in types if t["name"].casefold() == args.type.casefold()]
+    if len(hits) != 1:
+        raise JiraError(f"Link type '{args.type}' does not exist. Available: {', '.join(t['name'] for t in types)}. Ask the user; do not guess.")
+    link_type = hits[0]
+    if args.from_key == args.to_key:
+        raise JiraError("Cannot link an issue to itself")
+    existing = request("GET", f"/rest/api/3/issue/{args.from_key}?fields=issuelinks")["fields"].get("issuelinks", [])
+    for item in existing:
+        other = (item.get("outwardIssue") or item.get("inwardIssue") or {}).get("key")
+        if other == args.to_key and item["type"]["name"] == link_type["name"]:
+            raise JiraError(f"{args.from_key} and {args.to_key} are already linked with '{link_type['name']}'")
+    payload = {
+        "type": {"name": link_type["name"]},
+        "outwardIssue": {"key": args.from_key},
+        "inwardIssue": {"key": args.to_key},
+    }
+    reads = f"{args.from_key} {link_type['outward']} {args.to_key}"
+    if not finish_write(args, {"action": "link issues", "link": reads, "payload": payload}):
+        return
+    request("POST", "/rest/api/3/issueLink", payload)
+    out({"linked": reads})
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Jira client for QA-AI (dry run for writes unless --yes)")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -559,6 +599,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("create", help="create an issue from a markdown body"); writes(p)
     p.add_argument("--project", required=True); p.add_argument("--type", default="Bug")
+    p.add_argument("--parent", help="parent issue key; required for (and only valid with) --type Subtask")
     p.add_argument("--title", required=True); p.add_argument("--priority", required=True, help="Critical|High|Medium|Low")
     p.add_argument("--layer", choices=["FE", "BE"], help="stored as a label in Details; omit when the layer cannot be determined")
     p.add_argument("--platform", required=True, choices=["WEB", "MB"], help="stored as a label in Details")
@@ -578,6 +619,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("attach"); writes(p); p.add_argument("key"); p.add_argument("files", nargs="+"); p.set_defaults(func=cmd_attach)
     p = sub.add_parser("transition", help="move an issue to a status by name"); writes(p)
     p.add_argument("key"); p.add_argument("--to", required=True); p.set_defaults(func=cmd_transition)
+
+    sub.add_parser("link-types", help="list the issue link types of the site").set_defaults(func=cmd_link_types)
+    p = sub.add_parser("link", help="link two issues; reads '<from_key> <outward text of the type> <to_key>'"); writes(p)
+    p.add_argument("from_key"); p.add_argument("to_key"); p.add_argument("--type", required=True, help="link type name, see link-types")
+    p.set_defaults(func=cmd_link)
     return parser
 
 

@@ -69,11 +69,16 @@ Registered ticket/source
         ↓
 Delegate to workflows/testcase-generation
   requirement-analyzer
+  → requirement review gate (Requirement-Review checklist;
+    ticket vs project requirement source; blocking findings go to the user)
   → business-rule-extractor
   → scenario-generator
   → testcase-generator
         ↓
 register_artifact + validators
+        ↓
+(optional, only when test cases were generated and the user authorizes)
+Create the "Create Testcase" subtask under the ticket
 ```
 
 ### Path B — Bug / Defect
@@ -104,6 +109,20 @@ Classify from the issue type / tracker field. If ambiguous, ask once whether to 
 Read and execute `workflows/testcase-generation/README.md` using the registered ticket/source as authoritative input. Do not duplicate that workflow's skill logic here.
 
 Apply source-grounding and assumption-propagation rules. Keep clarification-dependent behavior outside executable `TC-*` rows.
+
+The delegated workflow runs a review gate (`testcase-generation` Step 1.1) on the requirement analysis before any rule, scenario, or test case is generated. When the ticket and a project requirement document are both supplied, pass both so the gate can report differences between them. Do not skip the gate or generate test design while a blocking finding is open without the user's decision.
+
+### Step 3A.1: Create Testcase Subtask (Path A, optional)
+
+Run only after `testcase-generation` has finished and `Test-Cases.md` contains executable `TC-*` rows. Not every Task needs test cases, so never create the subtask before generation or for a ticket that produced no test cases.
+
+- Create exactly one subtask named `Create Testcase` under the source ticket, with the same priority as the parent.
+- Create it only when the user authorizes the Jira write. Without authorization, show the dry run and stop.
+- Before creating, check that the parent has no existing subtask named `Create Testcase`; do not create a duplicate (with `jira.py`: `search "parent = <KEY>"`).
+- The description contains only the generated `Test-Cases.md` as an attached file (Markdown format for now). Do not add other text, counts, or behavior to the description.
+- Create it with the ticket tool. With `tools/jira-client/jira.py`: `create --type Subtask --parent <KEY> --title "Create Testcase" --priority <priority> --platform <WEB|MB> --attach <path to Test-Cases.md> --body-file <file>`, where the body file holds a single markdown link whose text is `Test-Cases.md` and whose target is `attachment:Test-Cases.md`. Run the dry run first and add `--yes` only after authorization.
+- Once the test case file is in the subtask (description and attachment), move the subtask to `In Progress` (`jira.py transition <SUBTASK-KEY> --to "In Progress" --yes`). Change only the subtask; do not change the parent ticket's status.
+- If no ticket tool is available, give the user the dry-run content instead and state the limitation.
 
 ### Step 3B: Bug Path — Delegate Verification
 
@@ -153,6 +172,7 @@ Confirm the selected path completed its required outputs and that unresolved gap
 - Structured business rule model
 - Structured test scenario model
 - Structured test case model
+- Optional: one `Create Testcase` subtask under the ticket (only after test cases exist and with user authorization)
 
 ### Path B
 
@@ -174,9 +194,10 @@ The workflow is complete when:
 
 ### Path A
 
-- `testcase-generation` completion conditions are satisfied;
+- `testcase-generation` completion conditions are satisfied, including the requirement review gate (Step 1.1) and its reported result;
 - artifacts follow canonical templates and count reconciliation;
-- Blocked/clarification-dependent behavior is not presented as executable `TC-*` rows.
+- Blocked/clarification-dependent behavior is not presented as executable `TC-*` rows;
+- if a `Create Testcase` subtask was created, it is unique under the parent and the attached `Test-Cases.md` is the current generated file and the subtask is `In Progress`.
 
 ### Path B
 

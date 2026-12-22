@@ -217,8 +217,11 @@ def discover(repo_root: Path) -> list[dict]:
         found.append(example)
     workspace = repo_root / "workspace" / "projects"
     if workspace.is_dir():
+        # Two layouts: <project>/features/<feature>/exports/**/ and the flat <project>/TestCase/<ticket>/ (Demo).
+        candidates = list(workspace.glob("*/features/*/exports/**/Test-Cases*.xlsx"))
+        candidates += workspace.glob("*/TestCase/*/Test-Cases*.xlsx")
         extra = sorted(
-            (p for p in workspace.glob("*/features/*/exports/**/Test-Cases*.xlsx") if not p.name.startswith("~$")),
+            (p for p in candidates if not p.name.startswith("~$")),
             key=lambda p: p.stat().st_mtime,
             reverse=True,
         )
@@ -244,6 +247,11 @@ def discover(repo_root: Path) -> list[dict]:
                     if files:
                         source = files[0]
                         break
+            if source is None and parts[3] == "TestCase":
+                # Flat layout: the ticket snapshot lives in <project>/Requirement/<ticket>/<ticket>.md
+                ticket_md = repo_root / "workspace" / "projects" / project / "Requirement" / feature / f"{feature}.md"
+                if ticket_md.is_file():
+                    source = ticket_md.name
         items.append({
             "id": rel, "label": label + (" (mẫu)" if sample else ""), "sample": sample, "path": path,
             "project": project, "feature": feature, "source": source,

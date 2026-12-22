@@ -32,6 +32,14 @@ python tools/jira-client/jira.py create --project KAN --type Bug --priority High
   --title "[UAT][My Rewards - Voucher list] - Filter shows wrong country" `
   --body-file bug.md --attach evidence/shot.png
 
+# Tạo subtask dưới một task (dry run; thêm --yes để tạo thật). --parent chỉ dùng với --type Subtask
+python tools/jira-client/jira.py create --project KAN --type Subtask --parent KAN-9 --priority Medium --platform WEB `
+  --title "Create Testcase" --body-file subtask.md
+
+# Link hai issue (dry run; thêm --yes để tạo thật). Xem các loại link bằng link-types; project KAN có Relates, Blocks, Duplicate, Cloners
+python tools/jira-client/jira.py link-types
+python tools/jira-client/jira.py link KAN-9 KAN-15 --type Relates
+
 # Sửa ticket đã có: tiêu đề, priority, mô tả, thêm label (dry run; thêm --yes để gửi thật)
 python tools/jira-client/jira.py edit KAN-5 --body-file bug.md --add-labels "FE,WEB"
 
