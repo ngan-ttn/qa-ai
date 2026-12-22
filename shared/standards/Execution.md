@@ -204,6 +204,7 @@ executions/
 
 This standard does not define:
 
+- the lightweight `## Execution History` table of a `Test-Cases.md` file, which records one status per test case per run for projects that do not use execution runs (see `shared/templates/TestCase.md`);
 - test automation runners;
 - automatic Pass/Fail inference;
 - Jira/AIO/TestRail API synchronization;

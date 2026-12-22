@@ -13,7 +13,7 @@ A small local web app with **seeded bugs and three builds**, used to run the `/l
 powershell -ExecutionPolicy Bypass -File .\start_demo.ps1
 ```
 
-Then open `http://127.0.0.1:8780/?v=1.0.0`. Use `?v=1.0.1` and `?v=1.0.2` for the later builds. Reload the page to reset the in-memory state (applied vouchers, failed login count).
+Then open `http://127.0.0.1:8780/?v=1.0.0`. Use `?v=1.0.1`, `?v=1.0.2`, and `?v=1.1.0` for the later builds. On builds 1.0.x, reload the page to reset the in-memory state (applied vouchers, failed login count); build 1.1.0 keeps its state after a reload (see below). The server must be running, otherwise the browser shows a connection error.
 
 ## Builds
 
@@ -22,7 +22,26 @@ Then open `http://127.0.0.1:8780/?v=1.0.0`. Use `?v=1.0.1` and `?v=1.0.2` for th
 | 1.0.0 | All seeded defects present |
 | 1.0.1 | Some fixed, some still failing, one only partly fixed |
 | 1.0.2 | All fixed |
+| 1.1.0 | Built to match the Demo requirement `REV-004` (`workspace/projects/Demo/Requirement/REQUIREMENTS.md`), no seeded defects. Use it to run the KAN-9, KAN-15, and KAN-16 test cases |
 | anything else | "Build not deployed": use it for the Blocked case |
+
+### Build 1.1.0
+
+- Open `http://127.0.0.1:8780/?v=1.1.0`.
+- State is kept after a reload (quantity, applied voucher, failed-attempt count, lock; DEMO-R17, DEMO-R28). To get a fresh session clear the site data in the browser; a private window is not a reliable reset.
+- Lock duration is 5 hours (DEMO-R14), counted from the third failed attempt (DEMO-R25). For fast tests add `&lockMinutes=5` (any positive number of minutes). The build label then shows the duration, for example `build 1.1.0 (lock 5 min)`. This parameter is a test-environment hook, not a product requirement; the stakeholder only said the duration is changed in the backend (DEMO-Q30 is open).
+- The login success message `Đăng nhập thành công` is shown at the top of the Cart screen after the redirect.
+- Not specified in the requirement, so the build makes a neutral choice and test cases do not assert it: after an empty `Apply` removes an applied voucher it shows no message and recalculates the amounts (DEMO-Q32). Only one product exists, so DEMO-R21 and DEMO-R31 cannot be tested (DEMO-Q31).
+
+## Record test results (for the QC dashboard)
+
+The results live in `Test-Cases.md`, in the append-only `## Execution History` table (date as `mm/dd/yyyy`), so every run is kept. The dashboard reads `Test-Cases.xlsx`, which shows the latest result of each case. After running test cases, record them with:
+
+```powershell
+python scripts/export/record_execution.py workspace/projects/Demo/TestCase/KAN-16/Test-Cases.md results.json --environment "Chrome 159, build 1.1.0" --date 12/22/2026
+```
+
+`results.json` is a JSON array of `{"id": "TC-001", "status": "PASS", "note": "what was observed", "bug_id": "optional"}`. The script adds rows to the Markdown file and exports the workbook next to it again. Do not type results into the workbook: the next export replaces them.
 
 ## Use with the agent
 

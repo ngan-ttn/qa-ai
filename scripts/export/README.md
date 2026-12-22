@@ -21,6 +21,30 @@ Canonical Markdown
 | `parse_regression.py` | Parse regression impact records and the three canonical scope tiers. |
 | `export_artifact.py` | Render supported canonical artifacts to generic XLSX/CSV and write provenance sidecars. |
 | `validate_export.py` | Compare canonical source semantics with XLSX/CSV round-trip data and sidecar metadata. |
+| `record_execution.py` | Append execution results to `## Execution History` of a canonical `Test-Cases.md` and export the sibling `Test-Cases.xlsx` again. Keeps a linked BUG ID. |
+| `sync_bugs.py` | Update `## Bug Tracking` (type, priority, status) from Jira for every BUG ID of a canonical `Test-Cases.md` and export the sibling `Test-Cases.xlsx` again. |
+
+## Execution History
+
+Execution results and their history live in the Markdown test case file, in an append-only `## Execution History` table (`Execution Date` as `mm/dd/yyyy`, `Test Case ID`, `Status`, `Build / Environment`, `BUG ID`, `Note`). The test-case workbook shows the latest row of each case in `Status`, `Execution Date`, `BUG ID`, and `Note`, and the ticket's `Bug Priority` and `Bug Status` from `## Bug Tracking`.
+
+```bash
+python scripts/export/record_execution.py workspace/projects/Demo/TestCase/KAN-16/Test-Cases.md results.json --environment "Chrome 159, build 1.1.0" --date 12/22/2026
+```
+
+`results.json` is an array of `{"id": "TC-001", "status": "PASS", "note": "...", "bug_id": "optional"}`. The date defaults to today. Dates must be real `mm/dd/yyyy` dates; unknown test case IDs and invalid statuses are rejected before the file is changed. If a `Test-Cases.xlsx` exists next to the Markdown file it is exported again (`--no-export` skips this); when the workbook is open in Excel the Markdown file is still updated and the script reports that the workbook was not written.
+
+**A BUG ID is never lost.** When a result does not name a `bug_id`, the BUG ID(s) of the previous latest row of that test case are copied, so a retest that passes after the fix keeps its ticket. A `bug_id` named in the result is added to the ones already linked. A BUG ID that has no row in `## Bug Tracking` yet gets an empty row there.
+
+## Bug Tracking
+
+Priority and status of the linked tickets (Bug, Task, Story, ...) live once per ticket in the `## Bug Tracking` table of the Markdown file (`Bug ID`, `Type`, `Bug Priority`, `Bug Status`, `Jira Status`, `Updated`, `Note`). `sync_bugs.py` reads each ticket from Jira (read only) and updates the table; the workbook columns `Bug Priority` and `Bug Status` then follow it.
+
+```bash
+python scripts/export/sync_bugs.py workspace/projects/Demo/TestCase/KAN-9/Test-Cases.md
+```
+
+Jira status maps to `Bug Status` as `To Do`, `Waiting to Confirm`, `Reopened` -> `Open`; `In Progress`, `In Review` -> `In Progress`; `Ready to Test` -> `Ready to Test`; `Done` -> `Done`. The raw Jira status stays in `Jira Status`. A status outside the table leaves `Bug Status` empty and is reported. The table is `JIRA_STATUS_MAP` in the script; change it for another Jira workflow. Run it again whenever a ticket changes on Jira (it only changes `Updated` for rows that changed).
 
 ## Document Export (Word / PDF)
 

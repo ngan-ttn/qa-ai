@@ -131,13 +131,15 @@ Styling is operational only and MUST NOT encode new QA semantics.
 
 A test-scenario XLSX is a single `Test Scenarios` sheet with the 9 canonical columns and the same `#002060` header styling. It adds no execution columns, report sheet, or charts. CSV is the same 9 columns.
 
-A test-case XLSX keeps the 10 canonical columns first, then adds execution columns that are not part of the Markdown source:
+A test-case XLSX keeps the 10 canonical columns first, then adds execution columns:
 
 ```text
-Status | BUG ID | Note
+Status | Execution Date | BUG ID | Bug Priority | Bug Status | Note
 ```
 
-Title rows use a dark blue fill (`#002060`) with white Times New Roman text. On the test-case workbook that is the `Test Cases` header row and the report table titles. A fresh export sets `Status` to `NOT RUN` and leaves `BUG ID`, `Bug Priority`, `Bug Status`, and `Note` empty. Test-case status values are `PASS`, `FAIL`, `NOT RUN`, and `PENDING`. Bug priority values are `Critical`, `High`, `Medium`, and `Low`, the same scale used when logging a bug (`workflows/bug-logging`). The report counts and pie chart include all four. Bug status values are `Open`, `In Progress`, `Resolved`, and `Closed`. The first sheet is `Report Test Case`. It shows total test cases, colored status counts, total bugs, bug priority, and bug status, each with a pie chart driven by formulas over the `Test Cases` sheet. The export still does not create defects, store execution history, or replace the canonical Markdown artifact. CSV export remains the 10 canonical columns only.
+`Status`, `Execution Date`, `BUG ID`, and `Note` are taken from the latest row of each test case in the optional `## Execution History` table of the Markdown source (`shared/templates/TestCase.md`). `Execution Date` is written as a real date cell formatted `mm/dd/yyyy` (the cell can be edited as a date). A test case with no history row gets `NOT RUN` and empty date, `BUG ID`, and `Note`. `Bug Priority` and `Bug Status` are read from the optional `## Bug Tracking` table of the Markdown source for every `BUG ID` of the latest row of the case and are joined with `; ` in the same order as `BUG ID` (`-` when a ticket has no value); they are informational for the reader. The workbook also has a `Bug Tracking` sheet with one row per ticket (`Bug ID`, `Type`, `Bug Priority`, `Bug Status`, `Jira Status`, `Updated` as a date cell, `Note`). The workbook is a derived, read-only view: record results in the Markdown file (`scripts/export/record_execution.py`) and export again; a result typed only into the workbook is replaced by the next export and fails export validation.
+
+Title rows use a dark blue fill (`#002060`) with white Times New Roman text. On the test-case workbook that is the `Test Cases` header row and the report table titles. A test case that has no execution history gets `Status` `NOT RUN` and empty `Execution Date`, `BUG ID`, `Bug Priority`, `Bug Status`, and `Note`. Test-case status values are `PASS`, `FAIL`, `NOT RUN`, and `PENDING`. Bug priority values are `Critical`, `High`, `Medium`, and `Low`, the same scale used when logging a bug (`workflows/bug-logging`). The report counts and pie chart include all four. Bug status values are `Open`, `In Progress`, `Ready to Test`, and `Done`. The first sheet is `Report Test Case`. It shows total test cases, colored status counts, total bugs, bug priority, and bug status, each with a pie chart driven by formulas: test cases are counted over the `Test Cases` sheet and bugs are counted once per ticket over the `Bug Tracking` sheet, so a test case with several bugs adds each bug to its own priority and status. The export does not create defects, keep its own execution history, or replace the canonical Markdown artifact; the history lives in the Markdown file. CSV export remains the 10 canonical columns only.
 
 ---
 
@@ -241,7 +243,7 @@ workspace/projects/<project>/features/<feature>/exports/
 
 This standard does not define:
 
-- test execution results;
+- test execution results, except that the current status, date, bug, and note are read from `## Execution History` of the Markdown source (see above);
 - bug/defect synchronization;
 - Jira/AIO/TestRail/Xray API writes;
 - bidirectional synchronization;

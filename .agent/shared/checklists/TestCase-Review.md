@@ -52,6 +52,8 @@ Apply this checklist after the test case artifact has been completed.
 | Separate per-testcase/nested steps tables are not used. | MUST |
 | Ordered steps are represented in the `Test Steps` cell using numbered `<br>` content. | MUST |
 | Supporting sections do not duplicate or fragment the canonical testcase inventory. | MUST |
+| When `## Execution History` exists: headers are `Execution Date`, `Test Case ID`, `Status`, `Build / Environment`, `BUG ID`, `Note`; dates are real `mm/dd/yyyy` dates; every `Test Case ID` exists in the inventory; statuses are `PASS`, `FAIL`, `NOT RUN`, or `PENDING`; rows are append-only; a `BUG ID` once linked to a case is not removed by a later run. | MUST |
+| When `## Bug Tracking` exists: headers are `Bug ID`, `Type`, `Bug Priority`, `Bug Status`, `Jira Status`, `Updated`, `Note`; each ticket key appears once; priority is `Critical`, `High`, `Medium`, or `Low`; status is `Open`, `In Progress`, `Ready to Test`, or `Done`; every `BUG ID` of `## Execution History` has a row. | MUST |
 
 ### 2. Completeness
 

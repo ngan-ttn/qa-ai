@@ -121,6 +121,7 @@ The complete executable testcase inventory MUST be rendered as **one canonical M
 - Ordered steps MUST remain inside the `Test Steps` cell using numbered text separated by `<br>`.
 - Shared suite-level context may remain in separate sections, but case-specific setup/data/expected results must remain visible in the row.
 - Clarification-dependent cases without an authoritative oracle MUST remain outside the executable `TC-*` inventory.
+- If the existing file has an `## Execution History` or `## Bug Tracking` section (see `shared/templates/TestCase.md`), keep both unchanged and in place when the cases are regenerated or edited. This skill never writes execution results or ticket status; it does not add, edit, or remove history or bug rows.
 
 The executable inventory uses these canonical columns:
 
@@ -222,6 +223,7 @@ Validate that:
 - coverage-review findings are closed only where testcase-level precision is source-supported;
 - all reported testcase/scenario/coverage counts reconcile with actual unique IDs/rows;
 - the canonical testcase table remains readable and export-friendly;
+- an existing `## Execution History` section and `## Bug Tracking` section are preserved unchanged;
 - cases can be executed without downstream consumers having to infer missing core logic.
 
 Any failure of the mandatory canonical representation is a format-validation failure and must be corrected before delivery.

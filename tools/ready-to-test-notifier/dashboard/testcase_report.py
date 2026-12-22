@@ -20,14 +20,15 @@ NS = {
 
 TC_STATUSES = ["PASS", "FAIL", "NOT RUN", "PENDING"]
 BUG_PRIORITIES = ["Critical", "High", "Medium", "Low"]
-BUG_STATUSES = ["Open", "In Progress", "Resolved", "Closed"]
+BUG_STATUSES = ["Open", "In Progress", "Ready to Test", "Done"]
 TC_STATUS_COLORS = {"PASS": "#70AD47", "FAIL": "#FF5050", "NOT RUN": "#BFBFBF", "PENDING": "#FFD966"}
 BUG_PRIORITY_COLORS = {"Critical": "#C00000", "High": "#FF5050", "Medium": "#FFD966", "Low": "#70AD47"}
-BUG_STATUS_COLORS = {"Open": "#FF5050", "In Progress": "#FFD966", "Resolved": "#5B9BD5", "Closed": "#70AD47"}
+BUG_STATUS_COLORS = {"Open": "#FF5050", "In Progress": "#FFD966", "Ready to Test": "#5B9BD5", "Done": "#70AD47"}
 OTHER = "Khác"
 BLANK = "Chưa ghi"
 SAMPLE_PROJECT = "Mẫu"
 TEST_CASE_SHEET = "Test Cases"
+BUG_SHEET = "Bug Tracking"
 SAMPLE_HINTS = ("sample", "demo", "example", "template")
 
 _cache: dict[tuple[str, float], dict] = {}
@@ -103,28 +104,68 @@ def _distribution(values, allowed: list[str], colors: dict[str, str], total: int
     return items
 
 
+def _bug_ids(text: str) -> list[str]:
+    """Distinct bug IDs in a BUG ID cell. One cell may hold several IDs separated by ; , or spaces."""
+    found: list[str] = []
+    for token in re.split(r"[;,\s]+", text or ""):
+        token = token.strip()
+        if token and token.upper() not in (b.upper() for b in found):
+            found.append(token)
+    return found
+
+
+def _aligned(cell: str, count: int) -> list[str]:
+    """Values of a Bug Priority / Bug Status cell for `count` BUG IDs: `a; b` is matched by position, one value applies to all."""
+    parts = [part.strip() for part in (cell or "").split(";")]
+    parts = ["" if part == "-" else part for part in parts]
+    if len(parts) == count:
+        return parts
+    if len(parts) == 1:
+        return parts * count
+    return [""] * count
+
+
+def _merge_bug(bugs: dict, bug_id: str, priority: str, status: str) -> None:
+    """Record one real bug once, however many test cases or files mention it.
+
+    The first value wins; a blank (BLANK) field is filled by a later row that has it.
+    """
+    key = bug_id.upper()
+    old = bugs.get(key)
+    if old is None:
+        bugs[key] = (priority, status)
+        return
+    bugs[key] = (old[0] if old[0] != BLANK else priority, old[1] if old[1] != BLANK else status)
+
+
+def _bug_counts(bugs: dict) -> dict:
+    """bugs: BUG ID -> (priority, status). Every bug counts once."""
+    total = len(bugs)
+    return {
+        "total": total,
+        "priority": _distribution([p for p, _ in bugs.values()], BUG_PRIORITIES, BUG_PRIORITY_COLORS, total),
+        "status": _distribution([s for _, s in bugs.values()], BUG_STATUSES, BUG_STATUS_COLORS, total),
+    }
+
+
 def _new_bucket() -> dict:
-    return {"total": 0, "status": Counter(), "bug_total": 0, "bug_priority": Counter(), "bug_status": Counter()}
+    return {"total": 0, "status": Counter(), "bugs": {}}
 
 
 def _add_bucket(target: dict, source: dict) -> None:
     target["total"] += source["total"]
-    target["bug_total"] += source["bug_total"]
-    for key in ("status", "bug_priority", "bug_status"):
-        target[key].update(source[key])
+    target["status"].update(source["status"])
+    for bug_id, (priority, status) in source["bugs"].items():
+        _merge_bug(target["bugs"], bug_id, priority, status)
 
 
 def _bucket_view(bucket: dict, name: str) -> dict:
-    total, bugs = bucket["total"], bucket["bug_total"]
+    total = bucket["total"]
     return {
         "name": name,
         "total": total,
         "status": _distribution(bucket["status"], TC_STATUSES, TC_STATUS_COLORS, total),
-        "bugs": {
-            "total": bugs,
-            "priority": _distribution(bucket["bug_priority"], BUG_PRIORITIES, BUG_PRIORITY_COLORS, bugs),
-            "status": _distribution(bucket["bug_status"], BUG_STATUSES, BUG_STATUS_COLORS, bugs),
-        },
+        "bugs": _bug_counts(bucket["bugs"]),
     }
 
 
@@ -160,42 +201,63 @@ def _summarize(path: Path) -> dict:
     summary = {**base, "total": total, "has_execution": has_execution}
 
     statuses = [_canonical(get(r, "Status"), TC_STATUSES) if has_execution else BLANK for r in records]
-    summary["_records"] = [
-        {
-            "id": get(record, "Test Case ID"),
-            "status": status,
-            "bug": (
-                (_canonical(get(record, "Bug Priority"), BUG_PRIORITIES), _canonical(get(record, "Bug Status"), BUG_STATUSES))
-                if has_execution and get(record, "BUG ID") else None
-            ),
-        }
-        for record, status in zip(records, statuses)
-    ]
+    summary["_records"] = [{"id": get(record, "Test Case ID"), "status": status} for record, status in zip(records, statuses)]
     if not has_execution:
         return summary
 
     summary["status"] = _distribution(statuses, TC_STATUSES, TC_STATUS_COLORS, total)
     bug_records = [r for r in records if get(r, "BUG ID")]
-    bug_total = len(bug_records)
-    priorities = [_canonical(get(r, "Bug Priority"), BUG_PRIORITIES) for r in bug_records]
-    bug_statuses = [_canonical(get(r, "Bug Status"), BUG_STATUSES) for r in bug_records]
-    summary["bugs"] = {
-        "total": bug_total,
-        "priority": _distribution(priorities, BUG_PRIORITIES, BUG_PRIORITY_COLORS, bug_total),
-        "status": _distribution(bug_statuses, BUG_STATUSES, BUG_STATUS_COLORS, bug_total),
-    }
-    summary["bug_rows"] = [
-        {
-            "test_case_id": get(r, "Test Case ID"),
-            "title": get(r, "Test Case Title"),
-            "status": _canonical(get(r, "Status"), TC_STATUSES),
-            "bug_id": get(r, "BUG ID"),
-            "bug_priority": _canonical(get(r, "Bug Priority"), BUG_PRIORITIES),
-            "bug_status": _canonical(get(r, "Bug Status"), BUG_STATUSES),
-            "note": get(r, "Note"),
-        }
-        for r in bug_records
-    ]
+
+    # One entry per ticket. A workbook with a `Bug Tracking` sheet is the source of truth for priority and status of
+    # each ticket, so a test case with several bugs counts every bug under its own priority and status. Older
+    # workbooks have no such sheet: then the per-row cells are used, matched to the BUG IDs by position.
+    tracking: dict[str, tuple[str, str]] = {}
+    bug_sheet = read_sheet(path, BUG_SHEET)
+    sheet_ids: list[str] = []
+    if bug_sheet:
+        bug_index = {name: i for i, name in enumerate(bug_sheet[0])}
+
+        def bug_get(row: list[str], name: str) -> str:
+            i = bug_index.get(name)
+            return row[i] if i is not None and i < len(row) else ""
+
+        for row in bug_sheet[1:]:
+            bug_id = bug_get(row, "Bug ID")
+            if bug_id:
+                sheet_ids.append(bug_id)
+                _merge_bug(
+                    tracking, bug_id,
+                    _canonical(bug_get(row, "Bug Priority"), BUG_PRIORITIES), _canonical(bug_get(row, "Bug Status"), BUG_STATUSES),
+                )
+
+    unique_bugs: dict = {}
+    for bug_id in sheet_ids:
+        _merge_bug(unique_bugs, bug_id, *tracking[bug_id.upper()])
+    bug_rows = []
+    for record in bug_records:
+        ids = _bug_ids(get(record, "BUG ID"))
+        priorities = _aligned(get(record, "Bug Priority"), len(ids))
+        bug_statuses = _aligned(get(record, "Bug Status"), len(ids))
+        for position, bug_id in enumerate(ids):
+            if bug_sheet:
+                priority, bug_status = tracking.get(bug_id.upper(), (BLANK, BLANK))
+            else:
+                priority = _canonical(priorities[position], BUG_PRIORITIES)
+                bug_status = _canonical(bug_statuses[position], BUG_STATUSES)
+            _merge_bug(unique_bugs, bug_id, priority, bug_status)
+            bug_rows.append({
+                "test_case_id": get(record, "Test Case ID"),
+                "title": get(record, "Test Case Title"),
+                "status": _canonical(get(record, "Status"), TC_STATUSES),
+                "bug_id": bug_id,
+                "bug_priority": priority,
+                "bug_status": bug_status,
+                "note": get(record, "Note"),
+            })
+    # `bugs.total` is the number of distinct bug IDs, not the number of test cases that mention a bug.
+    summary["_bugs"] = unique_bugs
+    summary["bugs"] = _bug_counts(unique_bugs)
+    summary["bug_rows"] = bug_rows
     summary["fail_without_bug"] = [
         {"test_case_id": get(r, "Test Case ID"), "title": get(r, "Test Case Title"), "note": get(r, "Note")}
         for r, status in zip(records, statuses)
@@ -262,11 +324,6 @@ def discover(repo_root: Path) -> list[dict]:
 def _add_record(bucket: dict, record: dict) -> None:
     bucket["total"] += 1
     bucket["status"][record["status"]] += 1
-    if record["bug"]:
-        priority, bug_status = record["bug"]
-        bucket["bug_total"] += 1
-        bucket["bug_priority"][priority] += 1
-        bucket["bug_status"][bug_status] += 1
 
 
 def overview(items: list[dict], include_samples: bool) -> dict:
@@ -321,6 +378,9 @@ def overview(items: list[dict], include_samples: bool) -> dict:
                 counted += 1
                 _add_record(module["bucket"], record)
                 _add_record(entry["overall"], record)
+            for bug_id, (priority, bug_status) in (summary.get("_bugs") or {}).items():  # each ticket once per module/project
+                _merge_bug(module["bucket"]["bugs"], bug_id, priority, bug_status)
+                _merge_bug(entry["overall"]["bugs"], bug_id, priority, bug_status)
             module["files"].append({"id": item["id"], "name": item["path"].name, "total": summary["total"], "counted": counted})
             module["has_execution"] = module["has_execution"] or summary["has_execution"]
             entry["sources"].append({"label": item["label"], "total": summary["total"], "has_execution": summary["has_execution"]})

@@ -17,7 +17,7 @@ EXPORT_DIR = Path(__file__).resolve().parent
 ROOT = EXPORT_DIR.parents[1]
 if str(EXPORT_DIR) not in sys.path:
     sys.path.insert(0, str(EXPORT_DIR))
-from parse_testcases import parse as parse_testcases
+from parse_testcases import BUG_TRACKING_KEYS, BUG_TRACKING_HEADERS, bug_rows, latest_executions, operational_values, parse as parse_testcases
 from parse_coverage import parse as parse_coverage
 from parse_regression import parse as parse_regression
 from parse_scenarios import parse as parse_scenarios
@@ -29,14 +29,16 @@ SC_KEYS = ["scenario_id", "module_feature", "scenario", "type", "preconditions_c
 
 TC_HEADERS = ["Test Case ID", "Module / Function", "Scenario ID", "Test Case Title", "Preconditions / Setup", "Test Steps", "Test Data", "Expected Result", "Priority", "Traceability"]
 TC_KEYS = ["test_case_id", "module_function", "scenario_id", "title", "preconditions_setup", "steps", "test_data", "expected_result", "priority", "traceability"]
-TC_OPERATIONAL_HEADERS = ["Status", "BUG ID", "Bug Priority", "Bug Status", "Note"]
+TC_OPERATIONAL_HEADERS = ["Status", "Execution Date", "BUG ID", "Bug Priority", "Bug Status", "Note"]
 TC_STATUSES = ["PASS", "FAIL", "NOT RUN", "PENDING"]
 TC_STATUS_COLORS = {"PASS": "70AD47", "FAIL": "FF5050", "NOT RUN": "BFBFBF", "PENDING": "FFD966"}
 BUG_PRIORITIES = ["Critical", "High", "Medium", "Low"]
 BUG_PRIORITY_COLORS = {"Critical": "C00000", "High": "FF5050", "Medium": "FFD966", "Low": "70AD47"}
-BUG_STATUSES = ["Open", "In Progress", "Resolved", "Closed"]
-BUG_STATUS_COLORS = {"Open": "FF5050", "In Progress": "FFD966", "Resolved": "5B9BD5", "Closed": "70AD47"}
+BUG_STATUSES = ["Open", "In Progress", "Ready to Test", "Done"]
+BUG_STATUS_COLORS = {"Open": "FF5050", "In Progress": "FFD966", "Ready to Test": "5B9BD5", "Done": "70AD47"}
 REPORT_SHEET = "Report Test Case"
+BUG_SHEET = "Bug Tracking"
+DATE_FORMAT = "mm/dd/yyyy"
 
 COVERAGE_HEADERS = ["Coverage Finding ID", "Coverage Status", "Related Source", "Current Evidence", "Finding", "Priority", "Recommended Owning Action"]
 COVERAGE_KEYS = ["coverage_finding_id", "coverage_status", "related_source", "current_evidence", "finding", "priority", "recommended_owning_action"]
@@ -50,7 +52,7 @@ COLUMN_WIDTHS = {
     "Requirement / Rule Traceability": 38, "Risk Traceability": 20,
     "Test Case ID": 16, "Module / Function": 24, "Scenario ID": 18, "Test Case Title": 36,
     "Preconditions / Setup": 40, "Test Steps": 55, "Test Data": 36, "Expected Result": 55,
-    "Priority": 14, "Traceability": 34, "Status": 16, "BUG ID": 16,
+    "Priority": 14, "Traceability": 34, "Status": 16, "Execution Date": 16, "BUG ID": 16,
     "Bug Priority": 16, "Bug Status": 18, "Note": 36,
     "Coverage Finding ID": 20, "Coverage Status": 20, "Related Source": 38, "Current Evidence": 38,
     "Finding": 55, "Recommended Owning Action": 55,
@@ -284,15 +286,17 @@ def _pie(ws, title: str, first: int, last: int, colors: list[str], anchor: str) 
     ws.add_chart(chart, anchor)
 
 
-def _write_testcase_report(wb, record_count: int) -> None:
+def _write_testcase_report(wb, record_count: int, bug_count: int) -> None:
     from openpyxl.styles import Alignment, Font
 
     ws = wb.create_sheet(REPORT_SHEET, 0)
     last = max(record_count + 1, 2)
+    bug_last = max(bug_count + 1, 2)
     status_range = f"'Test Cases'!$K$2:$K${last}"
-    bug_range = f"'Test Cases'!$L$2:$L${last}"
-    bug_priority_range = f"'Test Cases'!$M$2:$M${last}"
-    bug_status_range = f"'Test Cases'!$N$2:$N${last}"
+    # Bugs are counted once each from the Bug Tracking sheet (one row per ticket), not once per test case.
+    bug_range = f"'{BUG_SHEET}'!$A$2:$A${bug_last}"
+    bug_priority_range = f"'{BUG_SHEET}'!$C$2:$C${bug_last}"
+    bug_status_range = f"'{BUG_SHEET}'!$D$2:$D${bug_last}"
     ws["A1"] = "Test Case Report"
     ws["A1"].font = _font(True)
     ws["A3"] = "Total test cases"
@@ -307,7 +311,7 @@ def _write_testcase_report(wb, record_count: int) -> None:
     _pie(ws, "Test case status", status_first, status_last, [TC_STATUS_COLORS[item] for item in TC_STATUSES], "D3")
     ws["A13"] = "Total bugs"
     ws["A13"].font = _font(True)
-    total_bugs = ws.cell(13, 2, f"=COUNTA({bug_range})" if record_count else 0)
+    total_bugs = ws.cell(13, 2, f"=COUNTA({bug_range})")
     _style_count(total_bugs)
     priority_first, priority_last, priority_total = _count_block(ws, 15, "Bug priority", BUG_PRIORITIES, BUG_PRIORITY_COLORS, bug_priority_range)
     _pie(ws, "Bug priority", priority_first, priority_last, [BUG_PRIORITY_COLORS[item] for item in BUG_PRIORITIES], "D20")
@@ -362,12 +366,55 @@ def _add_status_validation(ws, record_count: int) -> None:
                 fill=PatternFill(fill_type="solid", start_color=color, end_color=color, fgColor=color),
             ),
         )
-    priority_list = DataValidation(type="list", formula1='"Critical,High,Medium,Low"', allow_blank=True)
-    priority_list.add(f"M2:M{record_count + 1}")
-    ws.add_data_validation(priority_list)
-    bug_status_list = DataValidation(type="list", formula1='"Open,In Progress,Resolved,Closed"', allow_blank=True)
-    bug_status_list.add(f"N2:N{record_count + 1}")
-    ws.add_data_validation(bug_status_list)
+    _format_date_column(ws, 12, 2, record_count + 1)
+
+
+def _to_date(text: object):
+    """mm/dd/yyyy text -> datetime; anything else is left as it is."""
+    if isinstance(text, str) and re.fullmatch(r"\d{2}/\d{2}/\d{4}", text.strip()):
+        try:
+            return datetime.strptime(text.strip(), "%m/%d/%Y")
+        except ValueError:
+            return text
+    return text
+
+
+def _format_date_column(ws, column: int, first_row: int, last_row: int) -> None:
+    """Store dates as real Excel dates shown as mm/dd/yyyy, so a date can be picked or typed in Excel."""
+    if last_row < first_row:
+        return
+    from openpyxl.styles import Alignment
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    for row in range(first_row, last_row + 1):
+        cell = ws.cell(row, column)
+        cell.value = _to_date(cell.value) or None
+        cell.number_format = DATE_FORMAT
+        cell.alignment = Alignment(vertical="center", horizontal="center")
+    rule = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True)
+    rule.error = "Enter a date as mm/dd/yyyy"
+    rule.errorTitle = "Invalid date"
+    letter = ws.cell(1, column).column_letter
+    rule.add(f"{letter}{first_row}:{letter}{last_row}")
+    ws.add_data_validation(rule)
+
+
+def _write_bug_sheet(wb, rows: list[list[str]]) -> None:
+    """One row per ticket: the report counts bugs from here, so a bug linked to many test cases counts once."""
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    ws = wb.create_sheet(BUG_SHEET)
+    ws.append(BUG_TRACKING_HEADERS)
+    for row in rows:
+        ws.append(row)
+    _format_sheet(ws, BUG_TRACKING_HEADERS)
+    if rows:
+        last = len(rows) + 1
+        for column, values in (("C", BUG_PRIORITIES), ("D", BUG_STATUSES)):
+            rule = DataValidation(type="list", formula1='"' + ",".join(values) + '"', allow_blank=True)
+            rule.add(f"{column}2:{column}{last}")
+            ws.add_data_validation(rule)
+        _format_date_column(ws, 6, 2, last)
 
 
 def _fix_chart_numfmt(path: Path) -> None:
@@ -391,8 +438,12 @@ def _write_xlsx(model: dict[str, object], output: Path) -> None:
 
     headers, rows, sheet = _rows(model)
     if model["artifact_type"] == "test-cases":
+        # Status, Execution Date, BUG ID, and Note come from the latest row of `## Execution History` in the
+        # Markdown source; a test case that was never executed is NOT RUN. Bug Priority and Bug Status come from the Bug Tracking section.
         headers = [*headers, *TC_OPERATIONAL_HEADERS]
-        rows = [row + ["NOT RUN", "", "", "", ""] for row in rows]
+        latest = latest_executions(model["executions"])
+        rows = [row + [_string(value) for value in operational_values(latest.get(row[0]), model["bugs"])] for row in rows]
+        bug_table = [[_string(item[key]) for key in BUG_TRACKING_KEYS] for item in bug_rows(model)]
     wb = Workbook()
     ws = wb.active
     ws.title = sheet[:31]
@@ -402,7 +453,8 @@ def _write_xlsx(model: dict[str, object], output: Path) -> None:
     _format_sheet(ws, headers)
     if model["artifact_type"] == "test-cases":
         _add_status_validation(ws, len(rows))
-        _write_testcase_report(wb, len(rows))
+        _write_bug_sheet(wb, bug_table)
+        _write_testcase_report(wb, len(rows), len(bug_table))
 
     if model["artifact_type"] == "regression-analysis":
         tier_headers = ["Tier", "Reference ID"]

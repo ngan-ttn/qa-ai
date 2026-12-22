@@ -7,12 +7,13 @@ import hashlib
 import json
 import re
 import sys
+from datetime import date, datetime
 from pathlib import Path
 
 EXPORT_DIR = Path(__file__).resolve().parent
 if str(EXPORT_DIR) not in sys.path:
     sys.path.insert(0, str(EXPORT_DIR))
-from parse_testcases import parse as parse_testcases
+from parse_testcases import BUG_TRACKING_KEYS, bug_rows, latest_executions, operational_values, parse as parse_testcases
 from parse_coverage import parse as parse_coverage
 from parse_regression import parse as parse_regression
 from parse_scenarios import parse as parse_scenarios
@@ -24,7 +25,7 @@ SC_KEYS = ["scenario_id", "module_feature", "scenario", "type", "preconditions_c
 
 TC_HEADERS = ["Test Case ID", "Module / Function", "Scenario ID", "Test Case Title", "Preconditions / Setup", "Test Steps", "Test Data", "Expected Result", "Priority", "Traceability"]
 TC_KEYS = ["test_case_id", "module_function", "scenario_id", "title", "preconditions_setup", "steps", "test_data", "expected_result", "priority", "traceability"]
-TC_OPERATIONAL_HEADERS = ["Status", "BUG ID", "Bug Priority", "Bug Status", "Note"]
+TC_OPERATIONAL_HEADERS = ["Status", "Execution Date", "BUG ID", "Bug Priority", "Bug Status", "Note"]
 EXECUTION_STATUSES = ["PASS", "FAIL", "NOT RUN", "PENDING"]
 REPORT_SHEET = "Report Test Case"
 
@@ -51,6 +52,8 @@ BR_RE = re.compile(r"\s*<br\s*/?>\s*", re.I)
 def _norm(value: object) -> str:
     if value is None:
         return ""
+    if isinstance(value, (datetime, date)):  # an Excel date cell is compared as mm/dd/yyyy
+        return value.strftime("%m/%d/%Y")
     # <br> in Markdown and a real line break in XLSX/CSV are semantically equal.
     return BR_RE.sub("\n", str(value).replace("\r\n", "\n").replace("\r", "\n")).strip()
 
@@ -117,11 +120,26 @@ def _testcase_report_errors(export_path: Path) -> list[str]:
     formulas = [str(cell.value) for row in ws.iter_rows() for cell in row if isinstance(cell.value, str) and cell.value.startswith("=")]
     if not any("COUNTIF('Test Cases'!$K$" in formula for formula in formulas):
         errors.append(f"{REPORT_SHEET} sheet does not count Status from the Test Cases sheet")
-    if not any("COUNTA('Test Cases'!$L$" in formula for formula in formulas):
-        errors.append(f"{REPORT_SHEET} sheet does not count BUG ID values")
+    if not any("COUNTA('Bug Tracking'!$A$" in formula for formula in formulas):
+        errors.append(f"{REPORT_SHEET} sheet does not count the tickets of the Bug Tracking sheet")
     if len(ws._charts) != 3:
         errors.append(f"{REPORT_SHEET} sheet must contain 3 pie charts")
     return errors
+
+
+def _bug_sheet_errors(export_path: Path, model: dict[str, object]) -> list[str]:
+    """The Bug Tracking sheet must equal the Bug Tracking table of the source (one row per ticket)."""
+    from openpyxl import load_workbook
+
+    wb = load_workbook(export_path, data_only=True)
+    if "Bug Tracking" not in wb.sheetnames:
+        return ["Bug Tracking sheet is missing"]
+    rows = list(wb["Bug Tracking"].iter_rows(values_only=True))
+    expected = [[_norm(item[key]) for key in BUG_TRACKING_KEYS] for item in bug_rows(model)]
+    actual = [[_norm(value) for value in row[:len(BUG_TRACKING_KEYS)]] for row in rows[1:] if any(value not in (None, "") for value in row)]
+    if actual != expected:
+        return ["Bug Tracking sheet differs from the Bug Tracking section of the source; export the source again"]
+    return []
 
 
 def validate(source: Path, export_path: Path, artifact_type: str) -> list[str]:
@@ -149,6 +167,19 @@ def validate(source: Path, export_path: Path, artifact_type: str) -> list[str]:
         width = len(expected_headers)
         normalized_actual = [[_norm(value) for value in row[:width]] for row in actual_rows]
         errors.extend(_testcase_report_errors(export_path))
+        errors.extend(_bug_sheet_errors(export_path, model))
+        # Status, Execution Date, BUG ID, and Note are derived from the latest `## Execution History` row of each case.
+        latest = latest_executions(model["executions"])
+        for row, source_row in zip(actual_rows, expected_rows):
+            expected_ops = [_norm(value) for value in operational_values(latest.get(source_row[0]), model["bugs"])]
+            actual_ops = [_norm(value) for value in row[width:width + len(TC_OPERATIONAL_HEADERS)]]
+            actual_ops += [""] * (len(TC_OPERATIONAL_HEADERS) - len(actual_ops))
+            # Bug Priority and Bug Status come from `## Bug Tracking`, the others from `## Execution History`.
+            for position, (exp, act) in enumerate(zip(expected_ops, actual_ops)):
+                if exp != act:
+                    section = "Bug Tracking" if position in (3, 4) else "Execution History"
+                    errors.append(f"{source_row[0]}: {TC_OPERATIONAL_HEADERS[position]} in the export differs from {section} in the source (expected {exp!r}, found {act!r}); export the source again")
+                    break
     else:
         if actual_headers != expected_headers:
             errors.append(f"header mismatch: expected={expected_headers} actual={actual_headers}")

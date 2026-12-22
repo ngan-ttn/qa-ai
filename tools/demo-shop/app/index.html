@@ -17,7 +17,9 @@
   input[type=text], input[type=password] { padding: 8px; border: 1px solid #bbb; border-radius: 6px; flex: 1; min-width: 0; }
   button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
   button.qty { padding: 4px 10px; background: #e5e7eb; color: #111; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
   #qty { min-width: 24px; text-align: center; }
+  .limit { margin: 0 0 6px; font-size: 14px; color: #b91c1c; }
   .msg { margin-top: 10px; min-height: 20px; font-size: 14px; }
   .ok { color: #15803d; } .err { color: #b91c1c; }
   .total { font-size: 18px; font-weight: 600; }
@@ -47,10 +49,12 @@
 
   <section class="card" id="cartView">
     <h1>Cart</h1>
+    <div id="cartBanner" class="msg ok hidden" role="status"></div>
     <div class="row"><span>Notebook ($100.00 each)</span>
       <span><button class="qty" id="qtyMinus" aria-label="Decrease quantity">-</button>
       <span id="qty">1</span>
       <button class="qty" id="qtyPlus" aria-label="Increase quantity">+</button></span></div>
+    <div id="limitMsg" class="limit hidden" role="status"></div>
     <div class="row voucher-row"><input type="text" id="voucher" placeholder="Voucher code" aria-label="Voucher code"><button id="apply">Apply</button></div>
     <div id="cartMsg" class="msg" role="status"></div>
     <div class="row"><span>Subtotal</span><span id="subtotal">$100.00</span></div>
@@ -69,14 +73,114 @@
 </div>
 
 <script>
-// ---- build selection: ?v=1.0.0 | 1.0.1 | 1.0.2 (default 1.0.0) ----
-const KNOWN = ["1.0.0", "1.0.1", "1.0.2"];
-const BUILD = new URLSearchParams(location.search).get("v") || "1.0.0";
+// ---- build selection: ?v=1.0.0 | 1.0.1 | 1.0.2 | 1.1.0 (default 1.0.0) ----
+// 1.0.x: seeded-defect builds for the bug flow. 1.1.0: built to match REQUIREMENTS.md REV-004, no seeded defects.
+const KNOWN = ["1.0.0", "1.0.1", "1.0.2", "1.1.0"];
+const PARAMS = new URLSearchParams(location.search);
+const BUILD = PARAMS.get("v") || "1.0.0";
 
 if (!KNOWN.includes(BUILD)) {
   document.getElementById("blocked").classList.remove("hidden");
   document.getElementById("blockedText").textContent =
     "Build " + BUILD + " is not deployed to the demo environment. Available builds: " + KNOWN.join(", ") + ".";
+} else if (BUILD === "1.1.0") {
+  document.getElementById("app").classList.remove("hidden");
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => "$" + n.toFixed(2);
+
+  // Test-environment hook (not a product requirement): ?lockMinutes=5 changes the lock duration for fast tests.
+  // Default is 5 hours (DEMO-R14). The lock always counts from the third failed attempt (DEMO-R25).
+  const lockParam = parseFloat(PARAMS.get("lockMinutes"));
+  const LOCK_MS = (lockParam > 0 ? lockParam : 300) * 60 * 1000;
+  $("build").textContent = BUILD + " (lock " + (lockParam > 0 ? lockParam + " min" : "5 h") + ")";
+
+  // ---- state kept after reload (DEMO-R17, DEMO-R28): quantity, applied voucher, failed count, lock ----
+  const STORE_KEY = "demoshop." + BUILD + ".state";
+  const state = { qty: 1, voucher: null, failed: 0, lockedUntil: null };
+  try { Object.assign(state, JSON.parse(localStorage.getItem(STORE_KEY) || "{}")); } catch (e) {}
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} };
+
+  // ---- routing ----
+  function route() {
+    const login = location.hash === "#login";
+    $("cartView").classList.toggle("hidden", login);
+    $("loginView").classList.toggle("hidden", !login);
+    $("navCart").classList.toggle("active", !login);
+    $("navLogin").classList.toggle("active", login);
+    if (login) { $("loginMsg").textContent = ""; $("cartBanner").classList.add("hidden"); }
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  // ---- cart ----
+  const VOUCHERS = { SAVE10: { type: "percent", value: 0.10 }, FLAT150: { type: "flat", value: 150 } };
+  const UNIT = 100, QTY_MAX = 5, QTY_MIN = 1;
+  function cartMsg(text, ok) { const m = $("cartMsg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = text; }
+
+  function recalc() {
+    const subtotal = UNIT * state.qty;
+    const v = state.voucher ? VOUCHERS[state.voucher.key] : null;
+    const nominal = v ? (v.type === "percent" ? subtotal * v.value : v.value) : 0; // DEMO-R10, DEMO-R11
+    const total = Math.max(0, subtotal - nominal);                                  // DEMO-R4
+    $("qty").textContent = state.qty;
+    $("qtyPlus").disabled = state.qty >= QTY_MAX;                                    // DEMO-R8, DEMO-R19
+    $("qtyMinus").disabled = state.qty <= QTY_MIN;                                   // DEMO-R9, DEMO-R20
+    const lim = $("limitMsg");
+    lim.textContent = state.qty >= QTY_MAX ? "Maximum quantity reached" : "";
+    lim.classList.toggle("hidden", state.qty < QTY_MAX);
+    $("subtotal").textContent = money(subtotal);
+    $("discount").textContent = money(nominal);
+    $("total").textContent = money(total);
+  }
+
+  $("qtyMinus").addEventListener("click", () => { if (state.qty > QTY_MIN) { state.qty--; save(); recalc(); } });
+  $("qtyPlus").addEventListener("click", () => { if (state.qty < QTY_MAX) { state.qty++; save(); recalc(); } });
+  $("apply").addEventListener("click", () => {
+    const code = $("voucher").value.trim();                                          // DEMO-R13, DEMO-R33
+    if (code === "") {                                                               // DEMO-R13, DEMO-R23, DEMO-R32
+      // Empty or whitespace-only Apply: no error. An applied voucher is not kept. The screen after the removal is not
+      // specified (DEMO-Q32); this build shows no message and recalculates the amounts.
+      cartMsg("", true);
+      if (state.voucher) { state.voucher = null; save(); recalc(); }
+      return;
+    }
+    const key = code.toUpperCase();                                                  // DEMO-R1
+    if (!Object.prototype.hasOwnProperty.call(VOUCHERS, key)) { cartMsg("Invalid voucher code", false); return; } // DEMO-R12
+    if (state.voucher) { cartMsg("A voucher is already applied", false); return; }   // DEMO-R3
+    state.voucher = { key, code }; save();
+    cartMsg("Voucher applied: " + code, true);                                       // DEMO-R22
+    recalc();
+  });
+  recalc();
+
+  // ---- login ----
+  const ACCOUNT = { username: "demo", password: "Pass@123" };
+  const FAIL_LIMIT = 3;
+  function loginMsg(text, ok) { const m = $("loginMsg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = text; }
+
+  $("signin").addEventListener("click", () => {
+    const u = $("username").value.trim();
+    const p = $("password").value;
+    if (u !== ACCOUNT.username) { loginMsg("Invalid username or password", false); return; } // DEMO-R6, DEMO-R15: not counted
+    const now = Date.now();
+    if (state.lockedUntil !== null && now >= state.lockedUntil) {                    // DEMO-R14, DEMO-R26: automatic unlock
+      state.lockedUntil = null; state.failed = 0; save();
+    }
+    if (state.lockedUntil !== null) { loginMsg("Account locked", false); return; }    // DEMO-R7, DEMO-R27: does not extend the lock
+    if (p !== ACCOUNT.password) {
+      state.failed++;
+      if (state.failed >= FAIL_LIMIT) state.lockedUntil = now + LOCK_MS;              // DEMO-R25: counted from the third failure
+      save();
+      loginMsg("Invalid username or password", false);
+      return;
+    }
+    state.failed = 0; save();                                                        // DEMO-R7: success resets the count
+    $("password").value = "";
+    const b = $("cartBanner"); b.textContent = "Đăng nhập thành công"; b.classList.remove("hidden"); // DEMO-R16
+    location.hash = "#cart";
+    route();
+    b.classList.remove("hidden");
+  });
 } else {
   document.getElementById("app").classList.remove("hidden");
   document.getElementById("build").textContent = BUILD;

@@ -51,7 +51,7 @@ Dashboard có hai tab: **Ticket chờ test** (inbox) và **Báo cáo test**.
 
 Tab **Báo cáo test** đi từ tổng quan xuống chi tiết:
 
-1. **Tất cả dự án:** số test case theo status (`PASS` / `FAIL` / `NOT RUN` / `PENDING`), donut tỷ lệ, bug theo priority (`Critical` / `High` / `Medium` / `Low`) và theo status (`Open` / `In Progress` / `Resolved` / `Closed`), bảng mỗi dự án một dòng.
+1. **Tất cả dự án:** số test case theo status (`PASS` / `FAIL` / `NOT RUN` / `PENDING`), donut tỷ lệ, bug theo priority (`Critical` / `High` / `Medium` / `Low`) và theo status (`Open` / `In Progress` / `Ready to Test` / `Done`), bảng mỗi dự án một dòng.
 2. **Bấm một dự án** (hoặc chọn ở ô **Dự án**): các số liệu trên chuyển sang dự án đó, bảng liệt kê các FRS của dự án.
 3. **Bấm một FRS:** số liệu của FRS đó, file FRS nguồn, danh sách file test case, test case có bug, và test case `FAIL` chưa có `BUG ID`.
 
@@ -60,11 +60,11 @@ Tab **Báo cáo test** đi từ tổng quan xuống chi tiết:
 Quy tắc dữ liệu:
 
 - Một dự án có nhiều FRS (mỗi FRS là một feature trong `workspace/projects/<project>/features/<feature>`). Một FRS có thể có nhiều file test case.
-- Nguồn: file Excel export, đọc sheet `Test Cases` (không cần Excel, không cần thêm thư viện). Dashboard quét `workspace/projects/*/features/*/exports/**/Test-Cases*.xlsx` và cấu trúc phẳng `workspace/projects/*/TestCase/<ticket>/Test-Cases*.xlsx` (dự án Demo; mỗi thư mục ticket là một module, nguồn là `Requirement/<ticket>/<ticket>.md`). Tổng bug là số dòng có `BUG ID`, cùng quy tắc với sheet `Report Test Case`.
+- Nguồn: file Excel export, đọc sheet `Test Cases` (không cần Excel, không cần thêm thư viện). Dashboard quét `workspace/projects/*/features/*/exports/**/Test-Cases*.xlsx` và cấu trúc phẳng `workspace/projects/*/TestCase/<ticket>/Test-Cases*.xlsx` (dự án Demo; mỗi thư mục ticket là một module, nguồn là `Requirement/<ticket>/<ticket>.md`). Tổng bug là số `BUG ID` khác nhau (không phải số test case có `BUG ID`): nhiều test case cùng ghi `KAN-8` thì chỉ tính 1 bug; một ô có thể ghi nhiều ID cách nhau bằng `;`, `,` hoặc khoảng trắng; ID không phân biệt hoa thường. Priority và status của bug lấy từ dòng đầu tiên có giá trị. Danh sách "Test case có bug" vẫn liệt kê từng test case. Sheet `Report Test Case` trong Excel vẫn đếm theo dòng.
 - Mỗi FRS cộng dồn **tất cả** file `Test-Cases*.xlsx` của feature đó. Nếu cùng một Test Case ID xuất hiện ở nhiều file trong cùng FRS thì chỉ tính một lần (file sửa gần nhất được ưu tiên) và dashboard báo số dòng trùng.
 - File có chữ `sample`, `demo`, `example`, `template` trong tên không được tính vào dự án thật. Ô **Gồm file mẫu** thêm nhóm "Mẫu" (chỉ file `shared/templates/export/Test-Cases.example.xlsx`), kèm cảnh báo là chưa phải kết quả thật.
 - File chưa có cột `Status` vẫn được tính vào tổng số test case, phần status hiện là `Chưa ghi`. Giá trị lạ hoặc để trống được đếm riêng, không bị bỏ sót.
-- Cập nhật Status/BUG ID trong Excel rồi lưu, dashboard tự đọc lại sau tối đa 15 giây hoặc khi bấm **Làm mới**.
+- Kết quả được ghi trong `Test-Cases.md` (mục `## Execution History`, mỗi lần chạy một dòng, ngày `mm/dd/yyyy`), file Excel chỉ hiển thị kết quả mới nhất của từng test case (cột `Status`, `Execution Date`, `BUG ID`, `Note`). Ghi kết quả bằng `scripts/export/record_execution.py`, script này cũng xuất lại Excel. Đừng gõ kết quả vào Excel vì lần xuất sau sẽ ghi đè. Một `BUG ID` đã gắn với test case thì được giữ khi chạy lại (kể cả khi PASS sau khi fix). Priority và status của bug (Bug, Task, Story) nằm trong mục `## Bug Tracking` của `Test-Cases.md`, mỗi ticket một dòng, và được đồng bộ từ Jira bằng `python scripts/export/sync_bugs.py <Test-Cases.md>` (status Jira được quy đổi: To Do / Waiting to Confirm / Reopened = Open; In Progress / In Review = In Progress; Ready to Test = Ready to Test; Done = Done). Dashboard tự đọc lại sau tối đa 15 giây hoặc khi bấm **Làm mới**.
 
 API: `GET /api/overview?samples=1|0` (số liệu theo dự án và FRS), `GET /api/testcases?file=<id>` (chi tiết một file, chỉ nhận file nằm trong danh sách đã quét).
 

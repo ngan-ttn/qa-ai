@@ -56,6 +56,12 @@ Supporting sections may explain shared context, but they **MUST NOT replace, dup
 ## Open Questions
 
 ## Coverage Summary
+
+## Execution History
+    → optional; added when the cases are first executed; one append-only table
+
+## Bug Tracking
+    → optional; one row per linked ticket (Bug, Task, Story, ...); kept in step with Jira
 ```
 
 ---
@@ -96,6 +102,49 @@ Supporting sections may explain shared context, but they **MUST NOT replace, dup
 
 ---
 
+## Execution History
+
+The Markdown test case file is the source of truth for execution results and keeps every run. Results are **not** written into the canonical test case table, which stays one row per `TC-*` with the 10 columns above. They are appended to one optional table under `## Execution History`, placed after `## Coverage Summary`:
+
+| Execution Date | Test Case ID | Status | Build / Environment | BUG ID | Note |
+|---|---|---|---|---|---|
+| 12/22/2026 | TC-001 | PASS | <build, browser, device> |  | <what was observed> |
+| 12/23/2026 | TC-001 | FAIL | <build, browser, device> | <BUG-ID> | <what was observed> |
+
+Rules:
+
+1. One row per test case per run. Rows are only **appended**; an earlier row is never edited or deleted. A wrong entry is corrected by a new row with a note.
+2. `Execution Date` uses `mm/dd/yyyy` (two-digit month and day, four-digit year), for example `12/22/2026`. It is the date the case was executed.
+3. `Test Case ID` MUST exist in the canonical table. `Status` is `PASS`, `FAIL`, `NOT RUN`, or `PENDING`. `PENDING` is a case that is started but not finished or not run on every required browser/environment.
+4. `Build / Environment` records the build under test and the browser, device, or setup, so that a result can be repeated and compared.
+5. `BUG ID` is the key of the ticket that explains a `FAIL`, blocked, or `PENDING` case (a Bug, Task, or Story; several keys are separated by `; `). Once a case is linked to a ticket, **the key stays**: a later run of the same case keeps the key even when it passes after the fix, so the link is never lost. `Note` records the observation or the reason for the status. A `|` inside a cell is written as `\|`.
+6. The **current result** of a test case is its latest row: the newest `Execution Date`, and for the same date the row that comes later in the table. A case without a row is `NOT RUN`. The history table does not repeat test case content, so it does not duplicate the inventory.
+7. Generating, regenerating, or reviewing test cases MUST preserve this section unchanged. If a test case is removed, its history rows stay as the record of what was run.
+8. An export reads the current result of each case from this section (see `shared/standards/Export.md`). Do not keep results anywhere else.
+
+`scripts/export/record_execution.py` appends rows (it copies the `BUG ID` of the previous latest row when a new result does not name one) and exports the workbook again.
+
+---
+
+## Bug Tracking
+
+Priority and status belong to the ticket, not to a run, so they are kept once per ticket in one optional table under `## Bug Tracking`, placed after `## Execution History`:
+
+| Bug ID | Type | Bug Priority | Bug Status | Jira Status | Updated | Note |
+|---|---|---|---|---|---|---|
+| <BUG-ID> | Bug | Low | Open | To Do | 12/22/2026 | <short remark> |
+
+Rules:
+
+1. One row per ticket key used in the `BUG ID` column of `## Execution History`. A key appears once, however many test cases or runs mention it. The ticket may be a Bug, Task, Story, or another issue type; `Type` records which.
+2. `Bug Priority` is `Critical`, `High`, `Medium`, or `Low`. `Bug Status` is `Open`, `In Progress`, `Ready to Test`, or `Done`. Either may be empty until it is synced.
+3. `Jira Status` is the status as written on the tracker. `Bug Status` is derived from it (`To Do`, `Waiting to Confirm`, `Reopened` -> `Open`; `In Progress`, `In Review` -> `In Progress`; `Ready to Test` -> `Ready to Test`; `Done` -> `Done`); a tracker status outside this table leaves `Bug Status` empty instead of guessing.
+4. `Updated` is the `mm/dd/yyyy` date on which the row last changed. `Note` is free text and is kept when the row is synced.
+5. Rows are not deleted, so a fixed ticket stays visible. When a ticket changes status, its row changes; the history of test runs is not touched.
+6. `scripts/export/sync_bugs.py` reads the tickets from Jira and updates this table, then exports the workbook again. The workbook columns `Bug Priority` and `Bug Status` are read from this table through the `BUG ID` of the latest row of each case (the first key when there are several).
+
+---
+
 ## Section Descriptions
 
 | Section | Description |
@@ -107,6 +156,8 @@ Supporting sections may explain shared context, but they **MUST NOT replace, dup
 | Execution Notes | Record important execution considerations or limitations. |
 | Open Questions | Record unresolved behavior that prevents an authoritative expected result. |
 | Coverage Summary | Summarize scenario/rule coverage and known gaps. |
+| Execution History | Optional append-only record of every execution (date, test case, status, build/environment, bug, note). Defined above. |
+| Bug Tracking | Optional one-row-per-ticket table with type, priority, status, Jira status, and last update. Defined above. |
 
 ---
 
@@ -153,7 +204,9 @@ Before delivery, verify that:
 - each executable testcase traces to at least one approved scenario;
 - clarification-dependent behavior without an authoritative oracle is excluded from executable rows;
 - shared sections do not hide required case-specific setup or data;
-- supporting tables do not duplicate the canonical testcase inventory.
+- supporting tables do not duplicate the canonical testcase inventory;
+- when `## Execution History` exists, its headers are exactly `Execution Date`, `Test Case ID`, `Status`, `Build / Environment`, `BUG ID`, `Note`; every date is a real `mm/dd/yyyy` date; every `Test Case ID` exists in the canonical table; every status is `PASS`, `FAIL`, `NOT RUN`, or `PENDING`; and no earlier row was changed or removed;
+- when `## Bug Tracking` exists, its headers are exactly `Bug ID`, `Type`, `Bug Priority`, `Bug Status`, `Jira Status`, `Updated`, `Note`; every `Bug ID` appears once; priority and status use the allowed values; `Updated` is a real `mm/dd/yyyy` date; and every `BUG ID` used in `## Execution History` has a row.
 
 If any mandatory representation rule fails, the artifact is **not canonical-format compliant** and must be corrected before delivery.
 
