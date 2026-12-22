@@ -4,7 +4,7 @@
 
 The `skills` module defines reusable, platform-independent QA capabilities for QA-AI. Each skill owns one primary capability, exposes explicit input/output contracts, and composes with other skills without embedding workflow orchestration.
 
-The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills.
+The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills. `ui-test-generator` is an additional specialized skill for Figma/design-based UI and visual test design.
 
 ---
 
@@ -23,6 +23,7 @@ The frozen target baseline contains six Phase 4 foundation skills plus five Phas
 | Quality Assessment | `bug-report-reviewer` | Phase 11 | Structured Bug Report Review |
 | Technical Validation | `api-test-generator` | Phase 11 | Structured API Test Model |
 | Technical Validation | `sql-validation` | Phase 11 | Structured SQL Validation Model |
+| Technical Validation | `ui-test-generator` | Extension | Structured UI Test Model |
 
 `regression-impact` remains the canonical regression capability. `regression-analyzer` is intentionally excluded because a second broad regression analyzer would overlap its ownership.
 
@@ -48,7 +49,8 @@ Quality Assessment
 
 Technical Validation
 ├── api-test-generator
-└── sql-validation
+├── sql-validation
+└── ui-test-generator
 ```
 
 These groups are capability ownership areas, not a mandatory linear execution pipeline.
@@ -75,7 +77,7 @@ Requirement-to-test work can form a refinement chain, while review and technical
 
 ### Generic Core vs Technical Specialization
 
-`scenario-generator` and `testcase-generator` own technology-neutral test design. `api-test-generator` owns API-specific expansion; `sql-validation` owns database/SQL verification logic. Specialized skills must add technical evidence rather than duplicate generic cases unchanged.
+`scenario-generator` and `testcase-generator` own technology-neutral test design. `api-test-generator` owns API-specific expansion; `sql-validation` owns database/SQL verification logic; `ui-test-generator` owns Figma/design-based UI and visual verification. Specialized skills must add technical evidence rather than duplicate generic cases unchanged.
 
 ### Feedback Is Not a Hard Dependency Cycle
 
@@ -126,6 +128,7 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 |---|---|---|
 | `api-test-generator` | API-specific test design, contract/protocol/security/reliability assertions | Generic test-design ownership, API implementation |
 | `sql-validation` | QA-oriented database/SQL verification logic | Schema design, DBA work, query optimization |
+| `ui-test-generator` | Figma/design-based UI flow and visual test design, including font size, color, spacing, layout, and designed states | Generic functional testcase ownership, UI implementation, visual-diff execution |
 
 ---
 
@@ -137,10 +140,11 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `business-rule-extractor` | Structured Business Rule Model | risk, scenarios, data, technical specialization |
 | `risk-analyzer` | Structured Risk Analysis | scenarios, testcases, coverage, regression |
 | `scenario-generator` | Structured Test Scenario Model | testcases, test data, API specialization, coverage |
-| `testcase-generator` | Structured Test Case Model | coverage, test data, API/SQL specialization, regression evidence |
+| `testcase-generator` | Structured Test Case Model | coverage, test data, API/SQL/UI specialization, regression evidence |
 | `test-data-generator` | Structured Test Data Model | testcases, API/SQL tests, QA execution |
 | `api-test-generator` | Structured API Test Model | coverage, test data, SQL validation where persistence is relevant |
 | `sql-validation` | Structured SQL Validation Model | testcases/API tests as optional enrichment, coverage, QA execution |
+| `ui-test-generator` | Structured UI Test Model | coverage, testcases as optional design reference, QA execution |
 | `coverage-reviewer` | Structured Coverage Assessment | regression and conditional remediation paths |
 | `regression-impact` | Structured Regression Impact Analysis | regression decision-making and conditional regeneration |
 | `bug-report-reviewer` | Structured Bug Report Review | reporter/triage quality workflow |
@@ -181,7 +185,7 @@ Skills may consume `shared/standards/`, `shared/templates/`, `shared/checklists/
 
 ## Workflows
 
-Workflows under `workflows/` decide orchestration, optional branches, remediation loops, and execution order. A workflow invokes only the skills needed for its objective; the existence of 11 canonical skills does not imply every workflow uses all 11.
+Workflows under `workflows/` decide orchestration, optional branches, remediation loops, and execution order. A workflow invokes only the skills needed for its objective; the existence of the canonical skill library does not imply every workflow uses every skill.
 
 ---
 

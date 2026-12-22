@@ -4,7 +4,7 @@
 
 The `testcase-generator` skill transforms structured test scenarios into executable, generic QA test cases.
 
-It owns testcase-level execution detail while remaining technology-neutral. API-specific request/response expansion belongs to `api-test-generator`; database-specific verification logic belongs to `sql-validation`; reusable data derivation belongs to `test-data-generator`.
+It owns testcase-level execution detail while remaining technology-neutral. API-specific request/response expansion belongs to `api-test-generator`; database-specific verification logic belongs to `sql-validation`; Figma/design-based UI and visual checks belong to `ui-test-generator`; reusable data derivation belongs to `test-data-generator`.
 
 ---
 
@@ -49,6 +49,7 @@ Use this skill when scenario-level coverage has been established and executable 
 - Structured Test Data Model;
 - authoritative acceptance criteria;
 - API/database/UI context needed to make generic steps executable;
+- Figma or another design source when generic steps must follow a designed screen, without taking ownership of visual-token checks;
 - existing test cases for reuse/duplication checks.
 
 Test data may be supplied before generation or attached later. `test-data-generator` is therefore an optional enrichment relationship, not a mandatory cyclic dependency.
@@ -177,6 +178,7 @@ The output may be consumed by:
 - `test-data-generator` when concrete data still needs derivation;
 - `api-test-generator` for API-specific expansion;
 - `sql-validation` for database assertions;
+- `ui-test-generator` for Figma/design-based UI and visual checks;
 - `regression-impact` as existing coverage evidence;
 - testcase-generation/regression workflows;
 - QA execution and future exporters.
@@ -193,6 +195,7 @@ This skill does not:
 - generate scenario-level coverage;
 - perform API-specialized test design;
 - design SQL/database validation logic;
+- design Figma/visual UI checks such as font size, color, spacing, or layout tokens;
 - own reusable test-data generation;
 - perform coverage review;
 - perform regression impact analysis;

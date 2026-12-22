@@ -59,6 +59,7 @@ Review whether all essential requirement information has been identified.
 | Constraints are documented where applicable. | SHOULD |
 | Assumptions are explicitly documented. | MUST |
 | Missing information is explicitly identified. | MUST |
+| When both a requirement and Figma/design are supplied, every difference between them is listed. | MUST |
 
 ---
 
@@ -72,6 +73,7 @@ Review whether the analysis accurately represents the source requirement.
 | Business intent is preserved. | MUST |
 | Functional behavior is represented correctly. | MUST |
 | Unsupported assumptions are not introduced. | MUST |
+| Requirement and Figma/design conflicts are not silently resolved by choosing one source. | MUST |
 
 ---
 
@@ -156,6 +158,7 @@ Review whether the requirement analysis provides sufficient information for down
 | Completeness | Missing business objectives, actors, assumptions, or dependencies |
 | Accuracy | Incorrect interpretation of business intent or functional behavior |
 | Consistency | Inconsistent terminology or conflicting statements |
+| Source alignment | Requirement and Figma/design disagree, or one source was not updated |
 | Clarity | Ambiguous wording or poorly organized information |
 | Traceability | Missing links between analysis and source requirements |
 | Reusability | Unstructured content or implementation-specific details |
@@ -169,6 +172,7 @@ Review whether the requirement analysis provides sufficient information for down
 - User stories
 - Feature specifications
 - Acceptance criteria
+- Figma or design specifications, when supplied
 
 ---
 

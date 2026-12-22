@@ -5,6 +5,7 @@ Applies to requirement understanding and every downstream QA artifact.
 ## Confirmed vs Non-Confirmed
 
 - Classify an item as **Confirmed** only when the authoritative project input directly states it, or when it is a behavioral implication that cannot be false while the stated requirement remains true.
+- When Figma or another design source is supplied, visible UI structure, copy, designed states, layout, and stated visual tokens such as font size and color may be Confirmed from that design source. Figma does not by itself confirm backend rules, thresholds, persistence, or other non-visual mechanisms.
 - Do not treat an implementation mechanism as a necessary implication. A threshold may require the product to determine whether the threshold is reached, but it does not confirm a counter, persistence strategy, per-account tracking, timestamp, module, service, database field, or other mechanism.
 - Do not promote a plausible inference into a functional requirement, dependency, business rule, expected result, or system fact merely because it would be a common implementation.
 - Keep derived observations and assumptions explicitly separate from confirmed requirements; include them only when they materially help the requested artifact.

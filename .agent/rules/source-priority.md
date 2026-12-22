@@ -4,7 +4,7 @@ Use QA-AI as the canonical QA framework. Do not redefine skill/workflow behavior
 
 ## Priority Order
 
-1. authoritative project requirement and user-provided project context;
+1. authoritative project requirement, Figma/design source, and user-provided project context;
 2. owning QA-AI workflow under `workflows/` (or `.agent/workflows/`);
 3. owning QA-AI skill under `skills/` (or `.agent/skills/`);
 4. applicable shared standards/templates/checklists/knowledge under `shared/` (or `.agent/shared/`);

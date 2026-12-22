@@ -178,4 +178,5 @@ If any mandatory representation rule fails, the artifact is **not canonical-form
 - `Risk-Analysis.md`
 - `Scenario.md`
 - `Bug-Report.md`
+- `UI-Test.md`
 - `Regression.md`

@@ -11,7 +11,7 @@ SCRIPT_FILES={
 "knowledge":["build_index.py","chunk_knowledge.py","validate_catalog.py"],
 "prompts":["assemble_context.py","build_prompt.py"],
 "workflows":["load_workflow.py","resolve_skills.py","run_workflow.py"],
-"export":["export_excel.py","export_markdown.py","package_output.py","parse_testcases.py","parse_scenarios.py","parse_coverage.py","parse_regression.py","export_artifact.py","validate_export.py"],
+"export":["export_excel.py","export_markdown.py","package_output.py","parse_testcases.py","parse_scenarios.py","parse_coverage.py","parse_regression.py","export_artifact.py","export_document.py","validate_export.py"],
 "utils":["config_utils.py","file_utils.py","logging_utils.py"],
 "workspace":["init_workspace.py","register_source.py","register_artifact.py","validate_workspace.py","snapshot_revision.py","update_artifact_state.py"],
 "execution":["init_execution.py","record_result.py","link_defect.py","record_retest.py","summarize_execution.py","validate_execution.py"],

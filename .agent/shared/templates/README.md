@@ -17,6 +17,7 @@ Each template provides a standardized document structure that can be adapted to 
 | `Risk-Analysis.md` | Identify testing risks, impacts, assumptions, and mitigation focus. | Hybrid + risk register table |
 | `Scenario.md` | Define high-level test scenarios covering functional and business behaviors. | Hybrid + scenario inventory table |
 | `TestCase.md` | Create detailed and executable test cases for validation. | Hybrid + executable testcase table |
+| `UI-Test.md` | Create executable UI tests from Figma/design, including visual checks such as font size and color. | Hybrid + executable UI test table |
 | `Regression.md` | Define regression impact and revalidation scope after change. | Hybrid + regression-impact table |
 | `Bug-Report.md` | Log a defect ticket with the canonical title and body structure. | Section-based |
 | `Knowledge-Article.md` | Structure reusable knowledge articles. | Section-based |
@@ -25,7 +26,7 @@ Each template provides a standardized document structure that can be adapted to 
 
 ## Table-Oriented QA Artifacts
 
-Business Rules, Risk Analysis, Test Scenarios, Test Cases, and Regression Analysis represent collections of comparable QA records. Their core inventories therefore use canonical Markdown tables.
+Business Rules, Risk Analysis, Test Scenarios, Test Cases, UI Tests, and Regression Analysis represent collections of comparable QA records. Their core inventories therefore use canonical Markdown tables.
 
 Document-level context remains in surrounding sections when useful. The table is the canonical record representation and should not be replaced by repeated per-item subsections in normal generated output.
 

@@ -35,6 +35,7 @@ The module defines validation criteria for structured QA artifacts, including:
 - Business Rules
 - Test Scenarios
 - Test Cases
+- UI Tests
 - Coverage Assessment
 - Regression Impact Analysis
 
@@ -52,6 +53,7 @@ shared/
     ├── Business-Rule.md
     ├── Scenario.md
     ├── Testcase.md
+    ├── UI-Test-Review.md
     ├── Coverage.md
     └── Regression.md
 ```

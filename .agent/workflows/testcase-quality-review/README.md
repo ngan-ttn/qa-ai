@@ -33,7 +33,7 @@ Valid combinations include:
 
 - Structured Test Case Model + scenario/requirement sources;
 - Structured Test Scenario Model + requirement/business-rule sources;
-- specialized API/SQL test artifacts + authoritative technical sources.
+- specialized API/SQL/UI test artifacts + authoritative technical or design sources.
 
 A test artifact set alone is not sufficient evidence for completeness when the expected source scope is unknown.
 
@@ -49,9 +49,10 @@ Supporting context may include:
 - Structured Test Data Model;
 - existing traceability matrix;
 - project-specific coverage criteria;
-- previous coverage assessment.
+- previous coverage assessment;
+- Figma, design specification, or other UI source.
 
-Missing or conflicting source material must remain visible as a review limitation rather than being reconstructed as confirmed behavior.
+Missing or conflicting source material must remain visible as a review limitation rather than being reconstructed as confirmed behavior. When both a requirement and a Figma/design source are supplied, both are in the review baseline.
 
 ---
 
@@ -77,7 +78,7 @@ Confirm that the review target and sufficient coverage sources are available. Id
 
 ### Step 2: Establish Coverage Baseline
 
-Identify the applicable requirements, business rules, risks, flows, interfaces, states, data conditions, and technical expectations that define the expected review scope.
+Identify the applicable requirements, business rules, risks, flows, interfaces, states, data conditions, design frames/tokens, and technical expectations that define the expected review scope. When both requirement and Figma/design sources exist, include both.
 
 ### Step 3: Review Coverage and Traceability
 
@@ -86,6 +87,8 @@ Execute `skills/coverage-reviewer` using the test artifacts and authoritative co
 ### Step 4: Review Consistency and Duplication
 
 Assess incompatible expectations, duplicate coverage with no distinct value, inconsistent preconditions/data, and broken traceability.
+
+When both a requirement and a Figma/design source are supplied, compare them and list every gap in the review: missing designed state, extra design-only UI, conflicting copy/visual value, or a source that was not updated. Do not silently prefer one document. QC verifies against both, so the gap list is required even if the test cases followed only the requirement.
 
 ### Step 5: Review Risk and Technical Coverage
 
@@ -132,7 +135,8 @@ The workflow produces a Structured Coverage Assessment that may contain:
 - risk and technical coverage findings where applicable;
 - duplication and consistency findings;
 - recommended coverage actions;
-- assumptions, limitations, and open questions.
+- assumptions, limitations, and open questions;
+- requirement-versus-Figma/design gaps when both sources are supplied.
 
 The workflow produces findings only; it does not automatically regenerate, modify, or approve tests.
 
@@ -147,4 +151,5 @@ The workflow is complete when:
 - findings are traceable to supplied evidence;
 - material gaps, duplication, and inconsistencies are represented;
 - missing evidence remains visible rather than being invented;
+- when both requirement and Figma/design sources are supplied, the review lists every material gap between them;
 - the output satisfies `coverage-reviewer` and applicable shared standards/templates.

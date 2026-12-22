@@ -10,6 +10,8 @@ The project is currently under active development. The current repository versio
 
 ### Added
 
+- Added `ui-test-generator` for Figma/design-based UI and visual test design, including checks for stated font size, color, spacing, layout, and designed states. Added `shared/templates/UI-Test.md` and `shared/checklists/UI-Test-Review.md`.
+- Required reviews to list every requirement-versus-Figma/design gap when both sources are supplied, so QC can verify against both documents.
 - Completed the canonical QA knowledge library with 181 frozen articles across testing techniques, QA, API, database, and domain knowledge.
 - Expanded the canonical skill library to 11 skills, including risk analysis, bug-report review, API test design, SQL validation, and test-data generation.
 - Implemented the scripts foundation with 25 scripts across 8 groups for validation, knowledge, prompts, workflows, evaluation, export, utilities, and roadmap automation.

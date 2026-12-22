@@ -42,6 +42,7 @@ Examples:
 - User story
 - Acceptance criteria
 - Feature specification
+- Figma or another design source, when it is the available UI oracle or when the project requires visual checks
 
 ### Optional Input
 
@@ -82,6 +83,8 @@ Requirement Analyzer
         ↓
 Structured Requirement Analysis
         ↓
+Requirement Review Gate (shared/checklists/Requirement-Review.md)
+        ↓
 Business Rule Extractor
         ↓
 Structured Business Rule Model
@@ -110,6 +113,21 @@ Execute `skills/requirement-analyzer` when a valid structured requirement analys
 The resulting structured requirement analysis becomes the authoritative upstream artifact for business rule extraction within this workflow execution.
 
 For revision-aware regeneration, compare the prior Requirement Analysis with the target requirement/change evidence. Preserve unaffected analysis identity/content where still valid and modify only supported affected content or explicit corrections.
+
+---
+
+### Step 1.1: Review Requirement Analysis (gate before test design)
+
+Before any business rule, scenario, or test case is generated, review the structured requirement analysis with `shared/checklists/Requirement-Review.md`, whether it was just produced or reused from an earlier run.
+
+- Compare the analysis with every authoritative source supplied for this run (for example the ticket, the project requirement document, and Figma/design). Record each difference, such as an acceptance criterion that omits part of a rule, or two sources that disagree. When requirement and Figma both exist, list every gap between them. Do not resolve a difference by silently choosing one side; report it.
+- Apply the checklist. Fix an analysis error that comes from the analysis itself (a MUST criterion failed because the analysis misread or omitted source content) by correcting the analysis, then review again once.
+- Classify the remaining findings:
+  - **Blocking**: a missing, ambiguous, or conflicting item that prevents deriving a reliable expected result for behavior the source says is in scope. Stop before Step 2, report the findings, and ask the user whether to clarify first or to continue with that behavior kept as clarification-dependent.
+  - **Non-blocking**: the behavior stays in the analysis as an open question and flows downstream as clarification-dependent; continue.
+- Report the review result (`PASS` or `FAIL` per the checklist), the differences found, the requirement-versus-Figma gaps when both sources exist, and the open questions to the user before Step 2. Do not add a review section to the canonical Requirement Analysis template.
+
+This gate reviews the requirement analysis only. It does not review test scenarios or test cases; that is `workflows/testcase-quality-review`.
 
 ---
 
@@ -149,6 +167,8 @@ When a Structured Coverage Assessment is supplied, use it according to the canon
 - `Blocked` — do not convert into executable expected results until the authoritative oracle/dependency is resolved.
 
 Generated test cases must be executable, organized, source-grounded, and aligned with the applicable testcase template and standards.
+
+When a Figma/design source is supplied, or the project requires visual checks such as font size, color, spacing, or layout, also execute `skills/ui-test-generator`. Generic functional `TC-*` cases remain owned by `testcase-generator`. UI visual checks belong in the `UI-*` inventory from `shared/templates/UI-Test.md`. If Figma exists before a detailed requirement, `ui-test-generator` may produce basic UI tests from what the design shows.
 
 The user-facing executable inventory MUST be rendered as **one canonical Markdown table under `## Test Cases`** as defined in `shared/templates/TestCase.md`.
 
@@ -207,6 +227,7 @@ Validate that the workflow completed its required artifact chain and that each o
 Validation must confirm:
 
 - Required upstream artifacts are available.
+- The requirement analysis passed the Step 1.1 review gate, or each remaining finding was reported to the user and classified as blocking (user decision recorded) or non-blocking.
 - Business rules remain consistent with the analyzed requirement.
 - Test scenarios remain traceable to applicable business behavior.
 - Test cases remain aligned with confirmed structured test scenarios.
@@ -239,10 +260,12 @@ This workflow coordinates the following skills:
 
 | Skill | Purpose |
 |---|---|
-| `skills/requirement-analyzer` | Transform requirement information into structured requirement analysis |
+| `skills/requirement-analyzer` | Transform requirement information into structured requirement analysis (reviewed at Step 1.1 with `shared/checklists/Requirement-Review.md`) |
 | `skills/business-rule-extractor` | Transform structured requirement analysis into a structured business rule model |
 | `skills/scenario-generator` | Transform structured business rules into a structured test scenario model |
 | `skills/testcase-generator` | Transform structured test scenarios into a structured test case model |
+
+Conditional skill: execute `ui-test-generator` when a Figma/design source is supplied or the project requires visual checks. It is not required for requirement-only functional testcase generation.
 
 The workflow defines how these capabilities are sequenced and connected but does not redefine their internal processing logic.
 
@@ -271,11 +294,13 @@ The workflow produces the following artifact chain:
 - Structured business rule model
 - Structured test scenario model
 - Structured test case model
+- Structured UI test model, when a Figma/design source is supplied or visual checks are required
 
 The primary user-facing deliverables for testcase-generation execution are typically:
 
 - Test scenarios — canonical table-oriented core output
 - Test cases — canonical hybrid + table-oriented output with one executable testcase inventory table
+- UI tests — canonical hybrid + table-oriented output with one executable UI test inventory table, when UI/design coverage is in scope
 
 Intermediate business-rule output also uses its canonical table-oriented core when exposed. Narrative sections may surround the tables where the shared template requires document-level context.
 

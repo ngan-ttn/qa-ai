@@ -6,6 +6,8 @@ Canonical templates under `shared/templates/` are mandatory contracts, not optio
 
 Apply `coverage-status.md` for sufficiency semantics (`Covered`, `Weakly Covered`, `Gap`, `Blocked`).
 
+When both a requirement and Figma/design are supplied, list every gap between them in the review. Do not silently choose one source.
+
 ## Test Cases
 
 Follow `shared/templates/TestCase.md`:
@@ -15,6 +17,15 @@ Follow `shared/templates/TestCase.md`:
 - do not use separate per-testcase steps tables;
 - ordered steps stay inside the `Test Steps` cell using numbered text separated by `<br>`;
 - clarification-dependent / Blocked items without an authoritative oracle must not become executable `TC-*` rows.
+
+## UI Tests
+
+Follow `shared/templates/UI-Test.md`:
+
+- executable `UI-*` inventory is **one** canonical Markdown table under `## UI Tests`;
+- do not render section-per-test blocks such as `### UI-*`;
+- visual expected results such as font size, color, spacing, and layout must come from Figma or another authoritative design source;
+- clarification-dependent visual checks without an authoritative oracle must not become executable `UI-*` rows.
 
 ## Business Rules and Scenarios
 

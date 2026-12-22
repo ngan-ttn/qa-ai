@@ -42,12 +42,13 @@ At least one authoritative requirement source, such as:
 - user story;
 - feature specification;
 - acceptance criteria;
-- change description.
+- change description;
+- Figma or another design source, when it is the available UI oracle and a detailed requirement is not yet available.
 
 ### Optional Input
 
 - business/domain context;
-- UI mockups;
+- UI mockups, Figma, or design specifications;
 - API/interface specifications;
 - existing workflow/state documentation;
 - implementation notes explicitly supplied as context;

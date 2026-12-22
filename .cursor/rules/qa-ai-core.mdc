@@ -9,7 +9,7 @@ Use QA-AI as the canonical QA framework for QA analysis and artifact-generation 
 
 ## Source Priority
 
-1. authoritative project requirement and user-provided project context;
+1. authoritative project requirement, Figma/design source, and user-provided project context;
 2. applicable workflow under `workflows/`;
 3. owning skill under `skills/`;
 4. applicable standards/templates/checklists/knowledge under `shared/`;
@@ -27,5 +27,5 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 - distinguish confirmed, derived, assumed, potential, and unknown information;
 - preserve traceability;
 - do not duplicate generic and specialized technical capability logic;
-- use API/SQL-specific skills for specialized technical test design;
+- use API/SQL/UI-specific skills for specialized technical test design;
 - use deterministic validators under `scripts/` when repository artifacts are changed.

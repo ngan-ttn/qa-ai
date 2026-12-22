@@ -42,9 +42,11 @@ At least one test artifact set plus sufficient upstream source material to judge
 
 - Structured Test Case Model and its scenario/requirement sources; or
 - Structured Test Scenario Model and requirement/rule sources; or
-- specialized API/SQL test artifacts with authoritative technical sources.
+- specialized API/SQL/UI test artifacts with authoritative technical or design sources.
 
 Coverage cannot be assessed reliably from tests alone when the expected coverage source is unknown.
+
+When both a requirement and a Figma/design source are supplied, both are coverage sources. QC verifies against both documents, so the review must compare them.
 
 ### Optional Input
 
@@ -53,7 +55,9 @@ Coverage cannot be assessed reliably from tests alone when the expected coverage
 - Structured Risk Analysis;
 - Structured API Test Model;
 - Structured SQL Validation Model;
+- Structured UI Test Model;
 - Structured Test Data Model;
+- Figma, design specification, or other UI source;
 - existing traceability matrix;
 - project coverage criteria.
 
@@ -110,6 +114,17 @@ Where applicable, review whether API assertions, persistence checks, and test-da
 
 Identify contradictory expectations, duplicate tests with no distinct value, broken traceability, inconsistent priority, or incompatible preconditions/data.
 
+When both a requirement and a Figma/design source are in scope, compare them item by item for visible UI behavior, copy, states, layout, and stated visual tokens. Record every difference. Do not silently choose one source, and do not omit a gap because the test artifact followed only one document.
+
+Typical requirement-versus-design gaps include:
+
+- the requirement states a screen, state, message, or rule that Figma does not show;
+- Figma shows a control, state, copy, layout, or visual value that the requirement does not state;
+- the two sources state different values for the same item, such as message text, font size, color, or layout;
+- one source was updated and the other was not.
+
+A conflicting item is `Blocked` for verification until the sources are aligned or the stakeholder confirms which document is current. List the gap even when related tests exist.
+
 ### Step 7 — Classify Findings
 
 Apply the canonical coverage-sufficiency status model first, then record duplication, inconsistency, maintenance, or optional-improvement findings separately where needed.
@@ -133,7 +148,10 @@ Typical fields include:
 - gap/weakness/duplication/inconsistency description;
 - impact/priority;
 - recommended action;
-- assumptions/open questions.
+- assumptions/open questions;
+- requirement-versus-Figma/design gaps, when both sources are supplied.
+
+When both a requirement and a Figma/design source are supplied, the review MUST include a dedicated gap list. Each gap records the topic, what the requirement says, what Figma shows, the verification impact, and the recommended source update. An empty list is allowed only after the comparison was actually performed.
 
 Where counts are reported, they MUST reconcile with the actual reviewed IDs/rows and the status categories used in the assessment.
 
@@ -162,7 +180,7 @@ The output may be consumed by:
 - `regression-impact` as coverage evidence;
 - `scenario-generator` when scenario gaps/weak coverage require remediation;
 - `testcase-generator` when testcase gaps/weak coverage require remediation;
-- `api-test-generator`, `sql-validation`, or `test-data-generator` when specialized gaps are identified;
+- `api-test-generator`, `sql-validation`, `ui-test-generator`, or `test-data-generator` when specialized gaps are identified;
 - testcase-quality-review and regression workflows.
 
 These feedback paths are conditional remediation paths, not mandatory circular dependencies.
@@ -197,4 +215,5 @@ Validate that:
 - recommendations identify which owning skill should remediate a gap/weakness;
 - the assessment does not silently generate replacement artifacts;
 - all reported aggregate counts reconcile with actual reviewed IDs/status rows;
-- downstream consumers can act on findings without reconstructing traceability or coverage semantics.
+- downstream consumers can act on findings without reconstructing traceability or coverage semantics;
+- when both requirement and Figma/design sources are supplied, every material difference is listed in the review and is not silently resolved.

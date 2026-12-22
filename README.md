@@ -104,7 +104,7 @@ Contains reusable assets shared across skills and workflows: standards, template
 
 Contains the canonical QA skill library.
 
-Current frozen baseline: **11 skills**.
+Current baseline: **12 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill.
 
 ```text
 Requirement Understanding
@@ -124,7 +124,8 @@ Quality Assessment
 
 Technical Validation
 ├── api-test-generator
-└── sql-validation
+├── sql-validation
+└── ui-test-generator
 ```
 
 `regression-impact` is the canonical regression capability. A separate broad `regression-analyzer` skill is intentionally excluded to avoid overlapping ownership.
@@ -217,6 +218,7 @@ The current canonical framework supports reusable definitions and quality gates 
 - bug-report review;
 - API-specific test design;
 - SQL/database validation;
+- UI/Figma visual test design;
 - testcase quality review;
 - controlled artifact evaluation and benchmarking;
 - deterministic repository validation and export;
@@ -229,7 +231,7 @@ The current canonical framework supports reusable definitions and quality gates 
 QA-AI preserves this precedence across supported runtimes:
 
 ```text
-Authoritative project requirement / project context
+Authoritative project requirement / Figma or design source / project context
         ↓
 Applicable canonical workflow
         ↓

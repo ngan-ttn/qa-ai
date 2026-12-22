@@ -17,5 +17,6 @@ When reviewing coverage, use only these sufficiency statuses for authoritative o
 - Clarification-dependent or inaccessible behavior is `Blocked`, not `Gap`, when no authoritative executable oracle exists.
 - `Blocked` does not mean product failure or test-design failure; it marks an upstream information dependency.
 - Do not downgrade `Blocked` into `Gap` simply because no executable test exists.
+- When a requirement and Figma/design disagree, list the gap in the review. The conflicting item is `Blocked` for verification until the sources are aligned or the stakeholder confirms which document is current.
 
 Additional labels such as `Duplicate`, `Inconsistent`, or `Not Applicable` may be used for maintenance findings, but they do not replace the four statuses above.

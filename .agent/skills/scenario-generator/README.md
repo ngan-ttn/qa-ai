@@ -48,6 +48,7 @@ At least one sufficiently structured authoritative source:
 - Structured Risk Analysis;
 - original requirements/acceptance criteria;
 - user flows/state models;
+- Figma or another design source for visible UI flows when supplied;
 - domain context;
 - API/interface context;
 - known constraints and dependencies;
@@ -146,6 +147,7 @@ The output may be consumed by:
 - `test-data-generator`;
 - `coverage-reviewer`;
 - `api-test-generator` when generic scenarios require API-specific expansion;
+- `ui-test-generator` when generic scenarios require Figma/design-based UI or visual expansion;
 - `regression-impact` as existing coverage evidence;
 - testcase-generation and regression workflows.
 

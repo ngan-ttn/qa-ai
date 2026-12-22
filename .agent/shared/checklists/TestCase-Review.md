@@ -74,6 +74,7 @@ Apply this checklist after the test case artifact has been completed.
 | Expected results represent source-supported system behavior. | MUST |
 | Unsupported assumptions are not introduced. | MUST |
 | Clarification-dependent behavior without an authoritative oracle is excluded from executable rows. | MUST |
+| When both a requirement and Figma/design are supplied, differences between them are listed in the review rather than silently resolved. | MUST |
 
 ### 4. Executability
 

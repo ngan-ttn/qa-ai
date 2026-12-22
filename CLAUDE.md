@@ -15,7 +15,7 @@ Load the specific owning skill/workflow and only the relevant shared/knowledge s
 
 ## Source Priority
 
-1. authoritative project requirement and user-provided project context;
+1. authoritative project requirement, Figma/design source, and user-provided project context;
 2. owning QA-AI workflow;
 3. owning QA-AI skill;
 4. applicable shared standards/templates/checklists/knowledge;
@@ -28,6 +28,7 @@ Never invent project-specific behavior, thresholds, schemas, dependencies, roles
 For requirement understanding and every downstream QA artifact:
 
 - classify an item as **Confirmed** only when the authoritative project input directly states it or when the item is a behavioral implication that cannot be false while the stated requirement remains true;
+- when Figma or another design source is supplied, visible UI structure, copy, designed states, layout, and stated visual tokens such as font size and color may be Confirmed from that design source; Figma does not by itself confirm backend rules, thresholds, persistence, or other non-visual mechanisms;
 - do not treat an implementation mechanism as a necessary implication. A threshold may require the product to determine whether the threshold is reached, but it does not confirm a counter, persistence strategy, per-account tracking implementation, timestamp, module, service, database field, or other mechanism;
 - do not promote a plausible inference into a functional requirement, dependency, business rule, expected result, or system fact merely because it would be a common implementation;
 - keep derived observations and assumptions explicitly separate from confirmed requirements, and include them only when they materially help the requested artifact;
@@ -70,7 +71,7 @@ NOT an authoritative executable assertion
 
 ## Capability Routing
 
-Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, and SQL validation to the corresponding canonical skill under `skills/`.
+Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, SQL validation, and UI/Figma visual test design to the corresponding canonical skill under `skills/`.
 
 For coordinated multi-artifact work, follow the applicable canonical workflow under `workflows/`.
 
@@ -79,7 +80,9 @@ For coordinated multi-artifact work, follow the applicable canonical workflow un
 Canonical templates are mandatory contracts, not optional examples.
 
 - Coverage Review must apply `Covered`, `Weakly Covered`, `Gap`, and `Blocked` according to `skills/coverage-reviewer/README.md`. A broad/implicit reference is not automatically sufficient for `Covered`, and clarification-dependent behavior without an authoritative oracle is `Blocked`, not a false `Gap`.
+- When both a requirement and Figma/design are supplied, the review must list every gap between them. Do not silently choose one source; QC verifies against both documents.
 - Test Cases must follow `shared/templates/TestCase.md`: the executable `TC-*` inventory is one canonical Markdown table under `## Test Cases`; do not render section-per-testcase blocks or separate per-testcase steps tables.
+- UI Tests must follow `shared/templates/UI-Test.md`: the executable `UI-*` inventory is one canonical Markdown table under `## UI Tests`; visual expected results such as font size and color must come from Figma or another authoritative design source.
 - Regression Analysis must follow `shared/templates/Regression.md` and distinguish `Minimum / Release-Gate Regression`, `Recommended Regression`, and `Full Changed-Feature Verification` when existing confirmed coverage is available. Do not choose scope tiers by target percentages/counts.
 - Every reported total, subtotal, percentage, ID range, coverage count, and regression-tier count must reconcile with actual unique generated/referenced IDs before delivery.
 - A canonical-format or aggregate-count mismatch is a validation failure and must be corrected before reporting PASS.
@@ -89,7 +92,7 @@ Canonical templates are mandatory contracts, not optional examples.
 - preserve artifact boundaries;
 - distinguish confirmed, derived, assumed, potential, and unknown information;
 - preserve traceability;
-- use specialized API/SQL capabilities for technical design;
+- use specialized API/SQL/UI capabilities for technical design;
 - do not silently convert optional feedback paths into hard dependencies;
 - run applicable deterministic validators under `scripts/` when repository changes are made;
 - review changes before commit and do not modify frozen canonical semantics without explicit scope;
