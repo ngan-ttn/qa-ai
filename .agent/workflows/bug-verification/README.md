@@ -275,6 +275,21 @@ If comment/attachment fails, keep local evidence files and report the tool block
 
 ---
 
+## Multiple Tickets in One Request
+
+Use this section when the user supplies two or more tickets (keys, links, or pasted content) in one request.
+
+1. **Intake.** List the tickets exactly as supplied, remove duplicate keys, and fetch each one. The final summary must contain every supplied ticket exactly once.
+2. **Route by ticket type.** Bug/Defect tickets use this workflow. Task/Story/Feature tickets use `workflows/ticket-intake`. If the type cannot be read, ask once for that ticket only.
+3. **Isolation.** Resolve mode, build, scenarios, evidence, comment, and status transition separately for each ticket. The build comes from that ticket (description, dev comment, or user message for that ticket) and is never carried over from another ticket. Evidence is never shared between tickets; prefix evidence file names with the ticket key (for example `KAN-7-S1-...png`).
+4. **No cross-blocking.** A `FAIL`, `Blocked`, missing information, or tool error on one ticket does not stop the other tickets. Record it for that ticket and continue.
+5. **Missing information.** When mode or build is missing for some tickets, process the tickets that are ready first, then ask one consolidated question that lists every affected ticket.
+6. **Order.** Process in the supplied order, one ticket at a time, because the system under test and the browser are shared. Start each scenario from a clean state.
+7. **Authorization.** An explicit request to verify the listed tickets authorizes the comment and the status transition defined by this workflow for those tickets only. Do not write to any ticket that was not listed. Do not infer relations or duplicates between tickets unless the user names them.
+8. **Summary.** End with one table, one row per supplied ticket: `Ticket | Mode | Build | Scenarios (PASS / FAIL / Blocked) | Outcome | Status moved to | Comment link or blocker`. The row count must equal the number of supplied tickets, and each scenario count must match the executed scenarios in that ticket's comment.
+
+---
+
 ## Required Skills
 
 | Skill / capability | Purpose |

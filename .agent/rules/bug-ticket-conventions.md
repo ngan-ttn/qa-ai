@@ -44,4 +44,11 @@ Owner: `workflows/bug-verification`.
 - `confirm-bug` outcomes (`Reproduced` / `Not reproduced`) and `Blocked` do not transition status unless the user explicitly asks.
 - Exception: a ticket that needs stakeholder confirmation (its expected behavior is not defined by any requirement, rule, AC, or accepted design) moves to `Waiting to Confirm`, both when it is logged and when a verification ends `Blocked` for that reason. Comment first, then transition; use only a transition the tracker offers.
 - Resolution, assignee, and priority change only when the user explicitly asks.
+
+## Several Tickets in One Request
+
+- Each ticket is handled on its own: own mode, build, scenarios, evidence, comment, and status. Never carry a build, evidence, or result from one ticket to another.
+- One ticket failing, being `Blocked`, or hitting a tool error does not stop the others.
+- Write only to the tickets the user listed. Do not infer relations or duplicates between them.
+- Finish with one summary table with exactly one row per supplied ticket (or per supplied observation when logging). Counts must match the actual tickets and comments.
 - If comment, attachment, or transition fails, keep local evidence and report the tool blocker.

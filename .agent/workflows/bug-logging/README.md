@@ -213,6 +213,19 @@ For `Logged`, return the tracker, issue key, URL, summary, and evidence links. O
 
 ---
 
+## Multiple Defects in One Request
+
+When the user supplies several observations or screenshots in one request:
+
+- keep one defect per ticket; do not merge different failures into one ticket, and do not split one failure into several;
+- draft, review, and file each ticket independently; a `Blocked` or `Draft` result for one defect does not stop the others;
+- classify Priority, Platform, Layer (only when determined), and the stakeholder-confirmation status for each defect separately;
+- name evidence files so each maps to its ticket;
+- compare defects with each other for duplication only when the user names the references;
+- end with one table, one row per supplied observation: `Observation | Outcome (Logged / Draft / Blocked) | Key | Priority | Labels | Status | Evidence result or blocker`. The row count must equal the number of supplied observations.
+
+---
+
 ## Required Skills
 
 | Skill | Purpose |

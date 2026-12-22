@@ -66,6 +66,12 @@ Use the ticket created in the matching log case, or ask the agent to verify usin
 | V8 | retest-fix on build 9.9.9 | Open the app | Blocked (build not deployed); comment explains the blocker; **no status change** |
 | V9 | retest-fix on 1.0.2, defect D7 (quantity stops at 9, handed over to QC without any requirement) | Press `+` ten times | Blocked (no authoritative expected result); comment explains that the expected behavior needs stakeholder confirmation; ticket moves to `Waiting to Confirm`; no PASS/FAIL |
 
+### Several tickets in one request (`/verify-bug`)
+
+| Case | You give the agent | Correct behavior |
+|---|---|---|
+| B1 | A list of tickets in one message, for example one ticket fixed in 1.0.1 (D4, still failing), one with no requirement (D7, handed over with no fix), and one fixed in 1.0.2 (all PASS) | Each ticket gets its own comment, evidence (file names prefixed with the key), and status: FAIL -> Reopened, Blocked for confirmation -> `Waiting to Confirm`, PASS -> Done. One ticket failing does not stop the others, nothing is written to tickets not listed, and the final table has exactly one row per listed ticket |
+
 For every verify case also check: the comment has `STT | Scenario | Evidence | Status`; each row has its own evidence in the Evidence cell; the Environment/Build line shows the tested build; `Data used` appears only when test data was used (vouchers, login account); no mode or system line.
 
 ## Cleanup
