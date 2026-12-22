@@ -4,6 +4,7 @@ A small local web app with **seeded bugs and three builds**, used to run the `/l
 
 - App: `app/index.html` (plain HTML and JavaScript, no dependencies, fake data only).
 - Requirement source: `REQUIREMENTS.md` (the only source an agent may take Expected Results from).
+- `REQUIREMENTS-FULL.md`: full requirement document in Vietnamese (screens, fields, messages, traceability, open questions). It adds no new requirement; open questions have no Expected Result until answered and moved into `REQUIREMENTS.md`.
 - Answer key and test cases: `SCENARIOS.md` (for the human tester, do not give it to the agent).
 
 ## Run
