@@ -2,7 +2,7 @@
 
 > Version: 1.0.0  
 > Status: Draft  
-> Last Updated: 2026-08-18
+> Last Updated: 2026-12-22
 
 ## Purpose
 
@@ -209,6 +209,19 @@ Markdown
 ```
 
 It does not mean writing exported data back into the canonical Markdown source.
+
+---
+
+## Document Export (Word / PDF)
+
+Requirement and other prose documents (for example `REQUIREMENTS.md`) are exported as documents, not as spreadsheets. Supported formats are `docx` (Word) and `pdf`; Excel/CSV are not offered for these documents.
+
+- The user selects exactly one format per export run (`--format docx|pdf`, or an interactive prompt when the flag is omitted in a terminal). A non-interactive run without `--format` MUST fail instead of choosing a format.
+- The Markdown source remains the source of truth; the Word/PDF file is derived and MUST NOT be edited back into the source.
+- Supported Markdown subset: headings, paragraphs, bold/italic/inline code, links, bullet/numbered lists, block quotes, fenced code, horizontal rules, and tables. Unsupported constructs MUST NOT be silently dropped.
+- After writing the file, the exporter extracts text from the output and checks that every source paragraph, list item, and table cell is present; a missing item is a validation failure and the run exits non-zero.
+- A sidecar `<output>.export.json` records artifact type `document`, source path, source SHA-256, format, profile `generic`, block count, timestamp, and framework Git revision.
+- PDF rendering requires a Unicode TrueType font that covers the source text (Vietnamese included); the exporter searches common system fonts and accepts `--font`.
 
 ---
 

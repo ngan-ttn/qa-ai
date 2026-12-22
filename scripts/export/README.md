@@ -22,6 +22,21 @@ Canonical Markdown
 | `export_artifact.py` | Render supported canonical artifacts to generic XLSX/CSV and write provenance sidecars. |
 | `validate_export.py` | Compare canonical source semantics with XLSX/CSV round-trip data and sidecar metadata. |
 
+## Document Export (Word / PDF)
+
+`export_document.py` exports requirement and other prose Markdown documents to Word (`.docx`) or PDF. The user chooses one format per run.
+
+```bash
+python scripts/export/export_document.py workspace/projects/Demo/Requirement/REQUIREMENTS.md --format docx
+python scripts/export/export_document.py workspace/projects/Demo/Requirement/REQUIREMENTS.md --format pdf --output exports/REQUIREMENTS.pdf
+python scripts/export/export_document.py workspace/projects/Demo/Requirement/REQUIREMENTS.md   # asks: 1 = Word, 2 = PDF
+```
+
+- Without `--format`, an interactive terminal prompts for the format; a non-interactive run fails.
+- Default output is `exports/` next to the source, named after the source file.
+- Dependencies: `python-docx` (Word) and `PyMuPDF` (PDF). PDF needs a Unicode TrueType font (Segoe UI/Arial/etc. are found automatically; override with `--font`).
+- The output is text-checked against the source and a `<output>.export.json` sidecar is written. `--no-verify` skips the check.
+
 ## Existing Generic Exporters
 
 `export_excel.py`, `export_markdown.py`, and `package_output.py` remain backward-compatible generic utilities. They are not the canonical Markdown artifact parser layer.
