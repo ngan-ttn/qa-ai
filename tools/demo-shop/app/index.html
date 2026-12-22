@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Shop</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px 12px; color: #1f2937; }
+  .card { max-width: 420px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 2px 8px #0001; }
+  nav { max-width: 420px; margin: 0 auto 12px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+  nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: #2563eb; background: #e8effd; }
+  nav a.active { background: #2563eb; color: #fff; }
+  nav .build { margin-left: auto; color: #6b7280; font-size: 12px; }
+  h1 { font-size: 20px; margin: 0 0 14px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; gap: 8px; }
+  input[type=text], input[type=password] { padding: 8px; border: 1px solid #bbb; border-radius: 6px; flex: 1; min-width: 0; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  button.qty { padding: 4px 10px; background: #e5e7eb; color: #111; }
+  #qty { min-width: 24px; text-align: center; }
+  .msg { margin-top: 10px; min-height: 20px; font-size: 14px; }
+  .ok { color: #15803d; } .err { color: #b91c1c; }
+  .total { font-size: 18px; font-weight: 600; }
+  .muted { color: #6b7280; font-size: 13px; }
+  .hidden { display: none; }
+  .blocked { max-width: 420px; margin: 40px auto; text-align: center; }
+
+  /* Mobile Apply button bug (only on builds flagged with it): the voucher row is wider than the card on narrow screens */
+  @media (max-width: 480px) {
+    body.bug-mobile-apply .card { overflow: hidden; }
+    body.bug-mobile-apply .voucher-row { width: 150%; }
+  }
+</style>
+</head>
+<body>
+<div id="blocked" class="card blocked hidden">
+  <h1>Build not available</h1>
+  <p id="blockedText"></p>
+</div>
+
+<div id="app" class="hidden">
+  <nav>
+    <a href="#cart" id="navCart">Cart</a>
+    <a href="#login" id="navLogin">Login</a>
+    <span class="build">Demo Shop - build <span id="build"></span></span>
+  </nav>
+
+  <section class="card" id="cartView">
+    <h1>Cart</h1>
+    <div class="row"><span>Notebook ($100.00 each)</span>
+      <span><button class="qty" id="qtyMinus" aria-label="Decrease quantity">-</button>
+      <span id="qty">1</span>
+      <button class="qty" id="qtyPlus" aria-label="Increase quantity">+</button></span></div>
+    <div class="row voucher-row"><input type="text" id="voucher" placeholder="Voucher code" aria-label="Voucher code"><button id="apply">Apply</button></div>
+    <div id="cartMsg" class="msg" role="status"></div>
+    <div class="row"><span>Subtotal</span><span id="subtotal">$100.00</span></div>
+    <div class="row"><span>Discount</span><span id="discount">$0.00</span></div>
+    <div class="row total"><span>Total</span><span id="total">$100.00</span></div>
+  </section>
+
+  <section class="card hidden" id="loginView">
+    <h1>Login</h1>
+    <div class="row"><input type="text" id="username" placeholder="Username" aria-label="Username" autocomplete="off"></div>
+    <div class="row"><input type="password" id="password" placeholder="Password" aria-label="Password" autocomplete="off"></div>
+    <div class="row"><button id="signin">Sign in</button></div>
+    <div id="loginMsg" class="msg" role="status"></div>
+    <p class="muted">Demo account: <code>demo</code> / <code>Pass@123</code> (fake test data)</p>
+  </section>
+</div>
+
+<script>
+// ---- build selection: ?v=1.0.0 | 1.0.1 | 1.0.2 (default 1.0.0) ----
+const KNOWN = ["1.0.0", "1.0.1", "1.0.2"];
+const BUILD = new URLSearchParams(location.search).get("v") || "1.0.0";
+
+if (!KNOWN.includes(BUILD)) {
+  document.getElementById("blocked").classList.remove("hidden");
+  document.getElementById("blockedText").textContent =
+    "Build " + BUILD + " is not deployed to the demo environment. Available builds: " + KNOWN.join(", ") + ".";
+} else {
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("build").textContent = BUILD;
+
+  // Which defects each build still contains (see SCENARIOS.md for the answer key).
+  const has = {
+    voucherCase: BUILD === "1.0.0",
+    voucherStack: BUILD !== "1.0.2",
+    negativeTotal: BUILD === "1.0.0",
+    mobileApply: BUILD !== "1.0.2",
+    userNotFound: BUILD === "1.0.0",
+    lockAfter: BUILD === "1.0.0" ? 5 : BUILD === "1.0.1" ? 4 : 3,
+  };
+  if (has.mobileApply) document.body.classList.add("bug-mobile-apply");
+
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
+
+  // ---- routing ----
+  function route() {
+    const login = location.hash === "#login";
+    $("cartView").classList.toggle("hidden", login);
+    $("loginView").classList.toggle("hidden", !login);
+    $("navCart").classList.toggle("active", !login);
+    $("navLogin").classList.toggle("active", login);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  // ---- cart ----
+  const VOUCHERS = { SAVE10: { type: "percent", value: 0.10 }, FLAT150: { type: "flat", value: 150 } };
+  const UNIT = 100;
+  const QTY_MAX = 9; // the quantity stops here without any message; the requirements are silent about it
+  let qty = 1;
+  let applied = [];
+
+  function recalc() {
+    const subtotal = UNIT * qty;
+    let discount = 0;
+    for (const v of applied) discount += v.type === "percent" ? subtotal * v.value : v.value;
+    let total = subtotal - discount;
+    if (!has.negativeTotal && total < 0) total = 0;
+    $("qty").textContent = qty;
+    $("subtotal").textContent = money(subtotal);
+    $("discount").textContent = money(subtotal - total);
+    $("total").textContent = money(total);
+  }
+  function cartMsg(text, ok) { const m = $("cartMsg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = text; }
+
+  $("qtyMinus").addEventListener("click", () => { if (qty > 1) { qty--; recalc(); } });
+  $("qtyPlus").addEventListener("click", () => { if (qty < QTY_MAX) { qty++; recalc(); } });
+  $("apply").addEventListener("click", () => {
+    const code = $("voucher").value.trim();
+    const key = has.voucherCase ? code : code.toUpperCase();
+    const v = Object.prototype.hasOwnProperty.call(VOUCHERS, key) ? VOUCHERS[key] : null;
+    if (!v) { cartMsg("Invalid voucher code", false); return; }
+    if (applied.length && !has.voucherStack) { cartMsg("A voucher is already applied", false); return; }
+    applied.push(v);
+    cartMsg("Voucher applied: " + code, true);
+    recalc();
+  });
+  recalc();
+
+  // ---- login ----
+  const ACCOUNT = { username: "demo", password: "Pass@123" };
+  let failed = 0;
+  function loginMsg(text, ok) { const m = $("loginMsg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = text; }
+
+  $("signin").addEventListener("click", () => {
+    const u = $("username").value.trim();
+    const p = $("password").value;
+    if (u === ACCOUNT.username && failed >= has.lockAfter) { loginMsg("Account locked", false); return; }
+    if (u !== ACCOUNT.username) {
+      loginMsg(has.userNotFound ? "User not found" : "Invalid username or password", false);
+      return;
+    }
+    if (p !== ACCOUNT.password) { failed++; loginMsg("Invalid username or password", false); return; }
+    failed = 0;
+    loginMsg("Welcome, " + u, true);
+  });
+}
+</script>
+</body>
+</html>

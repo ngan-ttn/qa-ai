@@ -53,6 +53,8 @@ Liên quan: `tools/ready-to-test-notifier/` (job nhắc + dashboard), `workflows
 
 ## 4. Việc kiểm tra thật (qua `tools/jira-client`, ghi cần người dùng cho phép)
 
+Chưa có project thật: dùng môi trường demo `tools/demo-shop/` (app có 7 bug cài sẵn, 3 build, yêu cầu riêng và bộ case L1-L7, V1-V8 có đáp án trong `SCENARIOS.md`). Đã dựng và kiểm tra hành vi từng build; chưa chạy các case. Jira KAN được phép tạo ticket demo tiền tố `[Local demo]`.
+
 ### 4.1 Job nhắc Ready to test
 
 1. Toast cho một ticket mới chạy qua `pythonw`: đã kiểm tra thật với KAN-3 (toast hiện "Ready to test: KAN-3", lần quét sau `new=0`, không báo lại). Xong.
