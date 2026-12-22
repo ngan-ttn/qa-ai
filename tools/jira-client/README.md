@@ -50,7 +50,7 @@ python tools/jira-client/jira.py transition KAN-5 --to "PASS" --yes
 - **Priority bug:** `Critical | High | Medium | Low`, tự map sang Jira: Critical → Highest, High → High, Medium → Medium, Low → Low.
 - **Loại issue:** mặc định `Bug`. Nếu project không có loại đó, lệnh dừng và liệt kê các loại có sẵn; không tự đổi sang loại khác.
 - **Status:** `transition --to` chỉ chạy khi tên khớp đúng một status. Không khớp thì dừng và liệt kê status có sẵn để hỏi người dùng, không đoán.
-- **Ticket fields nằm trong Details, không ghi trong mô tả:** Priority ở field Priority; Layer (`--layer FE|BE`) và Platform (`--platform WEB|MB`) bắt buộc và được gắn thành label vì Jira KAN không có field riêng; Reporter do Jira đặt là tài khoản gọi API (người tạo). Body chỉ gồm Environment, Preconditions, Steps, Actual Result (kèm evidence), Expected Result.
+- **Ticket fields nằm trong Details, không ghi trong mô tả:** Priority ở field Priority; Platform (`--platform WEB|MB`) bắt buộc; Layer (`--layer FE|BE`) chỉ gắn khi xác định được, không xác định thì bỏ qua `--layer` (không có label Layer). Cả hai được gắn thành label vì Jira KAN không có field riêng; Reporter do Jira đặt là tài khoản gọi API (người tạo). Body chỉ gồm Environment, Preconditions, Steps, Actual Result (kèm evidence), Expected Result.
 - **Label khác:** `--labels` chỉ dùng label đã tồn tại.
 
 ## Body markdown được hỗ trợ

@@ -99,11 +99,11 @@ Then classify the ticket fields required by `shared/templates/Bug-Report.md`:
 |---|---|
 | Reporter | The QC's own account on the tracker (the account that files the ticket). The display name follows the tracker and project (for example `Ngan Nguyen` or `Ngân Nguyễn`); do not force one spelling |
 | Priority | Assign exactly one of `Critical`, `High`, `Medium`, `Low` from the observed impact, and record the reason |
-| Layer | `FE` or `BE` from the observed failure location |
+| Layer | `FE` or `BE` only when the failure location can be determined (supplied by the QC or shown by evidence such as network, API, or log output); otherwise leave it empty and add no Layer label |
 | Platform | `WEB` or `MB` from the platform actually used |
 | Labels | Apply only labels that already exist on the project or tracker; leave empty when none match |
 
-If layer, platform, or priority cannot be judged from the observation, ask once. Do not invent those values.
+If platform or priority cannot be judged from the observation, ask once. Do not invent those values. If the layer cannot be determined, leave it empty and add no Layer label; do not guess it and do not ask for it.
 
 ### Step 2: Check Supplied Duplicate References
 
@@ -168,7 +168,7 @@ Execute `skills/bug-report-reviewer` against the draft. Apply `shared/checklists
 - Blocking findings stay visible.
 - Do not rewrite facts to make the report look stronger.
 - Confirm that Priority is one of `Critical`, `High`, `Medium`, `Low` and that the reason matches the observed impact.
-- Confirm Reporter is the QC's own tracker account, Layer is `FE` or `BE`, and Platform is `WEB` or `MB`.
+- Confirm Reporter is the QC's own tracker account, Layer is `FE` or `BE` when it was determined (otherwise empty, with no Layer label), and Platform is `WEB` or `MB`.
 - Do not assign severity unless the user or project definition supplies it.
 - If any blocking finding remains, outcome is `Blocked`. Do not create a tracker ticket.
 
@@ -191,7 +191,7 @@ Create the ticket only when all of these are true:
 - the selected tracker tool and credentials are available;
 - the target project is known.
 
-File the reviewed ticket with the title and body from Step 3. Set the ticket fields on the tracker's own fields (the Details panel on Jira), not in the description, and do not repeat them in the body: Reporter (the QC's own tracker account; on Jira this is the account that creates the ticket, so the display name follows the project), Priority on the Priority field, and Layer and Platform as labels `FE`/`BE` and `WEB`/`MB` when the tracker has no dedicated Layer/Platform field (Jira project KAN has none). Apply any other label only when it already exists on the tracker. Keep Layer and Platform in the body only when the tracker has no usable field or label for them. Use the project issue type for Bug/Defect when that type is known from the tracker. Do not invent custom fields, workflow statuses, components, or extra assignees.
+File the reviewed ticket with the title and body from Step 3. Set the ticket fields on the tracker's own fields (the Details panel on Jira), not in the description, and do not repeat them in the body: Reporter (the QC's own tracker account; on Jira this is the account that creates the ticket, so the display name follows the project), Priority on the Priority field, and Layer (only when determined) and Platform as labels `FE`/`BE` and `WEB`/`MB` when the tracker has no dedicated Layer/Platform field (Jira project KAN has none). Apply any other label only when it already exists on the tracker. Keep Layer and Platform in the body only when the tracker has no usable field or label for them. Use the project issue type for Bug/Defect when that type is known from the tracker. Do not invent custom fields, workflow statuses, components, or extra assignees.
 
 Attach the image, video, or file evidence to Actual Result when the tracker accepts it. If attachment fails, keep the local files and record the tool error on the draft.
 
@@ -253,7 +253,7 @@ The workflow is complete when:
 - the ticket body contains Environment, Preconditions, Steps to Reproduce, Actual Result with evidence, and Expected Result;
 - Reporter is the QC's own tracker account;
 - Priority is exactly one of `Critical`, `High`, `Medium`, `Low`, with a reason grounded in the observed impact;
-- Layer is `FE` or `BE`, and Platform is `WEB` or `MB`, or the missing classification was asked and left explicit;
+- Layer is `FE` or `BE` when determined, otherwise explicitly empty with no Layer label; Platform is `WEB` or `MB`, or the missing classification was asked and left explicit;
 - Labels are either existing tracker labels or explicitly empty;
 - `bug-report-reviewer` ran, or the reason it could not run is explicit;
 - exactly one outcome was recorded;

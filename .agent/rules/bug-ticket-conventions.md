@@ -15,10 +15,10 @@ Owner: `workflows/bug-logging`, template `shared/templates/Bug-Report.md`.
   - Reporter: the QC's own tracker account. The display name follows the tracker and project (for example `Ngan Nguyen` or `Ngân Nguyễn`); do not force one spelling.
   - Priority: exactly one of `Critical` / `High` / `Medium` / `Low`, with a one-line reason. The agent decides it from the Priority Assignment table in the template.
   - The same four priority values are used by the `Bug Priority` column in the test-case export workbook (`export-conventions.md`).
-  - Layer: `FE` or `BE`. Platform: `WEB` or `MB`.
+  - Layer: `FE` or `BE` only when it can be determined; otherwise leave it empty and add no Layer label. Platform: `WEB` or `MB`.
   - Labels: only labels that already exist in the target tracker/project; otherwise leave empty. Never invent a label.
-- On Jira, set these in the ticket's Details, not in the description: Priority on the Priority field; Layer and Platform as labels (`FE`/`BE`, `WEB`/`MB`) because the project has no Layer/Platform field. These two labels are the only labels added without checking the existing list. Do not repeat the ticket fields in the body.
-- If Priority, Layer, or Platform cannot be judged from the observation, ask once instead of guessing.
+- On Jira, set these in the ticket's Details, not in the description: Priority on the Priority field; Layer (only when determined) and Platform as labels (`FE`/`BE`, `WEB`/`MB`) because the project has no Layer/Platform field. These two labels are the only labels added without checking the existing list. Do not repeat the ticket fields in the body.
+- If Priority or Platform cannot be judged from the observation, ask once instead of guessing. If Layer cannot be determined, omit it and its label; do not guess and do not ask.
 - Never fabricate evidence, root cause, severity, or duplicate links. Without a connected tracker the result is `Draft`, not `Logged`.
 
 ## Verifying a Bug and Commenting

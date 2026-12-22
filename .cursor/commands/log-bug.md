@@ -6,12 +6,12 @@ Log a newly observed defect through `workflows/bug-logging`.
    - title `[môi trường][module - screen] - Defect Summary`
    - Reporter: the QC's own tracker account (display name follows the project, for example `Ngan Nguyen` or `Ngân Nguyễn`)
    - Priority `Critical` | `High` | `Medium` | `Low`, with a reason from the observed impact
-   - Layer `FE` | `BE`
+   - Layer `FE` | `BE` only when it can be determined; otherwise leave it empty and add no Layer label
    - Platform `WEB` | `MB`
    - Labels only when matching labels already exist on the project or tracker
-   - On Jira put these in Details, not in the description: Priority field, plus Layer and Platform as labels (`--layer`, `--platform` of `tools/jira-client`)
+   - On Jira put these in Details, not in the description: Priority field, plus Platform, and Layer when determined, as labels (`--platform`, optional `--layer` of `tools/jira-client`)
    - body: Environment, Preconditions, Steps to Reproduce, Actual Result plus evidence, Expected Result
-4. Do not invent missing title segments, layer, platform, or priority. Ask once when those cannot be judged.
+4. Do not invent missing title segments, layer, platform, or priority. Ask once when platform or priority cannot be judged. When the layer cannot be determined, omit it (no `--layer`, no Layer label) instead of asking.
 5. Review it with `skills/bug-report-reviewer` and `shared/checklists/Bug-Report.md`.
 6. If review findings block filing, stop at `Blocked` and do not create a ticket.
 7. Otherwise choose one tracker, `jira` or `openproject`. Ask once if the user did not choose.

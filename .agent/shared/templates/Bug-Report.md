@@ -34,7 +34,7 @@ Use this template when:
 ```text
 Reporter: <the QC's own tracker account>
 Priority: Critical | High | Medium | Low
-Layer: FE | BE
+Layer: FE | BE | (empty when it cannot be determined)
 Platform: WEB | MB
 Labels: [existing project/tool labels when available]
 ```
@@ -71,7 +71,7 @@ Evidence: screenshot / video / file
 | Title | `[môi trường][module - screen] - Defect Summary`. Use only supplied environment, module, and screen values. |
 | Reporter | The QC's own account on the tracker. The display name follows the tracker and project (for example `Ngan Nguyen` or `Ngân Nguyễn`); do not force one spelling. |
 | Priority | One of `Critical`, `High`, `Medium`, or `Low`, assigned from the observed impact. |
-| Layer | `FE` when the observed failure is in the client/UI layer; `BE` when the observed failure is in the server, API, or data layer. |
+| Layer | `FE` when the observed failure is in the client/UI layer; `BE` when the observed failure is in the server, API, or data layer. Leave it empty, with no Layer label, when the failure location cannot be determined from the supplied observation or evidence. |
 | Platform | `WEB` when the failure was observed on web; `MB` when the failure was observed on mobile. |
 | Labels | Apply only labels that already exist on the project or tracker. Leave empty when no matching label is available. |
 | Environment | Record the supplied build and browser. Add other supplied environment facts when they were observed. |
@@ -105,7 +105,7 @@ When documenting defects:
 - Do not invent a missing environment, module, screen, layer, or platform.
 - Set Reporter to the QC's own tracker account.
 - Assign one priority from `Critical`, `High`, `Medium`, `Low` and state the observed reason.
-- Classify Layer as `FE` or `BE`, and Platform as `WEB` or `MB`, from the observed execution.
+- Classify Layer as `FE` or `BE` only when it can be determined, and Platform as `WEB` or `MB`, from the observed execution. Leave Layer empty otherwise.
 - Apply labels only when matching labels already exist on the project or tracker.
 - Describe observable behavior rather than assumptions.
 - Keep reproduction steps clear, concise, and repeatable.

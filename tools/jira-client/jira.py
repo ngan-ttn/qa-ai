@@ -469,8 +469,9 @@ def cmd_create(args) -> None:
         "description": md_to_adf(body), "priority": {"name": PRIORITY_MAP[args.priority]},
     }
     # Layer and Platform have no dedicated Jira field in KAN: they go in Details as labels.
+    # Layer is optional: it is only labelled when the QC could determine it.
     labels = [args.layer, args.platform] + [x.strip() for x in (args.labels or "").split(",") if x.strip()]
-    fields["labels"] = list(dict.fromkeys(labels))
+    fields["labels"] = list(dict.fromkeys(x for x in labels if x))
     if not finish_write(args, {"action": "create issue", "payload": fields, "attach": [str(f) for f in files]}):
         return
     # first create without embedded media (it needs the uploaded files), then fill the description in
@@ -559,7 +560,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("create", help="create an issue from a markdown body"); writes(p)
     p.add_argument("--project", required=True); p.add_argument("--type", default="Bug")
     p.add_argument("--title", required=True); p.add_argument("--priority", required=True, help="Critical|High|Medium|Low")
-    p.add_argument("--layer", required=True, choices=["FE", "BE"], help="stored as a label in Details")
+    p.add_argument("--layer", choices=["FE", "BE"], help="stored as a label in Details; omit when the layer cannot be determined")
     p.add_argument("--platform", required=True, choices=["WEB", "MB"], help="stored as a label in Details")
     p.add_argument("--body-file"); p.add_argument("--body"); p.add_argument("--labels", help="extra labels, comma separated, existing labels only")
     p.add_argument("--attach", nargs="*", default=[]); p.set_defaults(func=cmd_create)
