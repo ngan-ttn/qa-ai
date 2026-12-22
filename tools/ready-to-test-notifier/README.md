@@ -12,6 +12,8 @@ Jira and OpenProject are not connected yet. Keep the files in place and fill cre
 
 Phase 1 dashboard is a local inbox. It shows ticket source, key, title, status, assignee, link, and notify time. Use **Copy ID** or **Copy link**, then paste into the agent chat.
 
+The list comes from the last scan, and the scheduled job scans every 5 minutes. **Làm mới** on the inbox tab runs a scan right away (the same scan as the job: it updates the list and sends a toast for new tickets), so the list is current when you press it. A lock file (`state/scan.lock`) keeps the scheduled job and the button from scanning at the same time; the job skips its run when a scan is already running. On the report tab the button only reloads the workbooks.
+
 Start the dashboard:
 
 ```powershell

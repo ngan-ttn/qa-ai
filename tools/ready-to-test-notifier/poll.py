@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,6 +24,8 @@ STATE_DIR = TOOL_DIR / "state"
 STATE_PATH = STATE_DIR / "notified.json"
 INBOX_PATH = STATE_DIR / "inbox.json"
 LOG_PATH = STATE_DIR / "poll.log"
+LOCK_PATH = STATE_DIR / "scan.lock"
+LOCK_STALE_SECONDS = 180  # a lock older than this is treated as left over from a crashed scan
 CONFIG_PATH = TOOL_DIR / "config.json"
 CONFIG_EXAMPLE_PATH = TOOL_DIR / "config.example.json"
 ENV_PATH = TOOL_DIR / ".env"
@@ -657,17 +660,58 @@ def run(*, dry_run: bool, test_notify: bool, sample: bool) -> int:
     return 1 if errors and not tickets else 0
 
 
+def acquire_lock(wait_seconds: float) -> bool:
+    """Only one scan at a time (scheduled job and dashboard refresh share notified.json)."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    deadline = time.time() + wait_seconds
+    while True:
+        try:
+            fd = os.open(str(LOCK_PATH), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode("ascii"))
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                if time.time() - LOCK_PATH.stat().st_mtime > LOCK_STALE_SECONDS:
+                    LOCK_PATH.unlink(missing_ok=True)
+                    continue
+            except OSError:
+                pass
+            if time.time() >= deadline:
+                return False
+            time.sleep(0.5)
+
+
+def release_lock() -> None:
+    try:
+        LOCK_PATH.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="Scan and log without toast or notified-state updates")
     parser.add_argument("--test-notify", action="store_true", help="Send a sample Windows toast and exit")
     parser.add_argument("--sample", action="store_true", help="Write a local 2-ticket sample inbox for dashboard checks")
+    parser.add_argument("--wait", type=float, default=0, help="Seconds to wait when another scan is running (default: skip)")
     args = parser.parse_args()
+    if args.test_notify:
+        try:
+            return run(dry_run=args.dry_run, test_notify=True, sample=args.sample)
+        except Exception as exc:  # noqa: BLE001
+            log(f"ERROR {exc}")
+            return 1
+    if not acquire_lock(args.wait):
+        log("SKIP another scan is already running")
+        return 0
     try:
-        return run(dry_run=args.dry_run, test_notify=args.test_notify, sample=args.sample)
+        return run(dry_run=args.dry_run, test_notify=False, sample=args.sample)
     except Exception as exc:  # noqa: BLE001
         log(f"ERROR {exc}")
         return 1
+    finally:
+        release_lock()
 
 
 if __name__ == "__main__":

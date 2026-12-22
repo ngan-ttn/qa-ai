@@ -140,11 +140,36 @@ ticketListEl.addEventListener("click", (event) => {
   copyText(button.dataset.copy || "", button.dataset.label || "giá trị");
 });
 
-refreshBtn.addEventListener("click", () => {
-  loadInbox().catch((error) => {
+// On the inbox tab "Làm mới" scans Jira/OpenProject now, then reloads the list.
+// On the report tab it only reloads (report.js handles that tab).
+refreshBtn.addEventListener("click", async () => {
+  const onInbox = !document.getElementById("viewInbox").hidden;
+  const label = refreshBtn.textContent;
+  let scanError = "";
+  if (onInbox) {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "Đang quét...";
+    try {
+      const response = await fetch("/api/scan", { method: "POST", cache: "no-store" });
+      const result = await response.json();
+      if (!result.ok) scanError = result.error || "Lần quét thất bại.";
+    } catch (error) {
+      scanError = "Không gọi được lần quét: " + error.message;
+    }
+  }
+  try {
+    await loadInbox();
+    if (scanError) {
+      bannerEl.hidden = false;
+      bannerEl.textContent = scanError + " Đang hiện kết quả của lần quét trước.";
+    }
+  } catch (error) {
     bannerEl.hidden = false;
     bannerEl.textContent = error.message;
-  });
+  } finally {
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = label;
+  }
 });
 
 loadInbox().catch((error) => {

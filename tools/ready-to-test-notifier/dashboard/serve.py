@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
+import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -75,6 +78,32 @@ def read_testcases(selected_id: str | None) -> dict:
     return payload
 
 
+SCAN_LOCK = threading.Lock()
+SCAN_TIMEOUT_SECONDS = 90
+
+
+def run_scan() -> dict:
+    """Run one full scan now (same as the scheduled job: updates inbox.json and toasts new tickets)."""
+    if not SCAN_LOCK.acquire(blocking=False):
+        return {"ok": False, "error": "Đang có một lần quét chạy từ nút Làm mới, thử lại sau vài giây."}
+    try:
+        command = [sys.executable, str(TOOL_DIR / "poll.py"), "--wait", "60"]
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        completed = subprocess.run(
+            command, cwd=str(TOOL_DIR), capture_output=True, text=True,
+            timeout=SCAN_TIMEOUT_SECONDS, creationflags=flags,
+        )
+        if completed.returncode != 0:
+            return {"ok": False, "error": "Lần quét thất bại, xem state/poll.log."}
+        return {"ok": True}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "Lần quét quá lâu (hơn 90 giây), xem state/poll.log."}
+    except OSError as exc:
+        return {"ok": False, "error": f"Không chạy được lần quét: {exc}"}
+    finally:
+        SCAN_LOCK.release()
+
+
 class DashboardHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(DASHBOARD_DIR), **kwargs)
@@ -124,6 +153,21 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         if path == "/":
             self.path = "/index.html"
         super().do_GET()
+
+    def do_POST(self) -> None:  # noqa: N802
+        path = urlparse(self.path).path
+        if path != "/api/scan":
+            self.send_response(404)
+            self.end_headers()
+            return
+        result = run_scan()
+        payload = json.dumps(result, ensure_ascii=False).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
 
     def log_message(self, format: str, *args) -> None:  # noqa: A003
         return
