@@ -26,6 +26,15 @@ python .\dashboard\serve.py
 
 Then open [http://127.0.0.1:8765](http://127.0.0.1:8765).
 
+To have the dashboard start by itself when you log on to Windows (so the link always opens), install the autostart task. It uses `pythonw.exe`, so no console window stays open:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install_dashboard_task.ps1
+powershell -ExecutionPolicy Bypass -File .\uninstall_dashboard_task.ps1   # remove it
+```
+
+The task is named `QA-AI QC Dashboard`. Restart it after changing `serve.py` or `testcase_report.py`: `Stop-ScheduledTask` then `Start-ScheduledTask` with that name.
+
 Until Jira/OpenProject credentials are filled, the dashboard still opens and shows an empty inbox plus the missing-credential state.
 
 To preview the inbox with 2 local sample tickets:

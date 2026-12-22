@@ -91,7 +91,7 @@ Nên làm sau khi log bug và verify bug chạy thật trên Jira.
 
 ## 6. Việc kỹ thuật nhỏ
 
-- Khởi động lại dashboard server sau mỗi lần đổi `serve.py` hoặc `testcase_report.py`.
+- Dashboard server tự bật khi đăng nhập Windows (task `QA-AI QC Dashboard`, cài bằng `install_dashboard_task.ps1`). Khởi động lại task sau mỗi lần đổi `serve.py` hoặc `testcase_report.py`.
 - Chi tiết bug của một FRS có nhiều file test case có thể hiện dòng bug cũ trùng Test Case ID (số tổng không bị ảnh hưởng).
 - Báo cáo test case chỉ đọc file Excel; khi có Jira, cân nhắc đối chiếu BUG ID với trạng thái bug thật trên tracker (hiện lấy theo cột Bug Status do QC điền).
 - Thư mục `.agent/` đồng bộ thủ công với root: sau mỗi lần sửa workflow/template/rule phải copy lại và chạy `validate_structure.py`, `validate_links.py`.
