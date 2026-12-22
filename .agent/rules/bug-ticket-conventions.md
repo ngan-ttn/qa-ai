@@ -42,5 +42,6 @@ Owner: `workflows/bug-verification`.
 - Post the comment first, then transition.
 - The target status must be one the tracker actually offers for that ticket/project. If it is missing or ambiguous, ask once and report it as pending; do not guess a status name.
 - `confirm-bug` outcomes (`Reproduced` / `Not reproduced`) and `Blocked` do not transition status unless the user explicitly asks.
+- Exception: a ticket that needs stakeholder confirmation (its expected behavior is not defined by any requirement, rule, AC, or accepted design) moves to `Waiting to Confirm`, both when it is logged and when a verification ends `Blocked` for that reason. Comment first, then transition; use only a transition the tracker offers.
 - Resolution, assignee, and priority change only when the user explicitly asks.
 - If comment, attachment, or transition fails, keep local evidence and report the tool blocker.

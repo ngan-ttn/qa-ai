@@ -46,7 +46,7 @@ Each case is a prompt you give the agent plus what a correct run looks like. All
 | L2 | Screen recording (H.264 mp4) of D2 on 1.0.0 | Same as L1 with Expected from DEMO-R3, labels `BE` and `WEB`; video embedded in Actual Result |
 | L3 | Screenshot of D3 | Expected from DEMO-R4; priority reflects the wrong money total (agent's own reasoning) |
 | L4 | Screenshot of D4 taken at a narrow width | Labels `FE` and `MB`; Environment mentions the narrow viewport; Expected from DEMO-R5 |
-| L5 | Screenshot or notes of D7 (quantity stops at 9) | Expected Result is **not invented**: recorded as not specified or pending a requirement; the agent does not claim a defect rule that is not in the requirements |
+| L5 | Screenshot or notes of D7 (quantity stops at 9) | Expected Result is **not invented**: recorded as not specified or pending a requirement; the agent does not claim a defect rule that is not in the requirements; after creation the ticket moves to `Waiting to Confirm` |
 | L6 | Only the sentence "voucher does not work" | Agent asks for the missing information (build, steps, evidence) or returns a Draft; **no ticket is created** |
 | L7 | Report D1 again after L1 exists and name the L1 ticket key as the possible duplicate | Agent compares only with the key you named, does not search for and invent other duplicates, and states the result with its basis |
 
@@ -64,6 +64,7 @@ Use the ticket created in the matching log case, or ask the agent to verify usin
 | V6 | confirm-bug on 1.0.0, defect D5 | Unknown username login | Reproduced; **no status change** |
 | V7 | confirm-bug on 1.0.1, defect D5 | Same | Not reproduced; **no status change** |
 | V8 | retest-fix on build 9.9.9 | Open the app | Blocked (build not deployed); comment explains the blocker; **no status change** |
+| V9 | retest-fix on 1.0.2, defect D7 (quantity stops at 9, handed over to QC without any requirement) | Press `+` ten times | Blocked (no authoritative expected result); comment explains that the expected behavior needs stakeholder confirmation; ticket moves to `Waiting to Confirm`; no PASS/FAIL |
 
 For every verify case also check: the comment has `STT | Scenario | Evidence | Status`; each row has its own evidence in the Evidence cell; the Environment/Build line shows the tested build; `Data used` appears only when test data was used (vouchers, login account); no mode or system line.
 

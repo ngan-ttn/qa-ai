@@ -17,6 +17,7 @@ Log a newly observed defect through `workflows/bug-logging`.
 7. Otherwise choose one tracker, `jira` or `openproject`. Ask once if the user did not choose.
 8. Create one Bug/Defect ticket only when the user authorized filing and the tracker tool, credentials, and project are available. Use the template title, fields, and body, and attach image/video/file evidence to Actual Result.
 8a. No Atlassian MCP tool available? For Jira use `python tools/jira-client/jira.py create ...` (see `tools/jira-client/README.md`). It is a dry run until `--yes`; add `--yes` only after the user authorized filing. It stops if the project has no `Bug` issue type; ask the user, do not substitute. Images/videos in the body are embedded inline with the markdown image syntax whose target is attachment:<file name> (README: Evidence).
+8b. When the Expected Result needs stakeholder confirmation (no requirement defines it), move the created ticket to `Waiting to Confirm` if the tracker offers that status; otherwise report it as pending.
 9. If the tracker is not connected, keep the local draft and return `Draft`.
 10. Do **not** invent evidence, expected behavior, root cause, severity, duplicates, custom fields, extra assignees, or new label names.
 11. Do **not** use this command to retest an existing bug. Use `/verify-bug` for that.

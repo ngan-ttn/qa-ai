@@ -249,6 +249,7 @@ Please re-check the fix: ...        <- FAIL only: closing line asking the dev to
 #### Any mode + `Blocked`
 
 - Comment blockers only; do not claim PASS/FAIL. No status change.
+- Exception: when the blocker is that the expected behavior is not defined and needs stakeholder confirmation, move the ticket to `Waiting to Confirm` after commenting (see Step 9).
 
 ### Step 9: Ticket Update Policy
 
@@ -266,7 +267,7 @@ Rules:
 - Resolve the target status from the transitions the tracker actually offers for that ticket/project. Do not invent a status name.
 - If the PASS or Fail/Re-Open target is missing or ambiguous, do not guess: keep the comment, ask once which status to use, and report it as pending.
 - Post the comment first, then transition. If the transition fails, report the tool blocker and leave the comment in place.
-- `confirm-bug` outcomes and `Blocked` do not trigger a transition unless the user explicitly asks.
+- `confirm-bug` outcomes and `Blocked` do not trigger a transition unless the user explicitly asks, except one case: when the ticket needs stakeholder confirmation (the expected behavior is not defined by any requirement, rule, AC, or accepted design), post the comment first, then move the ticket to `Waiting to Confirm` using the transition the tracker offers. If that status is not offered, report it as pending and do not guess another status.
 
 Only when the user explicitly requests: change resolution, assignee, or severity/priority.
 

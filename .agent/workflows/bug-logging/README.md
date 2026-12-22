@@ -195,6 +195,8 @@ File the reviewed ticket with the title and body from Step 3. Set the ticket fie
 
 Attach the image, video, or file evidence to Actual Result when the tracker accepts it. If attachment fails, keep the local files and record the tool error on the draft.
 
+When the Expected Result is marked as needing stakeholder confirmation (no supplied requirement, rule, AC, test case, or accepted design defines it), move the created ticket to the status `Waiting to Confirm` after creation, using the transition the tracker offers. If the tracker does not offer that status, leave the ticket in its created status, report it as pending, and do not guess another status.
+
 If the tracker, project, or authorization is missing, keep the local report and set outcome `Draft`.
 
 ### Step 7: Record the Logging Result
