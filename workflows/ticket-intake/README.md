@@ -30,6 +30,9 @@ Do not use this workflow when:
 - the primary goal is end-to-end journey coverage (`e2e-test-generation`);
 - the primary goal is post-release smoke subset selection (`smoke-test-selection`);
 - the primary goal is acceptance evidence packaging (`acceptance-evidence-packaging`);
+- the primary goal is performance-test design (`performance-test-generation`);
+- the primary goal is security-test design (`security-test-generation`);
+- the primary goal is DB/SQL validation design (`sql-validation-generation`);
 - the user only wants report-quality review with no verification or comment update.
 
 ---

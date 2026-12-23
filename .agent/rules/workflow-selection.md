@@ -11,6 +11,9 @@
 | Authoritative actor journey → executable end-to-end tests | `workflows/e2e-test-generation` |
 | Post-release / post-build smoke subset from the existing confirmed inventory | `workflows/smoke-test-selection` |
 | Image/video evidence pack for executed defined test cases | `workflows/acceptance-evidence-packaging` |
+| Authoritative performance objective → executable performance tests | `workflows/performance-test-generation` |
+| Authoritative security control → executable security tests | `workflows/security-test-generation` |
+| Authoritative persistence outcome → executable SQL validations | `workflows/sql-validation-generation` |
 
 ## Boundaries
 
@@ -22,6 +25,9 @@
 - `regression-analysis` does not generate tests, execute regression, or approve releases.
 - `e2e-test-generation` owns actor-journey / end-to-end test design. It does not invent journeys, replace generic `TC-*` ownership, or execute tests.
 - `smoke-test-selection` selects a smoke subset from existing `TC-*`, `E2E-*`, `UI-*`, and `API-*` IDs. It does not rewrite the testcase suite, invent new smoke expected results, execute smoke, or approve a release.
+- `performance-test-generation` owns performance-test design from a stated objective. It does not invent thresholds or execute load tests.
+- `security-test-generation` owns security-test design from a stated control. It does not invent controls, write exploit procedures, or execute unauthorized testing.
+- `sql-validation-generation` owns DB/SQL validation design from a stated persistence outcome. It does not invent schema, execute SQL, or mutate data.
 - `acceptance-evidence-packaging` packages image/video evidence for executed defined test cases. A case needs a screenshot or a video; use video when a still cannot show the asserted behavior clearly. Execution may be grouped by scenario, but every defined case must still appear. It does not rewrite the testcase suite, fabricate evidence, or approve acceptance.
 - Change Intelligence (when used) plans incremental QA actions (`Reuse` / `Review` / `Regenerate` / `Revalidate` / `Re-execute` / `Blocked`). It does not replace `regression-impact`, does not generate artifacts, and does not approve or execute tests.
 - Preserve workflow stage order. Downstream stages consume validated upstream artifacts rather than reinterpreting the raw source independently.

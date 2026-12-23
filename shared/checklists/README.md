@@ -37,6 +37,9 @@ The module defines validation criteria for structured QA artifacts, including:
 - Test Cases
 - UI Tests
 - E2E Tests
+- Performance Tests
+- Security Tests
+- SQL Validations
 - Smoke Test Scope
 - Acceptance Evidence
 - Coverage Assessment
@@ -58,6 +61,9 @@ shared/
     ├── Testcase.md
     ├── UI-Test-Review.md
     ├── E2E-Test-Review.md
+    ├── Performance-Test-Review.md
+    ├── Security-Test-Review.md
+    ├── SQL-Validation-Review.md
     ├── Smoke-Test-Review.md
     ├── Acceptance-Evidence-Review.md
     ├── Coverage.md

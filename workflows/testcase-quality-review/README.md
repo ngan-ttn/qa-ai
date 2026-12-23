@@ -33,7 +33,7 @@ Valid combinations include:
 
 - Structured Test Case Model + scenario/requirement sources;
 - Structured Test Scenario Model + requirement/business-rule sources;
-- specialized API/SQL/UI/E2E test artifacts + authoritative technical, design, or journey sources.
+- specialized API/SQL/UI/E2E/performance/security test artifacts + authoritative technical, design, journey, performance, or security sources.
 
 A test artifact set alone is not sufficient evidence for completeness when the expected source scope is unknown.
 
@@ -46,6 +46,8 @@ Supporting context may include:
 - Structured Risk Analysis;
 - Structured API Test Model;
 - Structured SQL Validation Model;
+- Structured Performance Test Model;
+- Structured Security Test Model;
 - Structured Test Data Model;
 - existing traceability matrix;
 - project-specific coverage criteria;

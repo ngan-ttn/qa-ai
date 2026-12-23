@@ -16,6 +16,8 @@ For QA test-design or review work, resolve the task to the canonical skill befor
 - SQL/database validation → `skills/sql-validation/README.md`
 - UI/Figma/visual test design → `skills/ui-test-generator/README.md`
 - end-to-end / actor-journey test design → `skills/e2e-test-generator/README.md`
+- performance test design → `skills/performance-test-generator/README.md`
+- security test design → `skills/security-test-generator/README.md`
 - post-release smoke subset selection → `skills/smoke-test/README.md`
 - acceptance evidence packaging → `skills/acceptance-evidence/README.md`
 

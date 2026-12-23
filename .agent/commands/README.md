@@ -18,6 +18,9 @@ Each command routes to a canonical workflow or skill. It does not redefine QA se
 | `analyze-regression.md` | `workflows/regression-analysis` |
 | `select-smoke-tests.md` | `workflows/smoke-test-selection` |
 | `package-acceptance-evidence.md` | `workflows/acceptance-evidence-packaging` |
+| `generate-performance-tests.md` | `workflows/performance-test-generation` |
+| `generate-security-tests.md` | `workflows/security-test-generation` |
+| `generate-db-tests.md` | `workflows/sql-validation-generation` |
 | `verify-bug.md` | `workflows/bug-verification` |
 | `log-bug.md` | `workflows/bug-logging` |
 

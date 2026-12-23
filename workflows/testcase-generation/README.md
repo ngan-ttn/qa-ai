@@ -172,6 +172,12 @@ When a Figma/design source is supplied, or the project requires visual checks su
 
 When the authoritative source states a multi-step actor journey, or the user/project requires end-to-end coverage, also execute `skills/e2e-test-generator`. Journey tests belong in the `E2E-*` inventory from `shared/templates/E2E-Test.md`. Do not invent a journey when the source states only isolated rules. Real-project work should include this e2e pass whenever a stated actor goal crosses multiple confirmed steps, screens, or features.
 
+When the authoritative source states a performance objective, or the user/project requires performance coverage, also execute `skills/performance-test-generator`. Performance tests belong in the `PERF-*` inventory from `shared/templates/Performance-Test.md`. Do not invent a threshold when the source states none.
+
+When the authoritative source states a security control, or the user/project requires security coverage, also execute `skills/security-test-generator`. Security tests belong in the `SEC-*` inventory from `shared/templates/Security-Test.md`. Do not invent a control or write exploit procedures.
+
+When the authoritative source states a persistence or data-integrity outcome, or the user/project requires DB/SQL coverage, also execute `skills/sql-validation`. Database checks belong in the `SQL-*` inventory from `shared/templates/SQL-Validation.md`. Do not invent tables or columns when schema is missing.
+
 The user-facing executable inventory MUST be rendered as **one canonical Markdown table under `## Test Cases`** as defined in `shared/templates/TestCase.md`.
 
 - Every executable `TC-*` appears exactly once as a row.
@@ -235,6 +241,7 @@ Validation must confirm:
 - Test cases remain aligned with confirmed structured test scenarios.
 - Canonical table rendering is used for Business Rules, Test Scenarios, and Test Cases.
 - The testcase artifact contains one canonical executable inventory and no section-per-testcase alternate representation.
+- When DB/SQL coverage is in scope, the SQL artifact follows `shared/templates/SQL-Validation.md` and keeps invented schema out of executable `SQL-*` rows.
 - Clarification-dependent/blocked behavior without an authoritative oracle is excluded from executable testcase rows.
 - Applicable QA standards and templates are followed.
 - Missing, duplicate, ambiguous, or conflicting information identified by participating skills remains visible where relevant.
@@ -271,6 +278,12 @@ Conditional skill: execute `ui-test-generator` when a Figma/design source is sup
 
 Conditional skill: execute `e2e-test-generator` when the source states a multi-step actor journey or the user/project requires end-to-end coverage. It is not required when the source states only isolated rules and no journey can be established.
 
+Conditional skill: execute `performance-test-generator` when the source states a performance objective or the user/project requires performance coverage. It is not required when no performance objective is stated.
+
+Conditional skill: execute `security-test-generator` when the source states a security control or the user/project requires security coverage. It is not required when no security control is stated.
+
+Conditional skill: execute `sql-validation` when the source states a persistence or data-integrity outcome or the user/project requires DB/SQL coverage. It is not required when no database assertion is stated.
+
 The workflow defines how these capabilities are sequenced and connected but does not redefine their internal processing logic.
 
 ---
@@ -300,6 +313,9 @@ The workflow produces the following artifact chain:
 - Structured test case model
 - Structured UI test model, when a Figma/design source is supplied or visual checks are required
 - Structured E2E test model, when a multi-step actor journey is stated or end-to-end coverage is required
+- Structured Performance Test Model, when a performance objective is stated or performance coverage is required
+- Structured Security Test Model, when a security control is stated or security coverage is required
+- Structured SQL Validation Model, when a persistence outcome is stated or DB/SQL coverage is required
 
 The primary user-facing deliverables for testcase-generation execution are typically:
 
@@ -307,6 +323,9 @@ The primary user-facing deliverables for testcase-generation execution are typic
 - Test cases — canonical hybrid + table-oriented output with one executable testcase inventory table; the file is named after the FRS (`shared/templates/TestCase.md`, File Name)
 - UI tests — canonical hybrid + table-oriented output with one executable UI test inventory table, when UI/design coverage is in scope
 - E2E tests — canonical hybrid + table-oriented output with one executable e2e inventory table, when journey coverage is in scope
+- Performance tests — canonical hybrid + table-oriented output with one executable performance inventory table, when performance coverage is in scope
+- Security tests — canonical hybrid + table-oriented output with one executable security inventory table, when security coverage is in scope
+- SQL validations — canonical hybrid + table-oriented output with one executable SQL inventory table, when DB/SQL coverage is in scope
 
 Intermediate business-rule output also uses its canonical table-oriented core when exposed. Narrative sections may surround the tables where the shared template requires document-level context.
 

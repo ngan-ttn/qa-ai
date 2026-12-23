@@ -131,22 +131,29 @@ Provide the assertion, required schema context, query/query pattern where safely
 
 ## Output
 
-Typical Structured SQL Validation Model fields:
+The canonical rendering follows `shared/templates/SQL-Validation.md` and uses a **hybrid + table-oriented document**.
 
-| Field | Description |
-|---|---|
-| Validation ID | Stable identifier |
-| Traceability | Requirement/test/API behavior being verified |
-| QA Assertion | What persistence fact must be proven |
-| Data Source | Known table/view/entity context |
-| Preconditions | Required record/state |
-| Query / Query Pattern | Read-only SQL or logical query pattern |
-| Parameters | Stable identifiers/test values |
-| Expected Result | Verifiable row/value/relationship expectation |
-| Safety Notes | Environment/data restrictions |
-| Assumptions / Missing Mapping | Unresolved schema information |
+The complete executable SQL inventory MUST be rendered as **one canonical Markdown table under `## SQL Validations`**.
+
+- Each executable `SQL-*` MUST occupy one row.
+- Do NOT render `### SQL-*` or other section-per-validation blocks.
+- Clarification-dependent mappings without an authoritative schema MUST remain outside the executable `SQL-*` inventory, or use explicit placeholders such as `<table>`.
+
+| SQL Validation ID | QA Assertion | Data Source | Preconditions / Setup | Query / Query Pattern | Parameters | Expected Result | Safety Notes | Priority | Traceability |
+|---|---|---|---|---|---|---|---|---|---|
 
 When exact schema is unavailable, output pseudonymous placeholders such as `<table>` or a logical query description instead of pretending a concrete schema exists.
+
+## Markdown Table Integrity Gate
+
+Before delivery, validate the entire artifact against the canonical representation rules:
+
+- The SQL Validations section MUST contain exactly one canonical executable SQL inventory table.
+- The header row, separator row, and every data row MUST contain the same number of cells.
+- The SQL table MUST have exactly the 10 canonical columns in the order shown above.
+- Every column boundary MUST be represented by a pipe character.
+- Supporting inventory tables MUST also have valid, matching cell counts.
+- Correct all malformed tables before delivery.
 
 ---
 
@@ -159,7 +166,8 @@ When exact schema is unavailable, output pseudonymous placeholders such as `<tab
 | `shared/knowledge/qa/` | Generic QA verification principles |
 | `shared/knowledge/api/` | API-to-persistence context when relevant |
 | `shared/knowledge/domain/` | Business entity/rule semantics when relevant |
-| `shared/templates/` | Reusable QA artifact structure where applicable |
+| `shared/templates/SQL-Validation.md` | Canonical SQL validation structure and rendering |
+| `shared/checklists/SQL-Validation-Review.md` | SQL validation quality controls |
 
 ---
 
@@ -207,4 +215,6 @@ The output should be validated to ensure:
 - default validation is read-only and environment-safe;
 - sensitive data exposure is minimized;
 - database checks add evidence rather than duplicate application assertions without purpose;
-- project schema and database rules override generic knowledge.
+- project schema and database rules override generic knowledge;
+- the canonical SQL table is used;
+- reported counts reconcile with unique `SQL-*` IDs.

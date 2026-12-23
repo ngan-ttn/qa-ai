@@ -104,7 +104,7 @@ Contains reusable assets shared across skills and workflows: standards, template
 
 Contains the canonical QA skill library.
 
-Current baseline: **15 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill, `e2e-test-generator` is the specialized end-to-end skill, `smoke-test` selects a post-release smoke subset from the existing inventory, and `acceptance-evidence` packages image/video evidence of executed defined test cases.
+Current baseline: **17 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill, `e2e-test-generator` is the specialized end-to-end skill, `smoke-test` selects a post-release smoke subset from the existing inventory, `acceptance-evidence` packages image/video evidence of executed defined test cases, `performance-test-generator` designs performance tests from stated objectives, and `security-test-generator` designs security tests from stated controls.
 
 ```text
 Requirement Understanding
@@ -128,7 +128,9 @@ Quality Assessment
 Technical Validation
 ├── api-test-generator
 ├── sql-validation
-└── ui-test-generator
+├── ui-test-generator
+├── performance-test-generator
+└── security-test-generator
 ```
 
 `regression-impact` is the canonical regression capability. A separate broad `regression-analyzer` skill is intentionally excluded to avoid overlapping ownership.
@@ -147,10 +149,13 @@ workflows/
 ├── regression-analysis/
 ├── e2e-test-generation/
 ├── smoke-test-selection/
-└── acceptance-evidence-packaging/
+├── acceptance-evidence-packaging/
+├── performance-test-generation/
+├── security-test-generation/
+└── sql-validation-generation/
 ```
 
-Current baseline: **9 workflows**.
+Current baseline: **12 workflows**.
 
 ### `scripts/`
 
@@ -223,8 +228,10 @@ The current canonical framework supports reusable definitions and quality gates 
 - regression impact analysis;
 - bug-report review;
 - API-specific test design;
-- SQL/database validation;
+- SQL/database validation from stated persistence outcomes;
 - UI/Figma visual test design;
+- performance-test design from stated objectives;
+- security-test design from stated controls;
 - acceptance evidence packaging for executed defined test cases;
 - testcase quality review;
 - controlled artifact evaluation and benchmarking;

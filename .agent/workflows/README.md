@@ -17,6 +17,9 @@ Examples of workflows include:
 - End-to-end / actor-journey test generation
 - Post-release smoke subset selection from an existing suite
 - Acceptance evidence packaging for executed defined test cases
+- Performance-test generation from a stated performance objective
+- Security-test generation from a stated security control
+- Database/SQL validation generation from a stated persistence outcome
 
 Workflows define orchestration. They do not own the internal capability logic of skills or the detailed content of shared resources.
 
@@ -271,6 +274,9 @@ Current workflows:
 | `e2e-test-generation` | Generate executable end-to-end tests from an authoritative actor journey |
 | `smoke-test-selection` | Select a post-release smoke subset from the existing confirmed test inventory |
 | `acceptance-evidence-packaging` | Package image/video evidence for executed defined test cases |
+| `performance-test-generation` | Generate executable performance tests from a stated performance objective |
+| `security-test-generation` | Generate executable security tests from a stated security control |
+| `sql-validation-generation` | Generate executable SQL validations from a stated persistence outcome |
 
 These workflows may be executed independently when their required inputs are already available or composed as part of a broader QA-AI execution path.
 

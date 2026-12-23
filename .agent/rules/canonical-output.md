@@ -36,6 +36,35 @@ Follow `shared/templates/E2E-Test.md`:
 - journey steps and outcomes must come from an authoritative actor-journey source;
 - clarification-dependent journeys without an authoritative oracle must not become executable `E2E-*` rows.
 
+## Performance Tests
+
+Follow `shared/templates/Performance-Test.md`:
+
+- executable `PERF-*` inventory is **one** canonical Markdown table under `## Performance Tests`;
+- do not render section-per-test blocks such as `### PERF-*`;
+- thresholds and workloads must come from an authoritative performance source;
+- clarification-dependent objectives without an authoritative oracle must not become executable `PERF-*` rows.
+
+## Security Tests
+
+Follow `shared/templates/Security-Test.md`:
+
+- executable `SEC-*` inventory is **one** canonical Markdown table under `## Security Tests`;
+- do not render section-per-test blocks such as `### SEC-*`;
+- controls and roles must come from an authoritative security source;
+- steps must describe verification and must not include exploit procedures;
+- clarification-dependent controls without an authoritative oracle must not become executable `SEC-*` rows.
+
+## SQL Validations
+
+Follow `shared/templates/SQL-Validation.md`:
+
+- executable `SQL-*` inventory is **one** canonical Markdown table under `## SQL Validations`;
+- do not render section-per-validation blocks such as `### SQL-*`;
+- schema must come from an authoritative data source or remain an explicit placeholder;
+- default checks are read-only;
+- clarification-dependent mappings without an authoritative schema must not become executable `SQL-*` rows.
+
 ## Smoke Test Scope
 
 Follow `shared/templates/Smoke-Test.md`:

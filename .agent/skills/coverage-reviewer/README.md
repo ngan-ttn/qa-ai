@@ -42,7 +42,7 @@ At least one test artifact set plus sufficient upstream source material to judge
 
 - Structured Test Case Model and its scenario/requirement sources; or
 - Structured Test Scenario Model and requirement/rule sources; or
-- specialized API/SQL/UI/E2E test artifacts with authoritative technical, design, or journey sources.
+- specialized API/SQL/UI/E2E/performance/security test artifacts with authoritative technical, design, journey, performance, or security sources.
 
 Coverage cannot be assessed reliably from tests alone when the expected coverage source is unknown.
 
@@ -56,6 +56,8 @@ When both a requirement and a Figma/design source are supplied, both are coverag
 - Structured API Test Model;
 - Structured SQL Validation Model;
 - Structured UI Test Model;
+- Structured Performance Test Model;
+- Structured Security Test Model;
 - Structured Test Data Model;
 - Figma, design specification, or other UI source;
 - existing traceability matrix;
@@ -182,7 +184,7 @@ The output may be consumed by:
 - `acceptance-evidence` when executed defined cases must be packaged with image/video evidence;
 - `scenario-generator` when scenario gaps/weak coverage require remediation;
 - `testcase-generator` when testcase gaps/weak coverage require remediation;
-- `api-test-generator`, `sql-validation`, `ui-test-generator`, `e2e-test-generator`, or `test-data-generator` when specialized gaps are identified;
+- `api-test-generator`, `sql-validation`, `ui-test-generator`, `e2e-test-generator`, `performance-test-generator`, `security-test-generator`, or `test-data-generator` when specialized gaps are identified;
 - testcase-quality-review and regression workflows.
 
 These feedback paths are conditional remediation paths, not mandatory circular dependencies.

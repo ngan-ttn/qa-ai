@@ -196,6 +196,7 @@ This skill does not:
 - implement or modify APIs;
 - execute HTTP requests;
 - perform penetration testing;
+- own dedicated performance, security, or SQL validation suites; those belong to `performance-test-generator`, `security-test-generator`, and `sql-validation` when a stated objective, control, or persistence outcome requires a specialized inventory;
 - guarantee production performance from design-time information;
 - assume database implementation details from an API contract;
 - generate unsupported credentials, secrets, tokens, or sensitive test data;

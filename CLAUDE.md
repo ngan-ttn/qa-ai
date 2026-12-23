@@ -71,7 +71,7 @@ NOT an authoritative executable assertion
 
 ## Capability Routing
 
-Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, SQL validation, UI/Figma visual test design, end-to-end journey test design, post-release smoke subset selection, and acceptance evidence packaging to the corresponding canonical skill under `skills/`.
+Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, SQL validation, UI/Figma visual test design, end-to-end journey test design, performance test design, security test design, post-release smoke subset selection, and acceptance evidence packaging to the corresponding canonical skill under `skills/`.
 
 For coordinated multi-artifact work, follow the applicable canonical workflow under `workflows/`.
 
@@ -84,6 +84,9 @@ Canonical templates are mandatory contracts, not optional examples.
 - Test Cases must follow `shared/templates/TestCase.md`: the executable `TC-*` inventory is one canonical Markdown table under `## Test Cases`; do not render section-per-testcase blocks or separate per-testcase steps tables.
 - UI Tests must follow `shared/templates/UI-Test.md`: the executable `UI-*` inventory is one canonical Markdown table under `## UI Tests`; visual expected results such as font size and color must come from Figma or another authoritative design source.
 - E2E Tests must follow `shared/templates/E2E-Test.md`: the executable `E2E-*` inventory is one canonical Markdown table under `## E2E Tests`; journey steps and outcomes must come from an authoritative actor-journey source.
+- Performance Tests must follow `shared/templates/Performance-Test.md`: the executable `PERF-*` inventory is one canonical Markdown table under `## Performance Tests`; thresholds and workloads must come from an authoritative performance source.
+- Security Tests must follow `shared/templates/Security-Test.md`: the executable `SEC-*` inventory is one canonical Markdown table under `## Security Tests`; controls and roles must come from an authoritative security source; steps must not include exploit procedures.
+- SQL Validations must follow `shared/templates/SQL-Validation.md`: the executable `SQL-*` inventory is one canonical Markdown table under `## SQL Validations`; schema must come from an authoritative data source or remain an explicit placeholder; default checks are read-only.
 - Smoke Test Scope must follow `shared/templates/Smoke-Test.md`: the smoke inventory is one canonical Markdown table of existing test IDs; do not rewrite the current testcase suite or invent new smoke expected results.
 - Acceptance Evidence must follow `shared/templates/Acceptance-Evidence.md`: the evidence inventory is one canonical Markdown table with one row per defined test case; execution may be grouped by scenario, but every defined case must still appear; a case needs a screenshot or a video, and video is used when a still cannot show the asserted behavior; do not fabricate evidence files.
 - Regression Analysis must follow `shared/templates/Regression.md` and distinguish `Minimum / Release-Gate Regression`, `Recommended Regression`, and `Full Changed-Feature Verification` when existing confirmed coverage is available. Do not choose scope tiers by target percentages/counts.
