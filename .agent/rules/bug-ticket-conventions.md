@@ -29,7 +29,7 @@ Owner: `workflows/bug-verification`.
 - Comment body: Environment/Build and Data used (short lines; no mode or separate system line; omit Data used when no test data was used), a scenario table, notes/blockers. For FAIL, end with one line asking the dev to re-check (no @mention unless the user names the dev).
 - Scenario table columns: `STT | Scenario | Evidence | Status`.
 - Each row's `Evidence` cell holds the image/video/file of **that scenario only**. No shared evidence section outside the table. If capture is impossible, write the reason in the cell.
-- Each scenario gets its own status (`PASS` / `FAIL` / `Blocked`).
+- Each scenario gets its own status (`PASS` / `FAIL` / `Blocked`). In the Status cell, `PASS` is green, `FAIL` is red, and `Blocked` is yellow, matching the comment title.
 
 ## Ticket Status for `retest-fix`
 

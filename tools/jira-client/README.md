@@ -63,7 +63,7 @@ python tools/jira-client/jira.py transition KAN-5 --to "PASS" --yes
 
 ## Body markdown được hỗ trợ
 
-Tiêu đề `#`, đoạn văn, danh sách `-` và `1.`, bảng `| a | b |`, khối code, `**đậm**`, `` `code` ``, link markdown, `<br>` trong ô bảng. Chữ màu: `[[green:text]]` (xanh), `[[red:text]]` (đỏ), `[[yellow:text]]` (vàng, dùng cho tiêu đề Blocked).
+Tiêu đề `#`, đoạn văn, danh sách `-` và `1.`, bảng `| a | b |`, khối code, `**đậm**`, `` `code` ``, link markdown, `<br>` trong ô bảng. Chữ màu: `[[green:text]]` (xanh), `[[red:text]]` (đỏ), `[[yellow:text]]` (vàng, dùng cho tiêu đề Blocked). Bảng verify `STT | Scenario | Evidence | Status` có độ rộng cột 48 / 340 / 180 / 80 px. Jira chỉ áp dụng độ rộng khi mọi cột đều có `colwidth` lớn hơn 0.
 
 Ví dụ title comment verify:
 

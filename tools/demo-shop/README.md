@@ -35,10 +35,10 @@ Then open `http://127.0.0.1:8780/?v=1.0.0`. Use `?v=1.0.1`, `?v=1.0.2`, and `?v=
 
 ## Record test results (for the QC dashboard)
 
-The results live in `Test-Cases.md`, in the append-only `## Execution History` table (date as `mm/dd/yyyy`), so every run is kept. The dashboard reads `Test-Cases.xlsx`, which shows the latest result of each case. After running test cases, record them with:
+The results live in the test case file named after the FRS (for KAN-16, `KAN-16.md`), in the append-only `## Execution History` table (date as `mm/dd/yyyy`), so every run is kept. The dashboard reads the workbook with the same stem, which shows the latest result of each case. After running test cases, record them with:
 
 ```powershell
-python scripts/export/record_execution.py workspace/projects/Demo/TestCase/KAN-16/Test-Cases.md results.json --environment "Chrome 159, build 1.1.0" --date 12/22/2026
+python scripts/export/record_execution.py workspace/projects/Demo/TestCase/KAN-16/KAN-16.md results.json --environment "Chrome 159, build 1.1.0" --date 12/22/2026
 ```
 
 `results.json` is a JSON array of `{"id": "TC-001", "status": "PASS", "note": "what was observed", "bug_id": "optional"}`. The script adds rows to the Markdown file and exports the workbook next to it again. Do not type results into the workbook: the next export replaces them.

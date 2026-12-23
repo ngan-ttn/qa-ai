@@ -29,7 +29,7 @@ Canonical Markdown
 Execution results and their history live in the Markdown test case file, in an append-only `## Execution History` table (`Execution Date` as `mm/dd/yyyy`, `Test Case ID`, `Status`, `Build / Environment`, `BUG ID`, `Note`). The test-case workbook shows the latest row of each case in `Status`, `Execution Date`, `BUG ID`, and `Note`, and the ticket's `Bug Priority` and `Bug Status` from `## Bug Tracking`.
 
 ```bash
-python scripts/export/record_execution.py workspace/projects/Demo/TestCase/KAN-16/Test-Cases.md results.json --environment "Chrome 159, build 1.1.0" --date 12/22/2026
+python scripts/export/record_execution.py workspace/projects/Demo/TestCase/KAN-16/KAN-16.md results.json --environment "Chrome 159, build 1.1.0" --date 12/22/2026
 ```
 
 `results.json` is an array of `{"id": "TC-001", "status": "PASS", "note": "...", "bug_id": "optional"}`. The date defaults to today. Dates must be real `mm/dd/yyyy` dates; unknown test case IDs and invalid statuses are rejected before the file is changed. If a `Test-Cases.xlsx` exists next to the Markdown file it is exported again (`--no-export` skips this); when the workbook is open in Excel the Markdown file is still updated and the script reports that the workbook was not written.
@@ -41,7 +41,7 @@ python scripts/export/record_execution.py workspace/projects/Demo/TestCase/KAN-1
 Priority and status of the linked tickets (Bug, Task, Story, ...) live once per ticket in the `## Bug Tracking` table of the Markdown file (`Bug ID`, `Type`, `Bug Priority`, `Bug Status`, `Jira Status`, `Updated`, `Note`). `sync_bugs.py` reads each ticket from Jira (read only) and updates the table; the workbook columns `Bug Priority` and `Bug Status` then follow it.
 
 ```bash
-python scripts/export/sync_bugs.py workspace/projects/Demo/TestCase/KAN-9/Test-Cases.md
+python scripts/export/sync_bugs.py workspace/projects/Demo/TestCase/KAN-9/KAN-9.md
 ```
 
 Jira status maps to `Bug Status` as `To Do`, `Waiting to Confirm`, `Reopened` -> `Open`; `In Progress`, `In Review` -> `In Progress`; `Ready to Test` -> `Ready to Test`; `Done` -> `Done`. The raw Jira status stays in `Jira Status`. A status outside the table leaves `Bug Status` empty and is reported. The table is `JIRA_STATUS_MAP` in the script; change it for another Jira workflow. Run it again whenever a ticket changes on Jira (it only changes `Updated` for rows that changed).

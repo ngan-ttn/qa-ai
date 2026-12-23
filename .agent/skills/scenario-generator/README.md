@@ -148,6 +148,7 @@ The output may be consumed by:
 - `coverage-reviewer`;
 - `api-test-generator` when generic scenarios require API-specific expansion;
 - `ui-test-generator` when generic scenarios require Figma/design-based UI or visual expansion;
+- `e2e-test-generator` when a stated actor journey needs executable end-to-end coverage;
 - `regression-impact` as existing coverage evidence;
 - testcase-generation and regression workflows.
 

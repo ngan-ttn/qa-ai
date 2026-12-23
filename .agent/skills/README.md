@@ -4,7 +4,7 @@
 
 The `skills` module defines reusable, platform-independent QA capabilities for QA-AI. Each skill owns one primary capability, exposes explicit input/output contracts, and composes with other skills without embedding workflow orchestration.
 
-The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills. `ui-test-generator` is an additional specialized skill for Figma/design-based UI and visual test design.
+The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills. `ui-test-generator` is an additional specialized skill for Figma/design-based UI and visual test design. `e2e-test-generator` is an additional specialized skill for actor-journey / end-to-end test design. `smoke-test` is an additional specialized skill for selecting a post-release smoke subset from the existing test inventory.
 
 ---
 
@@ -18,9 +18,11 @@ The frozen target baseline contains six Phase 4 foundation skills plus five Phas
 | Test Design | `scenario-generator` | Phase 4 | Structured Test Scenario Model |
 | Test Design | `testcase-generator` | Phase 4 | Structured Test Case Model |
 | Test Design | `test-data-generator` | Phase 11 | Structured Test Data Model |
+| Test Design | `e2e-test-generator` | Extension | Structured E2E Test Model |
 | Quality Assessment | `coverage-reviewer` | Phase 4 | Structured Coverage Assessment |
 | Quality Assessment | `regression-impact` | Phase 4 | Structured Regression Impact Analysis |
 | Quality Assessment | `bug-report-reviewer` | Phase 11 | Structured Bug Report Review |
+| Quality Assessment | `smoke-test` | Extension | Structured Smoke Test Scope |
 | Technical Validation | `api-test-generator` | Phase 11 | Structured API Test Model |
 | Technical Validation | `sql-validation` | Phase 11 | Structured SQL Validation Model |
 | Technical Validation | `ui-test-generator` | Extension | Structured UI Test Model |
@@ -40,12 +42,14 @@ Requirement Understanding
 Test Design
 ├── scenario-generator
 ├── testcase-generator
-└── test-data-generator
+├── test-data-generator
+└── e2e-test-generator
 
 Quality Assessment
 ├── coverage-reviewer
 ├── regression-impact
-└── bug-report-reviewer
+├── bug-report-reviewer
+└── smoke-test
 
 Technical Validation
 ├── api-test-generator
@@ -77,7 +81,7 @@ Requirement-to-test work can form a refinement chain, while review and technical
 
 ### Generic Core vs Technical Specialization
 
-`scenario-generator` and `testcase-generator` own technology-neutral test design. `api-test-generator` owns API-specific expansion; `sql-validation` owns database/SQL verification logic; `ui-test-generator` owns Figma/design-based UI and visual verification. Specialized skills must add technical evidence rather than duplicate generic cases unchanged.
+`scenario-generator` and `testcase-generator` own technology-neutral test design. `api-test-generator` owns API-specific expansion; `sql-validation` owns database/SQL verification logic; `ui-test-generator` owns Figma/design-based UI and visual verification; `e2e-test-generator` owns actor-journey / end-to-end verification. Specialized skills must add journey or technical evidence rather than duplicate generic cases unchanged.
 
 ### Feedback Is Not a Hard Dependency Cycle
 
@@ -113,6 +117,7 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `scenario-generator` | Technology-neutral scenario-level coverage | Executable testcase detail, API/SQL specialization |
 | `testcase-generator` | Executable technology-neutral test cases | API-specific design, SQL logic, reusable data derivation |
 | `test-data-generator` | Test-data requirements, partitions, reusable datasets | Runtime provisioning, fixture infrastructure |
+| `e2e-test-generator` | Actor-journey / end-to-end test design across stated steps, screens, features, or systems | Generic functional testcase ownership, invented journeys, test execution |
 
 ### Quality Assessment
 
@@ -121,6 +126,7 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `coverage-reviewer` | Coverage baseline, traceability, gaps, duplication, consistency | Creating missing tests, change-impact analysis |
 | `regression-impact` | Change delta, affected areas, regression scope, priority | Test generation, execution planning |
 | `bug-report-reviewer` | Bug-report completeness, reproducibility, evidence, actionability | Defect lifecycle ownership, proving/fixing defects |
+| `smoke-test` | Post-release smoke subset selection from the existing confirmed test inventory | Rewriting the testcase suite, inventing critical functions, test execution |
 
 ### Technical Validation
 
@@ -140,14 +146,16 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `business-rule-extractor` | Structured Business Rule Model | risk, scenarios, data, technical specialization |
 | `risk-analyzer` | Structured Risk Analysis | scenarios, testcases, coverage, regression |
 | `scenario-generator` | Structured Test Scenario Model | testcases, test data, API specialization, coverage |
-| `testcase-generator` | Structured Test Case Model | coverage, test data, API/SQL/UI specialization, regression evidence |
+| `testcase-generator` | Structured Test Case Model | coverage, test data, API/SQL/UI/E2E specialization, regression evidence |
 | `test-data-generator` | Structured Test Data Model | testcases, API/SQL tests, QA execution |
+| `e2e-test-generator` | Structured E2E Test Model | coverage, regression evidence, QA execution |
 | `api-test-generator` | Structured API Test Model | coverage, test data, SQL validation where persistence is relevant |
 | `sql-validation` | Structured SQL Validation Model | testcases/API tests as optional enrichment, coverage, QA execution |
 | `ui-test-generator` | Structured UI Test Model | coverage, testcases as optional design reference, QA execution |
 | `coverage-reviewer` | Structured Coverage Assessment | regression and conditional remediation paths |
 | `regression-impact` | Structured Regression Impact Analysis | regression decision-making and conditional regeneration |
 | `bug-report-reviewer` | Structured Bug Report Review | reporter/triage quality workflow |
+| `smoke-test` | Structured Smoke Test Scope | post-release smoke execution decisions and conditional coverage remediation |
 
 The table describes typical composition, not mandatory execution order.
 

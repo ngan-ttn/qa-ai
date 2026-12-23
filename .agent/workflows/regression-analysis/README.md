@@ -41,6 +41,7 @@ Supporting context may include:
 - Structured Coverage Assessment;
 - Structured Risk Analysis;
 - Structured Test Case Model;
+- Structured E2E Test Model;
 - Structured Test Scenario Model;
 - Structured Business Rule Model;
 - Structured Requirement Analysis;

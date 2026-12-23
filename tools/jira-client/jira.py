@@ -251,10 +251,21 @@ def md_to_adf(md: str) -> dict:
                 i += 1
             width = max(len(r) for r in rows)
             table_rows = []
+            # A verification table starts with STT. Jira drops a zero width and ignores the table unless every
+            # column has a positive width, so set all four columns. STT stays narrow.
+            stt_widths = {"STT": 48, "Scenario": 340, "Evidence": 180, "Status": 80}
+            stt = bool(rows) and rows[0] and rows[0][0].strip() == "STT" and len(rows[0]) == 4
             for index, cells in enumerate(rows):
                 cell_type = "tableHeader" if index == 0 else "tableCell"
                 cells = cells + [""] * (width - len(cells))
-                table_rows.append({"type": "tableRow", "content": [{"type": cell_type, "content": blocks(c)} for c in cells]})
+                row_cells = []
+                for col, text in enumerate(cells):
+                    cell: dict[str, Any] = {"type": cell_type, "content": blocks(text)}
+                    if stt:
+                        header = rows[0][col].strip() if col < len(rows[0]) else ""
+                        cell["attrs"] = {"colwidth": [stt_widths.get(header, 160)]}
+                    row_cells.append(cell)
+                table_rows.append({"type": "tableRow", "content": row_cells})
             content.append({"type": "table", "attrs": {"isNumberColumnEnabled": False, "layout": "default"}, "content": table_rows})
         else:
             block = [stripped]

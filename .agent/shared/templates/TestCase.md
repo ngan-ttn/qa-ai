@@ -35,6 +35,17 @@ The table is the canonical representation of individual test cases because it su
 
 Supporting sections may explain shared context, but they **MUST NOT replace, duplicate, or fragment** the canonical testcase table.
 
+## File Name
+
+A generated test case file is named after the FRS (requirement source) it was written from: the FRS file name without its extension.
+
+- One version: `<FRS>.md`. The export workbook uses the same stem, `<FRS>.xlsx`.
+- More than one version kept for the same FRS: every file of that set carries the version, starting at `v1.0`: `<FRS>-v1.0.md`, `<FRS>-v1.1.md`, and so on. The first file is renamed to `v1.0` when the second version is kept.
+- The version is the version of the test case file. It is not the requirement revision id unless the user names that version.
+- Example: FRS `KAN-9.md` with one test case file is `KAN-9.md`. A second kept version makes the set `KAN-9-v1.0.md` and `KAN-9-v1.1.md`.
+
+The document content still follows this template. The file name does not change the canonical sections or the test case table.
+
 ---
 
 ## Template Structure
@@ -232,4 +243,6 @@ If any mandatory representation rule fails, the artifact is **not canonical-form
 - `Scenario.md`
 - `Bug-Report.md`
 - `UI-Test.md`
+- `E2E-Test.md`
+- `Smoke-Test.md`
 - `Regression.md`

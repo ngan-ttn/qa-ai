@@ -4,7 +4,7 @@
 
 The `testcase-generator` skill transforms structured test scenarios into executable, generic QA test cases.
 
-It owns testcase-level execution detail while remaining technology-neutral. API-specific request/response expansion belongs to `api-test-generator`; database-specific verification logic belongs to `sql-validation`; Figma/design-based UI and visual checks belong to `ui-test-generator`; reusable data derivation belongs to `test-data-generator`.
+It owns testcase-level execution detail while remaining technology-neutral. API-specific request/response expansion belongs to `api-test-generator`; database-specific verification logic belongs to `sql-validation`; Figma/design-based UI and visual checks belong to `ui-test-generator`; actor-journey / end-to-end coverage belongs to `e2e-test-generator`; reusable data derivation belongs to `test-data-generator`.
 
 ---
 
@@ -109,7 +109,7 @@ Organize stable IDs, title, preconditions, steps, data references, expected resu
 
 ## Output
 
-The canonical rendering follows `shared/templates/TestCase.md` and uses a **hybrid + table-oriented document**.
+The canonical rendering follows `shared/templates/TestCase.md` and uses a **hybrid + table-oriented document**. The file is named after the FRS, with a version suffix starting at `v1.0` when more than one version of that FRS test case file is kept (see the File Name rule in the template).
 
 ### Mandatory Canonical Representation
 
@@ -180,6 +180,7 @@ The output may be consumed by:
 - `api-test-generator` for API-specific expansion;
 - `sql-validation` for database assertions;
 - `ui-test-generator` for Figma/design-based UI and visual checks;
+- `e2e-test-generator` for actor-journey / end-to-end coverage;
 - `regression-impact` as existing coverage evidence;
 - testcase-generation/regression workflows;
 - QA execution and future exporters.
@@ -197,6 +198,7 @@ This skill does not:
 - perform API-specialized test design;
 - design SQL/database validation logic;
 - design Figma/visual UI checks such as font size, color, spacing, or layout tokens;
+- design actor-journey / end-to-end tests;
 - own reusable test-data generation;
 - perform coverage review;
 - perform regression impact analysis;

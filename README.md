@@ -104,7 +104,7 @@ Contains reusable assets shared across skills and workflows: standards, template
 
 Contains the canonical QA skill library.
 
-Current baseline: **12 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill.
+Current baseline: **14 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill, `e2e-test-generator` is the specialized end-to-end skill, and `smoke-test` selects a post-release smoke subset from the existing inventory.
 
 ```text
 Requirement Understanding
@@ -115,12 +115,14 @@ Requirement Understanding
 Test Design
 ├── scenario-generator
 ├── testcase-generator
-└── test-data-generator
+├── test-data-generator
+└── e2e-test-generator
 
 Quality Assessment
 ├── coverage-reviewer
 ├── regression-impact
-└── bug-report-reviewer
+├── bug-report-reviewer
+└── smoke-test
 
 Technical Validation
 ├── api-test-generator
@@ -141,10 +143,12 @@ workflows/
 ├── bug-logging/
 ├── testcase-generation/
 ├── testcase-quality-review/
-└── regression-analysis/
+├── regression-analysis/
+├── e2e-test-generation/
+└── smoke-test-selection/
 ```
 
-Current baseline: **6 workflows**.
+Current baseline: **8 workflows**.
 
 ### `scripts/`
 

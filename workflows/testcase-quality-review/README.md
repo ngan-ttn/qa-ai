@@ -33,7 +33,7 @@ Valid combinations include:
 
 - Structured Test Case Model + scenario/requirement sources;
 - Structured Test Scenario Model + requirement/business-rule sources;
-- specialized API/SQL/UI test artifacts + authoritative technical or design sources.
+- specialized API/SQL/UI/E2E test artifacts + authoritative technical, design, or journey sources.
 
 A test artifact set alone is not sufficient evidence for completeness when the expected source scope is unknown.
 

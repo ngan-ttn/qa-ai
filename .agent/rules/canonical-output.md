@@ -27,6 +27,24 @@ Follow `shared/templates/UI-Test.md`:
 - visual expected results such as font size, color, spacing, and layout must come from Figma or another authoritative design source;
 - clarification-dependent visual checks without an authoritative oracle must not become executable `UI-*` rows.
 
+## E2E Tests
+
+Follow `shared/templates/E2E-Test.md`:
+
+- executable `E2E-*` inventory is **one** canonical Markdown table under `## E2E Tests`;
+- do not render section-per-test blocks such as `### E2E-*`;
+- journey steps and outcomes must come from an authoritative actor-journey source;
+- clarification-dependent journeys without an authoritative oracle must not become executable `E2E-*` rows.
+
+## Smoke Test Scope
+
+Follow `shared/templates/Smoke-Test.md`:
+
+- smoke inventory is **one** canonical Markdown table of existing test IDs;
+- reuse current `TC-*`, `E2E-*`, `UI-*`, or `API-*` IDs;
+- do not rewrite the testcase suite or invent new smoke expected results;
+- do not select smoke scope by percentage or target count.
+
 ## Business Rules and Scenarios
 
 - Business rule inventory follows `shared/templates/Business-Rule.md` table columns.

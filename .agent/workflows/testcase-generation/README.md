@@ -170,6 +170,8 @@ Generated test cases must be executable, organized, source-grounded, and aligned
 
 When a Figma/design source is supplied, or the project requires visual checks such as font size, color, spacing, or layout, also execute `skills/ui-test-generator`. Generic functional `TC-*` cases remain owned by `testcase-generator`. UI visual checks belong in the `UI-*` inventory from `shared/templates/UI-Test.md`. If Figma exists before a detailed requirement, `ui-test-generator` may produce basic UI tests from what the design shows.
 
+When the authoritative source states a multi-step actor journey, or the user/project requires end-to-end coverage, also execute `skills/e2e-test-generator`. Journey tests belong in the `E2E-*` inventory from `shared/templates/E2E-Test.md`. Do not invent a journey when the source states only isolated rules. Real-project work should include this e2e pass whenever a stated actor goal crosses multiple confirmed steps, screens, or features.
+
 The user-facing executable inventory MUST be rendered as **one canonical Markdown table under `## Test Cases`** as defined in `shared/templates/TestCase.md`.
 
 - Every executable `TC-*` appears exactly once as a row.
@@ -267,6 +269,8 @@ This workflow coordinates the following skills:
 
 Conditional skill: execute `ui-test-generator` when a Figma/design source is supplied or the project requires visual checks. It is not required for requirement-only functional testcase generation.
 
+Conditional skill: execute `e2e-test-generator` when the source states a multi-step actor journey or the user/project requires end-to-end coverage. It is not required when the source states only isolated rules and no journey can be established.
+
 The workflow defines how these capabilities are sequenced and connected but does not redefine their internal processing logic.
 
 ---
@@ -295,12 +299,14 @@ The workflow produces the following artifact chain:
 - Structured test scenario model
 - Structured test case model
 - Structured UI test model, when a Figma/design source is supplied or visual checks are required
+- Structured E2E test model, when a multi-step actor journey is stated or end-to-end coverage is required
 
 The primary user-facing deliverables for testcase-generation execution are typically:
 
 - Test scenarios — canonical table-oriented core output
-- Test cases — canonical hybrid + table-oriented output with one executable testcase inventory table
+- Test cases — canonical hybrid + table-oriented output with one executable testcase inventory table; the file is named after the FRS (`shared/templates/TestCase.md`, File Name)
 - UI tests — canonical hybrid + table-oriented output with one executable UI test inventory table, when UI/design coverage is in scope
+- E2E tests — canonical hybrid + table-oriented output with one executable e2e inventory table, when journey coverage is in scope
 
 Intermediate business-rule output also uses its canonical table-oriented core when exposed. Narrative sections may surround the tables where the shared template requires document-level context.
 

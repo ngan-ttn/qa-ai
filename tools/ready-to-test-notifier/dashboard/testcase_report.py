@@ -280,10 +280,10 @@ def discover(repo_root: Path) -> list[dict]:
     workspace = repo_root / "workspace" / "projects"
     if workspace.is_dir():
         # Two layouts: <project>/features/<feature>/exports/**/ and the flat <project>/TestCase/<ticket>/ (Demo).
-        candidates = list(workspace.glob("*/features/*/exports/**/Test-Cases*.xlsx"))
-        candidates += workspace.glob("*/TestCase/*/Test-Cases*.xlsx")
+        candidates = list(workspace.glob("*/features/*/exports/**/*.xlsx"))
+        candidates += workspace.glob("*/TestCase/*/*.xlsx")
         extra = sorted(
-            (p for p in candidates if not p.name.startswith("~$")),
+            (p for p in candidates if not p.name.startswith("~$") and read_sheet(p, TEST_CASE_SHEET)),
             key=lambda p: p.stat().st_mtime,
             reverse=True,
         )

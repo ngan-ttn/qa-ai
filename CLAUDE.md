@@ -71,7 +71,7 @@ NOT an authoritative executable assertion
 
 ## Capability Routing
 
-Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, SQL validation, and UI/Figma visual test design to the corresponding canonical skill under `skills/`.
+Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, SQL validation, UI/Figma visual test design, end-to-end journey test design, and post-release smoke subset selection to the corresponding canonical skill under `skills/`.
 
 For coordinated multi-artifact work, follow the applicable canonical workflow under `workflows/`.
 
@@ -83,6 +83,8 @@ Canonical templates are mandatory contracts, not optional examples.
 - When both a requirement and Figma/design are supplied, the review must list every gap between them. Do not silently choose one source; QC verifies against both documents.
 - Test Cases must follow `shared/templates/TestCase.md`: the executable `TC-*` inventory is one canonical Markdown table under `## Test Cases`; do not render section-per-testcase blocks or separate per-testcase steps tables.
 - UI Tests must follow `shared/templates/UI-Test.md`: the executable `UI-*` inventory is one canonical Markdown table under `## UI Tests`; visual expected results such as font size and color must come from Figma or another authoritative design source.
+- E2E Tests must follow `shared/templates/E2E-Test.md`: the executable `E2E-*` inventory is one canonical Markdown table under `## E2E Tests`; journey steps and outcomes must come from an authoritative actor-journey source.
+- Smoke Test Scope must follow `shared/templates/Smoke-Test.md`: the smoke inventory is one canonical Markdown table of existing test IDs; do not rewrite the current testcase suite or invent new smoke expected results.
 - Regression Analysis must follow `shared/templates/Regression.md` and distinguish `Minimum / Release-Gate Regression`, `Recommended Regression`, and `Full Changed-Feature Verification` when existing confirmed coverage is available. Do not choose scope tiers by target percentages/counts.
 - Every reported total, subtotal, percentage, ID range, coverage count, and regression-tier count must reconcile with actual unique generated/referenced IDs before delivery.
 - A canonical-format or aggregate-count mismatch is a validation failure and must be corrected before reporting PASS.
@@ -92,7 +94,7 @@ Canonical templates are mandatory contracts, not optional examples.
 - preserve artifact boundaries;
 - distinguish confirmed, derived, assumed, potential, and unknown information;
 - preserve traceability;
-- use specialized API/SQL/UI capabilities for technical design;
+- use specialized API/SQL/UI/E2E capabilities for technical or journey design;
 - do not silently convert optional feedback paths into hard dependencies;
 - run applicable deterministic validators under `scripts/` when repository changes are made;
 - review changes before commit and do not modify frozen canonical semantics without explicit scope;

@@ -27,6 +27,8 @@ Do not use this workflow when:
 - a bug ticket is already ingested and the user only wants `bug-verification`;
 - the primary goal is coverage review of an existing suite (`testcase-quality-review`);
 - the primary goal is regression scope from a confirmed change delta (`regression-analysis`);
+- the primary goal is end-to-end journey coverage (`e2e-test-generation`);
+- the primary goal is post-release smoke subset selection (`smoke-test-selection`);
 - the user only wants report-quality review with no verification or comment update.
 
 ---
@@ -114,13 +116,13 @@ The delegated workflow runs a review gate (`testcase-generation` Step 1.1) on th
 
 ### Step 3A.1: Create Testcase Subtask (Path A, optional)
 
-Run only after `testcase-generation` has finished and `Test-Cases.md` contains executable `TC-*` rows. Not every Task needs test cases, so never create the subtask before generation or for a ticket that produced no test cases.
+Run only after `testcase-generation` has finished and the generated test case file contains executable `TC-*` rows. The file is named after the FRS (`shared/templates/TestCase.md`, File Name). Not every Task needs test cases, so never create the subtask before generation or for a ticket that produced no test cases.
 
 - Create exactly one subtask named `Create Testcase` under the source ticket, with the same priority as the parent.
 - Create it only when the user authorizes the Jira write. Without authorization, show the dry run and stop.
 - Before creating, check that the parent has no existing subtask named `Create Testcase`; do not create a duplicate (with `jira.py`: `search "parent = <KEY>"`).
-- The description contains only the generated `Test-Cases.md` as an attached file (Markdown format for now). Do not add other text, counts, or behavior to the description.
-- Create it with the ticket tool. With `tools/jira-client/jira.py`: `create --type Subtask --parent <KEY> --title "Create Testcase" --priority <priority> --platform <WEB|MB> --attach <path to Test-Cases.md> --body-file <file>`, where the body file holds a single markdown link whose text is `Test-Cases.md` and whose target is `attachment:Test-Cases.md`. Run the dry run first and add `--yes` only after authorization.
+- The description contains only the generated test case file as an attached file (Markdown format for now). Do not add other text, counts, or behavior to the description.
+- Create it with the ticket tool. With `tools/jira-client/jira.py`: `create --type Subtask --parent <KEY> --title "Create Testcase" --priority <priority> --platform <WEB|MB> --attach <path to the generated file> --body-file <file>`, where the body file holds a single markdown link whose text and `attachment:` target are that file's name. Run the dry run first and add `--yes` only after authorization.
 - Once the test case file is in the subtask (description and attachment), move the subtask to `In Progress` (`jira.py transition <SUBTASK-KEY> --to "In Progress" --yes`). Change only the subtask; do not change the parent ticket's status.
 - If no ticket tool is available, give the user the dry-run content instead and state the limitation.
 
@@ -197,7 +199,7 @@ The workflow is complete when:
 - `testcase-generation` completion conditions are satisfied, including the requirement review gate (Step 1.1) and its reported result;
 - artifacts follow canonical templates and count reconciliation;
 - Blocked/clarification-dependent behavior is not presented as executable `TC-*` rows;
-- if a `Create Testcase` subtask was created, it is unique under the parent and the attached `Test-Cases.md` is the current generated file and the subtask is `In Progress`.
+- if a `Create Testcase` subtask was created, it is unique under the parent and the attached file is the current generated test case file and the subtask is `In Progress`.
 
 ### Path B
 

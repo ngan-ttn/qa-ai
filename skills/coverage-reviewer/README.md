@@ -42,7 +42,7 @@ At least one test artifact set plus sufficient upstream source material to judge
 
 - Structured Test Case Model and its scenario/requirement sources; or
 - Structured Test Scenario Model and requirement/rule sources; or
-- specialized API/SQL/UI test artifacts with authoritative technical or design sources.
+- specialized API/SQL/UI/E2E test artifacts with authoritative technical, design, or journey sources.
 
 Coverage cannot be assessed reliably from tests alone when the expected coverage source is unknown.
 
@@ -178,9 +178,10 @@ Where counts are reported, they MUST reconcile with the actual reviewed IDs/rows
 The output may be consumed by:
 
 - `regression-impact` as coverage evidence;
+- `smoke-test` when a post-release smoke subset must be selected from reviewed coverage;
 - `scenario-generator` when scenario gaps/weak coverage require remediation;
 - `testcase-generator` when testcase gaps/weak coverage require remediation;
-- `api-test-generator`, `sql-validation`, `ui-test-generator`, or `test-data-generator` when specialized gaps are identified;
+- `api-test-generator`, `sql-validation`, `ui-test-generator`, `e2e-test-generator`, or `test-data-generator` when specialized gaps are identified;
 - testcase-quality-review and regression workflows.
 
 These feedback paths are conditional remediation paths, not mandatory circular dependencies.

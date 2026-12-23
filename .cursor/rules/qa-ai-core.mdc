@@ -27,5 +27,6 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 - distinguish confirmed, derived, assumed, potential, and unknown information;
 - preserve traceability;
 - do not duplicate generic and specialized technical capability logic;
-- use API/SQL/UI-specific skills for specialized technical test design;
+- use API/SQL/UI/E2E-specific skills for specialized technical or journey test design;
+- use `smoke-test` to select a post-release smoke subset from the existing inventory rather than rewriting the testcase suite;
 - use deterministic validators under `scripts/` when repository artifacts are changed.

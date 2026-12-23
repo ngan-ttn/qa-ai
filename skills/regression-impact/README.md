@@ -58,6 +58,8 @@ Baseline context may be supplied through requirement analysis, business rules, a
 - Structured Coverage Assessment;
 - Structured Risk Analysis;
 - Structured Test Case Model;
+- Structured E2E Test Model;
+- Structured Smoke Test Scope;
 - Structured Test Scenario Model;
 - Structured Business Rule Model;
 - Structured Requirement Analysis;

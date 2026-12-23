@@ -23,11 +23,14 @@ Do **not** use this command for Bug verification (use `/from-ticket` Path B). Do
    - `skills/business-rule-extractor`
    - `skills/scenario-generator`
    - `skills/testcase-generator`
+   - `skills/ui-test-generator` when Figma/design or visual checks are in scope
+   - `skills/e2e-test-generator` when the source states a multi-step actor journey or the project requires end-to-end coverage
 6. Write canonical artifacts under `artifacts/`:
    - `Requirement-Analysis.md`
    - `Business-Rules.md`
    - `Test-Scenarios.md`
-   - `Test-Cases.md`
+   - the test case file named after the FRS (`shared/templates/TestCase.md`, File Name)
+   - `E2E-Tests.md` when journey coverage is in scope (`shared/templates/E2E-Test.md`)
 7. Register generated artifacts with `scripts/workspace/register_artifact.py` and preserve dependency links (source → analysis → rules → scenarios → cases).
 8. Treat the registered ticket/source as the oracle. Do not invent missing project behavior, thresholds, UI copy, APIs, or post-conditions.
 9. Keep clarification-dependent / Blocked behavior outside executable `TC-*` rows.

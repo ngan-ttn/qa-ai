@@ -190,7 +190,7 @@ For **`PASS` / `FAIL` / `Reproduced` / `Not reproduced`**, post a structured tic
    | `STT` | Sequential number |
    | `Scenario` | What was run, including the key steps and the expected result checked |
    | `Evidence` | The evidence of **that scenario only**, placed **inside this cell** (not in a separate section): image embedded inline, video/file as an attached link. Several items per cell are allowed. Required whenever capture is possible; if capture failed, write the reason in the cell and keep the textual observation |
-   | `Status` | `PASS` / `FAIL` / `Blocked` for that scenario (`Reproduced` / `Not reproduced` for `confirm-bug`) |
+   | `Status` | `PASS` / `FAIL` / `Blocked` for that scenario (`Reproduced` / `Not reproduced` for `confirm-bug`). `PASS` is green, `FAIL` is red, and `Blocked` is yellow |
 
    Evidence rules:
    - one row = one scenario = its own evidence; never share one screenshot/video across scenarios unless it genuinely shows both, and then reference it in each row;
@@ -214,8 +214,8 @@ Data used: ...        <- omit this line when no test data was used
 
 | STT | Scenario | Evidence | Status |
 |---|---|---|---|
-| 1 | ... | [image of scenario 1] [video of scenario 1] [file] | PASS |
-| 2 | ... | [image of scenario 2] | FAIL |
+| 1 | ... | [image of scenario 1] [video of scenario 1] [file] | PASS (green) |
+| 2 | ... | [image of scenario 2] | FAIL (red) |
 
 Notes / blockers:
 - ...
