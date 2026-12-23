@@ -271,6 +271,14 @@ def public(summary: dict) -> dict:
     return {k: v for k, v in summary.items() if not k.startswith("_")}
 
 
+def _is_testcase_workbook(path: Path) -> bool:
+    """True when the workbook has a Test Cases sheet. Unreadable files stay in the scan so overview can report them."""
+    try:
+        return bool(read_sheet(path, TEST_CASE_SHEET))
+    except Exception:
+        return True
+
+
 def discover(repo_root: Path) -> list[dict]:
     """Find test-case workbooks: the shared example first, then workspace exports."""
     found: list[Path] = []
@@ -283,7 +291,7 @@ def discover(repo_root: Path) -> list[dict]:
         candidates = list(workspace.glob("*/features/*/exports/**/*.xlsx"))
         candidates += workspace.glob("*/TestCase/*/*.xlsx")
         extra = sorted(
-            (p for p in candidates if not p.name.startswith("~$") and read_sheet(p, TEST_CASE_SHEET)),
+            (p for p in candidates if not p.name.startswith("~$") and _is_testcase_workbook(p)),
             key=lambda p: p.stat().st_mtime,
             reverse=True,
         )

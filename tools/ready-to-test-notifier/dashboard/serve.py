@@ -48,7 +48,16 @@ def read_inbox() -> dict:
 
 
 def read_overview(include_samples: bool) -> dict:
-    return testcase_report.overview(testcase_report.discover(REPO_ROOT), include_samples)
+    try:
+        return testcase_report.overview(testcase_report.discover(REPO_ROOT), include_samples)
+    except Exception as exc:
+        return {
+            "include_samples": include_samples,
+            "projects": [],
+            "overall": {"name": "Tất cả", "total": 0, "status": [], "bugs": None},
+            "skipped": [{"file": "dashboard", "error": str(exc)}],
+            "error": f"Không đọc được dữ liệu báo cáo: {exc}",
+        }
 
 
 def read_testcases(selected_id: str | None) -> dict:
@@ -128,8 +137,12 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         if path == "/api/overview":
             query = parse_qs(urlparse(self.path).query)
             include = (query.get("samples") or ["1"])[0] != "0"
-            payload = json.dumps(read_overview(include), ensure_ascii=False).encode("utf-8")
-            self.send_response(200)
+            try:
+                payload = json.dumps(read_overview(include), ensure_ascii=False).encode("utf-8")
+                self.send_response(200)
+            except Exception as exc:
+                payload = json.dumps({"error": f"Không đọc được dữ liệu báo cáo: {exc}"}, ensure_ascii=False).encode("utf-8")
+                self.send_response(500)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(payload)))
