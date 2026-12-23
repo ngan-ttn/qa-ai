@@ -28,4 +28,5 @@ Conditional:
 
 - In this repository, root `CLAUDE.md` and `.cursor/rules/` remain the live Cursor/Claude entrypoints.
 - `.agent/rules/` is the portable pack for other AI runtimes or other projects.
+- Slash-command entrypoints for the same work live in `.agent/commands/`, snapshotted from `.cursor/commands/`.
 - When rules change in the live entrypoints, sync this folder deliberately; do not maintain conflicting semantics.

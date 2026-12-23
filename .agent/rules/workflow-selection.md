@@ -8,6 +8,8 @@
 | Requirement already local → analyze → scenarios → test cases | `workflows/testcase-generation` |
 | Existing scenarios/test cases → completeness / consistency / traceability review | `workflows/testcase-quality-review` |
 | Authoritative change + baseline → regression scope tiers | `workflows/regression-analysis` |
+| Authoritative actor journey → executable end-to-end tests | `workflows/e2e-test-generation` |
+| Post-release / post-build smoke subset from the existing confirmed inventory | `workflows/smoke-test-selection` |
 
 ## Boundaries
 
@@ -17,6 +19,8 @@
 - `testcase-generation` does not own coverage review, regression impact, or execution.
 - `testcase-quality-review` does not generate or modify tests; it produces coverage findings only.
 - `regression-analysis` does not generate tests, execute regression, or approve releases.
+- `e2e-test-generation` owns actor-journey / end-to-end test design. It does not invent journeys, replace generic `TC-*` ownership, or execute tests.
+- `smoke-test-selection` selects a smoke subset from existing `TC-*`, `E2E-*`, `UI-*`, and `API-*` IDs. It does not rewrite the testcase suite, invent new smoke expected results, execute smoke, or approve a release.
 - Change Intelligence (when used) plans incremental QA actions (`Reuse` / `Review` / `Regenerate` / `Revalidate` / `Re-execute` / `Blocked`). It does not replace `regression-impact`, does not generate artifacts, and does not approve or execute tests.
 - Preserve workflow stage order. Downstream stages consume validated upstream artifacts rather than reinterpreting the raw source independently.
 - Valid existing upstream artifacts should be reused instead of regenerated when they remain applicable.

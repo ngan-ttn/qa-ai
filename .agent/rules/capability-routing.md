@@ -23,8 +23,10 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 
 ## Constraints
 
-- Use requirement, business-rule, and risk artifacts as upstream evidence when required by the selected capability.
+- Use requirement, business-rule, risk, and Figma/design artifacts as upstream evidence when required by the selected capability.
 - Do not infer implementation behavior from generic testing knowledge.
+- Figma is an authoritative UI source for visible flow, copy, states, layout, and stated visual tokens such as font size and color. Figma does not by itself confirm backend rules, thresholds, persistence, or other non-visual mechanisms.
 - Use specialized API/SQL/UI/E2E capabilities for technical or journey design instead of stretching generic testcase design.
+- Use `smoke-test` to select a post-release smoke subset from the existing inventory rather than rewriting the testcase suite.
 - Do not silently convert optional feedback paths into hard dependencies.
 - For risk analysis, do not invent probabilities, monetary loss, penalties, or thresholds; if no authoritative scoring model exists, use supported qualitative levels or `Not Rated`.

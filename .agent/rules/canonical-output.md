@@ -6,7 +6,7 @@ Canonical templates under `shared/templates/` are mandatory contracts, not optio
 
 Apply `coverage-status.md` for sufficiency semantics (`Covered`, `Weakly Covered`, `Gap`, `Blocked`).
 
-When both a requirement and Figma/design are supplied, list every gap between them in the review. Do not silently choose one source.
+When both a requirement and Figma/design are supplied, list every gap between them in the review. Do not silently choose one source; QC verifies against both documents.
 
 ## Test Cases
 

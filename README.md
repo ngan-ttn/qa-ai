@@ -94,7 +94,7 @@ QA-AI/
 └── .agent/
 ```
 
-`.agent/` is a portable snapshot (`rules/`, `skills/`, `workflows/`, `shared/`) for reuse in other AI runtimes or projects. Root `skills/`, `workflows/`, and `shared/` remain the canonical source of truth in this repository.
+`.agent/` is a portable snapshot (`rules/`, `commands/`, `skills/`, `workflows/`, `shared/`) for reuse in other AI runtimes or projects. Root `skills/`, `workflows/`, and `shared/` remain the canonical source of truth in this repository.
 
 ### `shared/`
 
