@@ -23,6 +23,7 @@ Canonical Markdown
 | `validate_export.py` | Compare canonical source semantics with XLSX/CSV round-trip data and sidecar metadata. |
 | `record_execution.py` | Append execution results to `## Execution History` of a canonical `Test-Cases.md` and export the sibling `Test-Cases.xlsx` again. Keeps a linked BUG ID. |
 | `sync_bugs.py` | Update `## Bug Tracking` (type, priority, status) from Jira for every BUG ID of a canonical `Test-Cases.md` and export the sibling `Test-Cases.xlsx` again. |
+| `validate_acceptance_evidence.py` | Validate that an acceptance-evidence pack lists every defined test case and that Complete rows point to existing evidence files. |
 
 ## Execution History
 

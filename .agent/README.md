@@ -39,7 +39,7 @@ Use `workflows/ticket-intake` (summarized by `rules/ticket-to-tests.md`):
 - **Bug / Defect** → delegates to `bug-verification` (PASS/FAIL/Blocked branches + comment)
 - **New defect to file** → `bug-logging` (draft, review, then one Jira or OpenProject ticket)
 
-For revision-aware regenerate, also apply `rules/incremental-regeneration.md`. For workspace approval/freshness, apply `rules/workspace-lifecycle.md`. For logging bugs or posting verification comments/status changes, apply `rules/bug-ticket-conventions.md`. For XLSX/CSV export, apply `rules/export-conventions.md`. For e2e journeys use `commands/generate-e2e-tests.md`. For post-release smoke subset selection use `commands/select-smoke-tests.md`.
+For revision-aware regenerate, also apply `rules/incremental-regeneration.md`. For workspace approval/freshness, apply `rules/workspace-lifecycle.md`. For logging bugs or posting verification comments/status changes, apply `rules/bug-ticket-conventions.md`. For XLSX/CSV export, apply `rules/export-conventions.md`. For e2e journeys use `commands/generate-e2e-tests.md`. For post-release smoke subset selection use `commands/select-smoke-tests.md`. For acceptance image/video evidence use `commands/package-acceptance-evidence.md`.
 
 ## Out of Scope
 

@@ -17,5 +17,6 @@ For QA test-design or review work, resolve the task to the canonical skill befor
 - UI/Figma/visual test design → `skills/ui-test-generator/README.md`
 - end-to-end / actor-journey test design → `skills/e2e-test-generator/README.md`
 - post-release smoke subset selection → `skills/smoke-test/README.md`
+- acceptance evidence packaging → `skills/acceptance-evidence/README.md`
 
 Use requirement, business-rule, risk, and Figma/design artifacts as upstream evidence when required by the selected capability. Do not infer implementation behavior from generic testing knowledge. Figma is an authoritative UI source for visible flow, copy, states, layout, and stated visual tokens such as font size and color.

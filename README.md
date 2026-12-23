@@ -104,7 +104,7 @@ Contains reusable assets shared across skills and workflows: standards, template
 
 Contains the canonical QA skill library.
 
-Current baseline: **14 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill, `e2e-test-generator` is the specialized end-to-end skill, and `smoke-test` selects a post-release smoke subset from the existing inventory.
+Current baseline: **15 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill, `e2e-test-generator` is the specialized end-to-end skill, `smoke-test` selects a post-release smoke subset from the existing inventory, and `acceptance-evidence` packages image/video evidence of executed defined test cases.
 
 ```text
 Requirement Understanding
@@ -122,7 +122,8 @@ Quality Assessment
 ├── coverage-reviewer
 ├── regression-impact
 ├── bug-report-reviewer
-└── smoke-test
+├── smoke-test
+└── acceptance-evidence
 
 Technical Validation
 ├── api-test-generator
@@ -145,10 +146,11 @@ workflows/
 ├── testcase-quality-review/
 ├── regression-analysis/
 ├── e2e-test-generation/
-└── smoke-test-selection/
+├── smoke-test-selection/
+└── acceptance-evidence-packaging/
 ```
 
-Current baseline: **8 workflows**.
+Current baseline: **9 workflows**.
 
 ### `scripts/`
 
@@ -223,6 +225,7 @@ The current canonical framework supports reusable definitions and quality gates 
 - API-specific test design;
 - SQL/database validation;
 - UI/Figma visual test design;
+- acceptance evidence packaging for executed defined test cases;
 - testcase quality review;
 - controlled artifact evaluation and benchmarking;
 - deterministic repository validation and export;

@@ -38,6 +38,7 @@ The module defines validation criteria for structured QA artifacts, including:
 - UI Tests
 - E2E Tests
 - Smoke Test Scope
+- Acceptance Evidence
 - Coverage Assessment
 - Regression Impact Analysis
 
@@ -58,6 +59,7 @@ shared/
     ├── UI-Test-Review.md
     ├── E2E-Test-Review.md
     ├── Smoke-Test-Review.md
+    ├── Acceptance-Evidence-Review.md
     ├── Coverage.md
     └── Regression.md
 ```

@@ -10,6 +10,7 @@ The project is currently under active development. The current repository versio
 
 ### Added
 
+- Added `acceptance-evidence` for packaging image and video evidence of executed defined test cases. Added `shared/templates/Acceptance-Evidence.md`, `shared/checklists/Acceptance-Evidence-Review.md`, `workflows/acceptance-evidence-packaging`, `/package-acceptance-evidence`, and `scripts/export/validate_acceptance_evidence.py`. Execution may be grouped by scenario, but every defined test case must still appear with its own evidence row.
 - Added `smoke-test` for post-release smoke subset selection from the existing confirmed inventory. Added `shared/templates/Smoke-Test.md`, `shared/checklists/Smoke-Test-Review.md`, `workflows/smoke-test-selection`, and `/select-smoke-tests`. Smoke reuses current `TC-*` / `E2E-*` / `UI-*` / `API-*` IDs and does not rewrite the testcase suite.
 - Added `e2e-test-generator` for actor-journey / end-to-end test design. Added `shared/templates/E2E-Test.md`, `shared/checklists/E2E-Test-Review.md`, `workflows/e2e-test-generation`, and `/generate-e2e-tests`. Real-project testcase generation now also produces e2e coverage when the source states a multi-step actor journey.
 - Added `ui-test-generator` for Figma/design-based UI and visual test design, including checks for stated font size, color, spacing, layout, and designed states. Added `shared/templates/UI-Test.md` and `shared/checklists/UI-Test-Review.md`.
@@ -27,6 +28,7 @@ The project is currently under active development. The current repository versio
 
 ### Changed
 
+- Acceptance evidence for a defined case is a screenshot or a video. Both are required only when the project explicitly asks for both. Use a video when a still image cannot show the asserted behavior clearly, such as navigation from one screen to another, searching a value, loading, reload, or rapid/timed interaction.
 - Completed repository alignment and canonical ownership review across skills, workflows, knowledge, scripts, and adapters.
 - Standardized regression ownership on `regression-impact`; `regression-analyzer` remains intentionally excluded to avoid overlapping canonical ownership.
 - Validated source-priority, capability-routing, workflow orchestration, missing-input handling, and no-fabrication behavior across supported platform adapters.

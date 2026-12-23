@@ -179,6 +179,7 @@ The output may be consumed by:
 
 - `regression-impact` as coverage evidence;
 - `smoke-test` when a post-release smoke subset must be selected from reviewed coverage;
+- `acceptance-evidence` when executed defined cases must be packaged with image/video evidence;
 - `scenario-generator` when scenario gaps/weak coverage require remediation;
 - `testcase-generator` when testcase gaps/weak coverage require remediation;
 - `api-test-generator`, `sql-validation`, `ui-test-generator`, `e2e-test-generator`, or `test-data-generator` when specialized gaps are identified;

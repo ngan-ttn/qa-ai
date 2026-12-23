@@ -29,4 +29,5 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 - do not duplicate generic and specialized technical capability logic;
 - use API/SQL/UI/E2E-specific skills for specialized technical or journey test design;
 - use `smoke-test` to select a post-release smoke subset from the existing inventory rather than rewriting the testcase suite;
+- use `acceptance-evidence` to package image/video evidence of executed defined test cases; a case needs a screenshot or a video; scenario grouping does not drop defined cases;
 - use deterministic validators under `scripts/` when repository artifacts are changed.

@@ -16,6 +16,7 @@ Examples of workflows include:
 - Regression impact analysis
 - End-to-end / actor-journey test generation
 - Post-release smoke subset selection from an existing suite
+- Acceptance evidence packaging for executed defined test cases
 
 Workflows define orchestration. They do not own the internal capability logic of skills or the detailed content of shared resources.
 
@@ -269,6 +270,7 @@ Current workflows:
 | `regression-analysis` | Analyze regression impact and determine regression scope from validated QA artifacts |
 | `e2e-test-generation` | Generate executable end-to-end tests from an authoritative actor journey |
 | `smoke-test-selection` | Select a post-release smoke subset from the existing confirmed test inventory |
+| `acceptance-evidence-packaging` | Package image/video evidence for executed defined test cases |
 
 These workflows may be executed independently when their required inputs are already available or composed as part of a broader QA-AI execution path.
 

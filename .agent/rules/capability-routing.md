@@ -20,6 +20,7 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 | UI/Figma/visual test design | `ui-test-generator` |
 | End-to-end / actor-journey test design | `e2e-test-generator` |
 | Post-release smoke subset selection | `smoke-test` |
+| Acceptance evidence packaging | `acceptance-evidence` |
 
 ## Constraints
 
@@ -28,5 +29,6 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 - Figma is an authoritative UI source for visible flow, copy, states, layout, and stated visual tokens such as font size and color. Figma does not by itself confirm backend rules, thresholds, persistence, or other non-visual mechanisms.
 - Use specialized API/SQL/UI/E2E capabilities for technical or journey design instead of stretching generic testcase design.
 - Use `smoke-test` to select a post-release smoke subset from the existing inventory rather than rewriting the testcase suite.
+- Use `acceptance-evidence` to package image/video evidence of executed defined test cases. A case needs a screenshot or a video. Scenario grouping is allowed; every defined case must still appear.
 - Do not silently convert optional feedback paths into hard dependencies.
 - For risk analysis, do not invent probabilities, monetary loss, penalties, or thresholds; if no authoritative scoring model exists, use supported qualitative levels or `Not Rated`.

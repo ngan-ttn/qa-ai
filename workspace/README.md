@@ -113,6 +113,12 @@ Important rules:
 - stale Test Cases are blocked by default and require an explicit audited override;
 - defect references link execution evidence but do not redefine external defect lifecycle.
 
+When a project requires image or video evidence for acceptance, package that evidence with `workflows/acceptance-evidence-packaging`. A case needs a screenshot or a video; use video when a still cannot show the asserted behavior clearly. Execution may be grouped by scenario, but the pack must still list every defined test case. Validate the pack with:
+
+```bash
+python scripts/export/validate_acceptance_evidence.py <Acceptance-Evidence.md> --testcases <Test-Cases.md>
+```
+
 ---
 
 ## Freshness

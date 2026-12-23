@@ -45,6 +45,17 @@ Follow `shared/templates/Smoke-Test.md`:
 - do not rewrite the testcase suite or invent new smoke expected results;
 - do not select smoke scope by percentage or target count.
 
+## Acceptance Evidence
+
+Follow `shared/templates/Acceptance-Evidence.md`:
+
+- evidence inventory is **one** canonical Markdown table with one row per defined test case;
+- reuse current `TC-*`, `E2E-*`, `UI-*`, or `API-*` IDs;
+- execution may be grouped by scenario, but every defined case must still appear;
+- a case needs a screenshot or a video; use video when a still cannot show the asserted behavior clearly;
+- do not fabricate screenshots, videos, or file paths;
+- do not treat smoke scope or a scenario sample as full acceptance coverage.
+
 ## Business Rules and Scenarios
 
 - Business rule inventory follows `shared/templates/Business-Rule.md` table columns.

@@ -4,7 +4,7 @@
 
 The `skills` module defines reusable, platform-independent QA capabilities for QA-AI. Each skill owns one primary capability, exposes explicit input/output contracts, and composes with other skills without embedding workflow orchestration.
 
-The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills. `ui-test-generator` is an additional specialized skill for Figma/design-based UI and visual test design. `e2e-test-generator` is an additional specialized skill for actor-journey / end-to-end test design. `smoke-test` is an additional specialized skill for selecting a post-release smoke subset from the existing test inventory.
+The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills. `ui-test-generator` is an additional specialized skill for Figma/design-based UI and visual test design. `e2e-test-generator` is an additional specialized skill for actor-journey / end-to-end test design. `smoke-test` is an additional specialized skill for selecting a post-release smoke subset from the existing test inventory. `acceptance-evidence` is an additional specialized skill for packaging image and video evidence of executed defined test cases.
 
 ---
 
@@ -23,6 +23,7 @@ The frozen target baseline contains six Phase 4 foundation skills plus five Phas
 | Quality Assessment | `regression-impact` | Phase 4 | Structured Regression Impact Analysis |
 | Quality Assessment | `bug-report-reviewer` | Phase 11 | Structured Bug Report Review |
 | Quality Assessment | `smoke-test` | Extension | Structured Smoke Test Scope |
+| Quality Assessment | `acceptance-evidence` | Extension | Structured Acceptance Evidence Pack |
 | Technical Validation | `api-test-generator` | Phase 11 | Structured API Test Model |
 | Technical Validation | `sql-validation` | Phase 11 | Structured SQL Validation Model |
 | Technical Validation | `ui-test-generator` | Extension | Structured UI Test Model |
@@ -49,7 +50,8 @@ Quality Assessment
 ├── coverage-reviewer
 ├── regression-impact
 ├── bug-report-reviewer
-└── smoke-test
+├── smoke-test
+└── acceptance-evidence
 
 Technical Validation
 ├── api-test-generator
@@ -127,6 +129,7 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `regression-impact` | Change delta, affected areas, regression scope, priority | Test generation, execution planning |
 | `bug-report-reviewer` | Bug-report completeness, reproducibility, evidence, actionability | Defect lifecycle ownership, proving/fixing defects |
 | `smoke-test` | Post-release smoke subset selection from the existing confirmed test inventory | Rewriting the testcase suite, inventing critical functions, test execution |
+| `acceptance-evidence` | Image/video evidence packaging for executed defined test cases, including scenario-grouped capture | Rewriting the testcase suite, fabricating evidence, treating a scenario subset as full coverage, acceptance approval |
 
 ### Technical Validation
 
@@ -156,6 +159,7 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `regression-impact` | Structured Regression Impact Analysis | regression decision-making and conditional regeneration |
 | `bug-report-reviewer` | Structured Bug Report Review | reporter/triage quality workflow |
 | `smoke-test` | Structured Smoke Test Scope | post-release smoke execution decisions and conditional coverage remediation |
+| `acceptance-evidence` | Structured Acceptance Evidence Pack | project acceptance review of executed defined cases |
 
 The table describes typical composition, not mandatory execution order.
 

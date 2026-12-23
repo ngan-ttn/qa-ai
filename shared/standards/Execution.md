@@ -153,6 +153,8 @@ Baseline evidence types:
 
 Each evidence record should contain stable identity, type, relative path, and description where useful.
 
+When a project requires image or video evidence for acceptance, evidence is recorded against executed defined test cases. A case needs a screenshot or a video; both are required only when the project explicitly asks for both. Use a screenshot when a still can show the asserted result. Use a video when a still cannot show the asserted behavior clearly, such as navigation from one screen to another, searching a value, loading, reload, or rapid/timed interaction. Execution may be grouped by scenario, and one scenario capture may be referenced by every case that scenario actually executed. Completeness is still counted at defined test-case ID level: every defined case must appear, and a scenario subset is not full acceptance coverage. Missing execution or missing evidence remains explicit. The packaging contract is owned by `skills/acceptance-evidence` and `shared/templates/Acceptance-Evidence.md`.
+
 ---
 
 ## Freshness Guard

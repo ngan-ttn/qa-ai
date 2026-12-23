@@ -20,6 +20,7 @@ Each template provides a standardized document structure that can be adapted to 
 | `UI-Test.md` | Create executable UI tests from Figma/design, including visual checks such as font size and color. | Hybrid + executable UI test table |
 | `E2E-Test.md` | Create executable end-to-end tests from authoritative actor journeys. | Hybrid + executable e2e test table |
 | `Smoke-Test.md` | Select a post-release smoke subset from the existing confirmed test inventory. | Hybrid + smoke-scope reference table |
+| `Acceptance-Evidence.md` | Package image/video evidence for executed defined test cases. | Hybrid + evidence inventory table |
 | `Regression.md` | Define regression impact and revalidation scope after change. | Hybrid + regression-impact table |
 | `Bug-Report.md` | Log a defect ticket with the canonical title and body structure. | Section-based |
 | `Knowledge-Article.md` | Structure reusable knowledge articles. | Section-based |
@@ -28,7 +29,7 @@ Each template provides a standardized document structure that can be adapted to 
 
 ## Table-Oriented QA Artifacts
 
-Business Rules, Risk Analysis, Test Scenarios, Test Cases, UI Tests, E2E Tests, Smoke Test Scope, and Regression Analysis represent collections of comparable QA records. Their core inventories therefore use canonical Markdown tables.
+Business Rules, Risk Analysis, Test Scenarios, Test Cases, UI Tests, E2E Tests, Smoke Test Scope, Acceptance Evidence, and Regression Analysis represent collections of comparable QA records. Their core inventories therefore use canonical Markdown tables.
 
 Document-level context remains in surrounding sections when useful. The table is the canonical record representation and should not be replaced by repeated per-item subsections in normal generated output.
 
@@ -58,7 +59,7 @@ Test Scenarios
 Test Cases
 ```
 
-E2E Tests are journey-driven and are produced when an authoritative actor journey is stated. They supplement, rather than replace, feature-level Test Cases. Smoke Test Scope reuses existing executable IDs after a build or release; it does not replace the testcase suite. Regression Analysis is change-driven and consumes an authoritative change delta plus relevant baseline context/coverage. Bug Reports are execution/defect artifacts rather than a mandatory next stage of testcase generation.
+E2E Tests are journey-driven and are produced when an authoritative actor journey is stated. They supplement, rather than replace, feature-level Test Cases. Smoke Test Scope reuses existing executable IDs after a build or release; it does not replace the testcase suite. Acceptance Evidence packages image/video proof of executed defined cases; scenario grouping does not reduce the defined inventory. Regression Analysis is change-driven and consumes an authoritative change delta plus relevant baseline context/coverage. Bug Reports are execution/defect artifacts rather than a mandatory next stage of testcase generation.
 
 Individual templates may also be used independently when their required inputs are available.
 

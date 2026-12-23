@@ -29,6 +29,7 @@ Do not use this workflow when:
 - the primary goal is regression scope from a confirmed change delta (`regression-analysis`);
 - the primary goal is end-to-end journey coverage (`e2e-test-generation`);
 - the primary goal is post-release smoke subset selection (`smoke-test-selection`);
+- the primary goal is acceptance evidence packaging (`acceptance-evidence-packaging`);
 - the user only wants report-quality review with no verification or comment update.
 
 ---
