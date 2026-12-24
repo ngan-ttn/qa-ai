@@ -127,7 +127,7 @@ When more than one report is kept, include the frame, build, or date in the file
 | Scope | Frames, states, and checks in scope. |
 | Verification Results | Maintain the **single canonical verification inventory** in table form. |
 | Console / Network | Console and network errors collected during execution. Supporting evidence only. |
-| Defect Candidates | Observed mismatches that may later be logged. Proposals require evidence and QC approval. Do not file tickets from this section alone. |
+| Defect Candidates | Observed mismatches that may later be logged. Proposals require evidence and QC approval. Do not file tickets from this section alone. When QC asks to log several approved UI defects from the same screen in one run, they share one ticket and the `UI Defects` table. |
 | Requirement / Design Gaps | Every conflict between requirement and design when both sources exist. |
 | Open Questions | Unknown design values and unmeasured properties. |
 | Evidence Notes | Capture method and file locations. Do not invent files. |
@@ -152,6 +152,7 @@ When creating a UI verification report:
 - Require QC approval before treating a proposal as an accepted defect.
 - Do not fabricate evidence.
 - Do not log defects unless asked.
+- When QC asks to log several approved UI defects from the same screen in one run, file one ticket and use the `UI Defects` table.
 
 ---
 

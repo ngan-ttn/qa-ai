@@ -32,6 +32,7 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 - use `ui-design-verifier` to execute a running UI against the design oracle; reuse `UI-*` when an inventory exists, otherwise use `UV-*`; do not invent a default visual tolerance;
 - adapt a new UI verification project through `shared/templates/UI-Project-Profile.md` and `shared/standards/UI-Design-Verification.md`; do not create a project-specific oracle model;
 - use `workflows/ui-design-setup` for initial design setup and `workflows/ui-regression-execution` for approved-suite regression; do not let AI approve a baseline or defect;
+- lock UI runtime roles in `shared/standards/UI-Design-Verification.md`: Markdown is official QA output; JSON is runtime only; DevTools confirms locators; Playwright Test executes; Pixelmatch stores visual evidence; do not use website or DevTools measurements as expected values;
 - use `smoke-test` to select a post-release smoke subset from the existing inventory rather than rewriting the testcase suite;
 - use `acceptance-evidence` to package image/video evidence of executed defined test cases; a case needs a screenshot or a video; scenario grouping does not drop defined cases;
 - use deterministic validators under `scripts/` when repository artifacts are changed.

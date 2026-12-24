@@ -4,7 +4,7 @@
 
 The `ui-regression-execution` workflow reruns an approved UI suite against an approved design baseline.
 
-It orchestrates `skills/ui-design-verifier`. Playwright Test is the deterministic execution engine. Playwright MCP is optional for exploratory interaction. The workflow does not change expected results, invent a visual tolerance, auto-approve defects, or log tickets unless QC asks.
+It orchestrates `skills/ui-design-verifier`. Playwright Test is the deterministic execution engine. Chrome DevTools MCP confirms locators and debugs the running UI. Pixelmatch stores visual evidence. Playwright MCP is optional. The workflow does not change expected results, invent a visual tolerance, mask, or severity, auto-approve defects, or log tickets unless QC asks.
 
 This workflow follows `shared/standards/UI-Design-Verification.md`.
 
@@ -30,11 +30,11 @@ Do not use it to create the first design baseline, rewrite the approved suite, o
 2. approved `Design-Baseline.md`;
 3. UI Project Profile or equivalent website URL, viewport, screen ID, and environment.
 
-If the baseline is not `Approved`, or the website cannot be opened, stop at Blocked.
+If the suite or baseline is not `Approved`, or the website cannot be opened, stop at Blocked.
 
 ### Optional Input
 
-- runtime locator overlay for Playwright Test;
+- runtime locator and action overlay for Playwright Test;
 - project visual tolerance;
 - Playwright MCP exploration notes;
 - request to package acceptance evidence;
@@ -84,11 +84,11 @@ Confirm website URL, viewport, screen ID, environment, suite path, and baseline 
 
 ### Step 4: Launch Playwright
 
-Run Playwright Test through `tools/playwright-ui`. Use Playwright MCP only when exploratory interaction is needed to reach the designed state.
+Confirm locators with Chrome DevTools MCP or another running-UI inspector when needed, then store the mapping in the overlay. Run Playwright Test through `tools/playwright-ui`. Use Playwright MCP only when it is available and exploratory interaction is still needed. Do not use a DevTools measurement as the assertion oracle.
 
 ### Step 5: Execute Approved Tests
 
-Execute every approved `UI-*` row. Do not drop cases. Do not invent locators; if a locator is missing, mark the check Blocked.
+Execute every approved `UI-*` row, including the recorded Test Steps. Playwright Test performs overlay actions after opening the website. Do not drop cases. Do not invent locators or action targets; if a locator is missing, mark the check Blocked.
 
 ### Step 6: Collect DOM, CSS and Geometry
 
@@ -128,7 +128,7 @@ Draft defect proposals only for Fail rows that have evidence. Do not classify a 
 
 ### Step 15: Require QC Approval
 
-Wait for QC approval of defect proposals. Do not file tickets from this step alone.
+Wait for QC approval of defect proposals. Do not file tickets from this step alone. When QC later asks to log several approved UI defects from the same screen in this run, file one ticket with the `UI Defects` table.
 
 ### Step 16: Generate Regression Report
 
@@ -181,4 +181,5 @@ The workflow is complete when:
 - Pass and Fail rows have evidence;
 - screenshot comparison did not become an automatic Fail without a project tolerance;
 - defect proposals were not filed without QC approval;
+- when several QC-approved UI defects from the same screen in this run were logged, they share one ticket and the `UI Defects` table;
 - reported counts reconcile with unique IDs.

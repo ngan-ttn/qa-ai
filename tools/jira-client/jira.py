@@ -253,7 +253,15 @@ def md_to_adf(md: str) -> dict:
             table_rows = []
             # A verification table starts with STT. Jira drops a zero width and ignores the table unless every
             # column has a positive width, so set all four columns. STT stays narrow.
-            stt_widths = {"STT": 48, "Scenario": 340, "Evidence": 180, "Status": 80}
+            stt_widths = {
+                "STT": 48,
+                "Scenario": 340,
+                "Evidence": 180,
+                "Status": 80,
+                "Screen": 100,
+                "Steps/Actual": 280,
+                "Expected": 280,
+            }
             stt = bool(rows) and rows[0] and rows[0][0].strip() == "STT" and len(rows[0]) == 4
             for index, cells in enumerate(rows):
                 cell_type = "tableHeader" if index == 0 else "tableCell"

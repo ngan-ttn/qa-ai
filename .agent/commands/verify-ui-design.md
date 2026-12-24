@@ -8,6 +8,6 @@ Verify a running UI against Figma through the canonical QA-AI `ui-design-verific
 6. Do not invent a default visual tolerance. Treat visual diff as supporting evidence unless the project supplied a tolerance.
 7. Follow `shared/templates/UI-Verification-Report.md` exactly: the verification inventory MUST be one canonical Markdown table under `## Verification Results`.
 8. Mark a check Blocked when the oracle, environment, designed state, or measurement method is missing. Do not fabricate evidence.
-9. Package acceptance evidence only when the project requires it. Do not log defects unless the user asked.
+9. Package acceptance evidence only when the project requires it. Do not log defects unless the user asked. If QC asks to log several approved UI defects from the same screen in one run, file one ticket with `STT | Screen | Steps/Actual | Expected`.
 10. Reconcile reported counts against actual unique IDs/rows before delivery.
 11. Run applicable validators when repository artifacts are written or changed.

@@ -50,7 +50,7 @@ Derived spreadsheet/CSV/import artifacts must follow `Export.md`; exported repre
 
 Execution records under `workspace/.../executions/` must follow `Execution.md`; result history must remain auditable, `Blocked` must not be conflated with `Fail`, and retest attempts must not overwrite prior results.
 
-UI verification against Figma must follow `UI-Design-Verification.md`. A new project adapts by supplying `shared/templates/UI-Project-Profile.md`. When Figma exists, readable Inspect is the design oracle. Initial setup uses `workflows/ui-design-setup`. Repeatable execution uses `workflows/ui-regression-execution` against an approved `Design-Baseline.md`. If Inspect cannot be read, the run stops at `Blocked`.
+UI verification against Figma must follow `UI-Design-Verification.md`. A new project adapts by supplying `shared/templates/UI-Project-Profile.md`. When Figma exists, readable Inspect is the design oracle. Initial setup uses `workflows/ui-design-setup`. Repeatable execution uses `workflows/ui-regression-execution` against an approved `UI-Tests.md` suite and an approved `Design-Baseline.md`. If Inspect cannot be read, the run stops at `Blocked`. Markdown remains the official QA source. JSON is runtime only.
 
 ---
 

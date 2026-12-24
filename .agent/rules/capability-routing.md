@@ -37,6 +37,7 @@ Read the owning `skills/<skill>/README.md` before performing a QA capability. Fo
 - Adapt a new UI verification project through `UI-Project-Profile.md`. Do not create a project-specific oracle model.
 - Use `ui-design-verifier` to execute a running UI against the design oracle. Reuse `UI-*` when an inventory exists, otherwise use `UV-*`. Do not invent a default visual tolerance.
 - Use `ui-design-setup` to prepare the UI suite and baseline, and `ui-regression-execution` to rerun an approved suite. AI must not approve a baseline or defect.
+- Confirm locators with Chrome DevTools MCP or another running-UI inspector, store them in the overlay, execute with Playwright Test, and keep Pixelmatch output as visual evidence.
 - Use `acceptance-evidence` to package image/video evidence of executed defined test cases. A case needs a screenshot or a video. Scenario grouping is allowed; every defined case must still appear.
 - Do not silently convert optional feedback paths into hard dependencies.
 - For risk analysis, do not invent probabilities, monetary loss, penalties, or thresholds; if no authoritative scoring model exists, use supported qualitative levels or `Not Rated`.

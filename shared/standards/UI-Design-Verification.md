@@ -50,6 +50,32 @@ The running UI is never the design oracle.
 
 ---
 
+## Locked Architecture Principles
+
+These principles are mandatory for UI design setup, verification, and regression.
+
+| Principle | Rule |
+|---|---|
+| Canonical artifacts | Markdown is the official QA source. |
+| JSON | JSON serves runtime, mapping, and execution only. |
+| Design oracle | Figma Inspect. |
+| Functional / UI oracle | Approved `UI-Tests.md`. Expected results in that suite stay grounded in Figma Inspect or the Design Inventory produced from Inspect. |
+| Visual comparison oracle | QC-approved baseline screenshot is the expected image for Pixelmatch. It does not replace unread Inspect values. |
+| Locator | Chrome DevTools MCP or another running-UI inspector confirms the element. The overlay stores the mapping for Playwright Test. |
+| Execution | Playwright Test. |
+| Visual evidence | Pixelmatch. |
+| Defect | The Agent proposes. QC decides. |
+| Baseline | Do not update a baseline automatically. |
+| Regression gate | `workflows/ui-regression-execution` runs only when the UI suite and the design baseline are both `Approved`. |
+
+Three rules MUST NOT be violated:
+
+1. CSS or text measured from the website MUST NOT become the expected design value.
+2. A previous DevTools measurement MUST NOT become the oracle for a Playwright assertion.
+3. Do not invent a tolerance, mask, or severity when the project has not defined one.
+
+---
+
 ## Project Adaptation
 
 A new project MUST supply a UI Project Profile. The profile is operational context, not a second QA framework.
@@ -121,13 +147,16 @@ Measure the application with DOM/CSS inspect or an equivalent runtime inspector:
 - computed font, color, spacing, radius, and size;
 - screenshot or visual diff as supporting evidence.
 
-In this repository, `tools/playwright-ui` is the local Playwright runtime. Playwright Test is the deterministic execution engine. Playwright MCP is optional for exploratory interaction. The runtime records observed values only. Another driver may replace it when the same viewport and computed properties can be measured.
+In this repository, `tools/playwright-ui` is the local Playwright runtime. Playwright Test is the deterministic execution engine. Chrome DevTools MCP is the running-UI explorer for locator confirmation, DOM/CSS debug, and designed-state checks. Pixelmatch produces visual-diff evidence. Playwright MCP remains optional and does not replace Playwright Test. The runtime records observed values only. Another driver may replace it when the same viewport and computed properties can be measured.
 
 Runtime roles:
 
 - Figma MCP or another Inspect reader reads the design oracle;
+- Chrome DevTools MCP or another running-UI inspector confirms locators and helps the Agent explore or debug the website;
+- the overlay stores confirmed locator and action mapping for repeatable execution;
 - Playwright Test executes approved checks and collects measurable results;
-- Playwright MCP may help the agent explore or operate the UI;
+- Pixelmatch compares the actual screenshot with the QC-approved baseline screenshot and writes visual evidence;
+- Playwright MCP may help the agent explore or operate the UI when available;
 - the Cursor Agent orchestrates, analyzes mismatches, and drafts defect proposals;
 - QC approves baselines, suites, and defect proposals.
 
@@ -139,7 +168,7 @@ If a Confirmed design value cannot be measured, mark the check `Blocked`.
 
 ### Runtime availability
 
-Figma MCP and Playwright MCP are optional runtime connectors. When Figma MCP is unavailable, another Inspect reader may be used. If Figma exists and Inspect cannot be read, setup and verification stop at `Blocked`. Playwright Test remains the repeatable execution engine when Playwright MCP is unavailable. Missing MCP connectors do not authorize sampling the application as the design oracle.
+Figma MCP, Chrome DevTools MCP, and Playwright MCP are runtime connectors. When Figma MCP is unavailable, another Inspect reader may be used. If Figma exists and Inspect cannot be read, setup and verification stop at `Blocked`. Playwright Test remains the repeatable execution engine when Chrome DevTools MCP or Playwright MCP is unavailable. Missing MCP connectors do not authorize sampling the application as the design oracle. A DevTools dump remains observed evidence.
 
 ---
 
@@ -150,7 +179,11 @@ Figma MCP and Playwright MCP are optional runtime connectors. When Figma MCP is 
 - Reuse `UI-*` when a matching inventory exists.
 - Generate `UI-*` only when the user authorizes the planner.
 - Otherwise verify Confirmed design facts with `UV-*`.
+- Playwright assertions use the approved `UI-*` expected result, not a prior DevTools measurement.
+- Pixelmatch uses the QC-approved baseline screenshot as the expected image.
+- Apply a visual tolerance or mask only when the project defined one.
 - Pass and Fail rows require evidence.
+- Propose a defect only with evidence. Record severity only when the project defined a severity scale.
 - Do not log defects unless the user requests bug logging.
 
 ---

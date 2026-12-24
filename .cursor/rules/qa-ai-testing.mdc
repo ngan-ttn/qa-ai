@@ -19,7 +19,7 @@ For QA test-design or review work, resolve the task to the canonical skill befor
 - running-UI verification against a design oracle → `skills/ui-design-verifier/README.md`; inspect the running UI for observed values and keep Figma Inspect as the visual oracle
 - adapt a new UI verification project through `shared/templates/UI-Project-Profile.md` and `shared/standards/UI-Design-Verification.md`
 - initial UI design setup → `workflows/ui-design-setup`
-- approved UI regression execution → `workflows/ui-regression-execution`; Playwright Test is the deterministic engine; Playwright MCP is optional exploration
+- approved UI regression execution → `workflows/ui-regression-execution`; Playwright Test is the deterministic engine; Chrome DevTools MCP confirms locators and debugs the running UI; Pixelmatch stores visual evidence; Playwright MCP is optional exploration
 - end-to-end / actor-journey test design → `skills/e2e-test-generator/README.md`
 - performance test design → `skills/performance-test-generator/README.md`
 - security test design → `skills/security-test-generator/README.md`

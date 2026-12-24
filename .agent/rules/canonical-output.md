@@ -55,7 +55,12 @@ Follow `shared/templates/UI-Verification-Report.md`:
 - Pass and Fail rows must include evidence;
 - do not invent a default visual tolerance;
 - compare observed running-UI inspect values with Confirmed Figma Inspect values;
-- if Figma exists but Inspect cannot be read, stop affected checks at `Blocked`.
+- if Figma exists but Inspect cannot be read, stop affected checks at `Blocked`;
+- Markdown is the official QA source; JSON is runtime, mapping, and execution only;
+- approved `UI-Tests.md` is the UI assertion oracle; expected values stay grounded in Figma Inspect;
+- a QC-approved baseline screenshot is the expected image for visual comparison and does not replace unread Inspect values;
+- do not use website CSS/text or a prior DevTools measurement as the Playwright oracle;
+- do not invent tolerance, mask, or severity.
 
 ## UI Tests
 

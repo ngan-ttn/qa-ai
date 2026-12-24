@@ -57,6 +57,8 @@ Review whether the bug report contains all required information.
 | Reproduction steps are complete. | MUST |
 | Expected result is documented. | MUST |
 | Actual result is documented. | MUST |
+| When several QC-approved UI defects from the same screen and run are logged together, the body uses one `UI Defects` table with `STT`, `Screen`, `Steps/Actual`, and `Expected`. | MUST |
+| Each `Steps/Actual` and `Expected` cell contains the full information and the corresponding image or video evidence when that evidence exists. | MUST |
 | Environment information is provided where applicable. | SHOULD |
 | Severity is assigned. | MUST |
 | Priority is assigned where applicable. | SHOULD |

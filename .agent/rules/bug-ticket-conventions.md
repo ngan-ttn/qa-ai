@@ -10,6 +10,7 @@ Owner: `workflows/bug-logging`, template `shared/templates/Bug-Report.md`.
 
 - Title format: `[environment][module - screen] - Defect Summary`.
 - Body sections in order: Environment (Build, Browser), Preconditions, Steps to Reproduce, Actual Result (with evidence), Expected Result.
+- Exception: several QC-approved UI defects from the same screen in one run share one ticket. Keep Environment and Preconditions, then one `UI Defects` table with columns `STT | Screen | Steps/Actual | Expected`. `Screen` records the supplied screen name. `Steps/Actual` and `Expected` must include the full information and the corresponding image or video evidence. This table is for logging only.
 - Expected Result comes from a requirement or test case. If none is supplied, record it as a gap or ask; do not invent it.
 - Ticket fields:
   - Reporter: the QC's own tracker account. The display name follows the tracker and project (for example `Ngan Nguyen` or `Ngân Nguyễn`); do not force one spelling.

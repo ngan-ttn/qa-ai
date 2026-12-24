@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { normalizeActions } from "./actions.mjs";
 import { fieldMap, parseTableAfterHeading } from "./markdown-table.mjs";
 
 const UI_HEADERS = [
@@ -27,9 +28,19 @@ export async function loadUiSuite(suitePath) {
     element: row["Element / Component"],
     checkType: row["Check Type"],
     viewportState: row["Viewport / State"],
+    preconditions: row["Preconditions / Setup"],
+    steps: row["Test Steps"],
+    parsedSteps: parseTestSteps(row["Test Steps"]),
     expected: row["Expected Result"],
     traceability: row["Traceability"],
   }));
+}
+
+export function parseTestSteps(text) {
+  return String(text || "")
+    .split(/<br\s*\/?>/i)
+    .map((step) => step.replace(/^\s*\d+\.\s*/, "").trim())
+    .filter(Boolean);
 }
 
 export async function loadBaseline(baselinePath) {
@@ -39,8 +50,21 @@ export async function loadBaseline(baselinePath) {
 }
 
 export async function loadOverlay(overlayPath) {
-  if (!overlayPath) return { locators: {}, properties: {}, visualTolerance: null };
-  return JSON.parse(await readFile(overlayPath, "utf8"));
+  if (!overlayPath) {
+    return {
+      locators: {},
+      properties: {},
+      visualTolerance: null,
+      actions: { shared: [], byCheck: {} },
+    };
+  }
+  const raw = JSON.parse(await readFile(overlayPath, "utf8"));
+  return {
+    locators: raw.locators || {},
+    properties: raw.properties || {},
+    visualTolerance: raw.visualTolerance ?? null,
+    actions: normalizeActions(raw.actions),
+  };
 }
 
 export function resolveMaybe(baseDir, maybePath) {

@@ -114,7 +114,7 @@ Validate the UI Verification Report against `shared/checklists/UI-Verification-R
 
 When the project requires an evidence pack, execute `skills/acceptance-evidence` after the verification results exist. Do not fabricate evidence files.
 
-Do not log a defect unless the user requested `workflows/bug-logging`.
+Do not log a defect unless the user requested `workflows/bug-logging`. When QC asks to log several approved UI defects from the same screen in one run, file one ticket with the `UI Defects` table.
 
 ### Step 6: Validate Workflow Output
 

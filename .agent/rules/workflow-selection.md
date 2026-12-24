@@ -28,7 +28,7 @@
 - `regression-analysis` does not generate tests, execute regression, or approve releases.
 - `e2e-test-generation` owns actor-journey / end-to-end test design. It does not invent journeys, replace generic `TC-*` ownership, or execute tests.
 - `ui-design-setup` reads Figma Inspect, writes the Design Inventory specification, generates the `UI-*` suite, reviews coverage, and waits for QC approval. AI must not mark the baseline `Approved`.
-- `ui-regression-execution` reruns an approved UI suite against an approved baseline with Playwright Test. It does not change expected results or file defects without QC approval.
+- `ui-regression-execution` reruns an approved UI suite against an approved baseline with Playwright Test. It runs only when both are `Approved`. It does not change expected results or file defects without QC approval.
 - `ui-design-verification` loads a UI Project Profile, reads Figma Inspect when the project has Figma, and verifies a running UI against that oracle. It reuses `UI-*` when present, generates UI tests only when authorized, and does not take expected results from the application. If Figma exists but Inspect cannot be read, it stops at Blocked.
 - `smoke-test-selection` selects a smoke subset from existing `TC-*`, `E2E-*`, `UI-*`, and `API-*` IDs. It does not rewrite the testcase suite, invent new smoke expected results, execute smoke, or approve a release.
 - `performance-test-generation` owns performance-test design from a stated objective. It does not invent thresholds or execute load tests.

@@ -60,13 +60,16 @@ Apply this checklist after the UI verification report has been completed.
 | Oracle values come from Figma Inspect, a Design Inventory produced from that Inspect readout, an existing UI expected result, or the owning requirement. When Figma is absent, another supplied design source may be the oracle. | MUST |
 | If Figma exists but Inspect cannot be read, affected checks are Blocked rather than sampled from the running UI. | MUST |
 | The running application is not used as the expected-result source. | MUST |
+| A previous DevTools measurement is not used as the Playwright assertion oracle. | MUST |
 | Unknown design facts are not asserted as Pass/Fail oracles. | MUST |
 | When both a requirement and Figma/design are supplied, the report lists every gap between them. | MUST |
-| A default visual tolerance is not invented when the project does not supply one. | MUST |
+| A default visual tolerance or mask is not invented when the project does not supply one. | MUST |
 | Visual-diff pixels are not treated as an automatic Fail without a project tolerance. | MUST |
+| Severity is recorded only when the project defined a severity scale. | MUST |
 | Oracle values were not changed to make a check pass. | MUST |
-| When regression execution is in scope, the approved baseline is identified and was Approved before execution. | MUST |
+| When regression execution is in scope, the UI suite and baseline are identified and both were Approved before execution. | MUST |
 | Defect proposals exist only for Fail rows with evidence and remain unfiled until QC approval. | MUST |
+| When several QC-approved UI defects from the same screen and run are logged, they share one ticket and the `UI Defects` table. | MUST |
 
 ---
 

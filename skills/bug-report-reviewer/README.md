@@ -73,7 +73,7 @@ The skill must not fabricate evidence that was not supplied.
 
 ### Step 1 — Parse the Report
 
-Identify title, context, environment, preconditions, steps, test data, actual result, expected result, evidence, severity, priority, and references when present.
+Identify title, context, environment, preconditions, steps, test data, actual result, expected result, evidence, severity, priority, and references when present. When the report uses the `UI Defects` table, read the screen from `Screen`, and read steps, actual result, expected result, and evidence from `Steps/Actual` and `Expected`.
 
 ### Step 2 — Review Title and Scope
 
@@ -94,7 +94,7 @@ Flag missing or contradictory information rather than filling it in.
 
 ### Step 4 — Review Expected and Actual Results
 
-Verify that actual behavior is observable and specific, and that expected behavior is supported by a requirement, rule, accepted design, or clearly labeled expectation.
+Verify that actual behavior is observable and specific, and that expected behavior is supported by a requirement, rule, accepted design, or clearly labeled expectation. For a `UI Defects` table, review each `Steps/Actual` and `Expected` cell for complete steps, results, and evidence.
 
 If expected behavior is not authoritative, flag the need for clarification instead of declaring the implementation wrong.
 

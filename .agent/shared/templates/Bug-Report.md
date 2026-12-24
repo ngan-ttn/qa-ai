@@ -62,6 +62,26 @@ Evidence: screenshot / video / file
 ... [specific expected behavior from the requirement or test case]
 ```
 
+### UI Screen Defect Table
+
+Use this body when several QC-approved UI defects come from the same screen in one execution run. Keep Environment and Preconditions. Replace the single Steps / Actual / Expected sections with one table:
+
+```text
+## Environment
+- Build: ...
+- Browser: ...
+
+## Preconditions
+- ...
+
+## UI Defects
+| STT | Screen | Steps/Actual | Expected |
+|---|---|---|---|
+| 1 | Cart | Steps: ...<br>Actual: ...<br>Evidence: screenshot or video | Expected: ...<br>Evidence: screenshot or video when available |
+```
+
+Each `Screen` cell records the supplied screen name for that row. Each `Steps/Actual` cell records the reproduction steps, the observed result, and the evidence for that row. Each `Expected` cell records the approved expected result and the corresponding expected evidence when it exists. Keep each table row on one Markdown line. Use `<br>` inside a cell to separate steps, results, and evidence. Embed a screenshot or video with the tracker image syntax when the evidence file is attached.
+
 ---
 
 ## Section Descriptions
@@ -79,6 +99,7 @@ Evidence: screenshot / video / file
 | Steps to Reproduce | List the minimum ordered steps that produced the failure. |
 | Actual Result | Describe the observed failure and point to the attached image, video, or file evidence. |
 | Expected Result | State the specific expected behavior from the requirement or test case. |
+| UI Defects | One table for several QC-approved UI defects from the same screen and the same run. Columns: `STT`, `Screen`, `Steps/Actual`, `Expected`. |
 
 ---
 
@@ -111,6 +132,7 @@ When documenting defects:
 - Keep reproduction steps clear, concise, and repeatable.
 - Put the failure description and evidence in Actual Result.
 - Write Expected Result from the requirement or test case, and make that expected behavior specific.
+- When the UI Defects table is used, put complete steps, actual result, and evidence in `Steps/Actual`, and put the approved expected result and corresponding evidence in `Expected`.
 - Use objective and professional language.
 - Include only information relevant to understanding and reproducing the issue.
 
@@ -128,12 +150,13 @@ A completed bug report should:
 - Enable others to reproduce the defect consistently.
 - Describe the observed failure and attach image, video, or file evidence.
 - State the specific expected result from the requirement or test case.
+- When several QC-approved UI defects from the same screen and run share one ticket, present them in the `UI Defects` table with full steps, results, and evidence in `Steps/Actual` and `Expected`.
 
 ---
 
 ## Best Practices
 
-- Report one defect per bug report.
+- Report one defect per bug report, except QC-approved UI defects from the same screen and the same run, which share one ticket and the `UI Defects` table.
 - Reproduce the issue before submitting whenever possible.
 - Attach evidence that supports the reported behavior.
 - Update the report when new findings become available.

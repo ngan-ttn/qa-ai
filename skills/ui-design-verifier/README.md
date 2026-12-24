@@ -218,7 +218,7 @@ This skill does not:
 - treat the running application as the design oracle;
 - Fail a check from visual-diff pixels alone without a project tolerance;
 - fabricate evidence files;
-- log defects unless the user requested bug logging;
+- log defects unless the user requested bug logging. When QC asks to log several approved UI defects from the same screen in one run, `bug-logging` files one ticket with the `UI Defects` table;
 - approve release or acceptance.
 
 ---
