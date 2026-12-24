@@ -65,6 +65,7 @@ When Figma is the only available source, treat the visible design as the UI orac
 - Structured Requirement Analysis;
 - Structured Business Rule Model;
 - Structured Risk Analysis;
+- Structured Design Inventory from `ui-design-analyzer`;
 - generic Test Scenario/Test Case models;
 - design tokens, style guides, or component libraries;
 - viewport/breakpoint requirements;
@@ -84,7 +85,9 @@ Identify the design source, screens/frames in scope, viewports, states, and whet
 
 Classify source authority:
 
-- Figma/design is authoritative for visible UI structure, copy, component states, layout, and stated visual tokens;
+- live Figma Inspect, when readable, is authoritative for visible UI structure, copy, component states, layout, and stated visual tokens;
+- a Design Inventory produced from that Inspect readout may be consumed instead of re-reading Figma ad hoc;
+- another supplied design source is authoritative only when Figma is absent;
 - a requirement remains authoritative for business rules, thresholds, persistence, timing, and other non-visual behavior unless the design itself states that behavior;
 - when Figma exists before a detailed requirement, Figma may ground basic UI flow and visual expected results for what it shows;
 - missing visual values remain Unknown. Do not invent font size, color, spacing, or copy from generic UI practice or from a compressed screenshot.
@@ -237,6 +240,7 @@ Figma access, design inspection, and visual measurement tools are runtime capabi
 The output may be consumed by:
 
 - UI-focused QA execution;
+- `ui-design-verifier` when executing UI checks against a running UI;
 - `coverage-reviewer` when reviewing UI/design coverage;
 - `testcase-generator` when generic cases need a design reference;
 - `regression-impact` as existing UI coverage evidence;

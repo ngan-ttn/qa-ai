@@ -18,6 +18,45 @@ Follow `shared/templates/TestCase.md`:
 - ordered steps stay inside the `Test Steps` cell using numbered text separated by `<br>`;
 - clarification-dependent / Blocked items without an authoritative oracle must not become executable `TC-*` rows.
 
+## Design Inventory
+
+Follow `shared/templates/Design-Inventory.md`:
+
+- design-fact inventory is **one** canonical Markdown table under `## Design Facts`;
+- classification is `Confirmed` or `Unknown`;
+- unread visual values must not be invented from the running application;
+- when Figma Inspect is readable, record Inspect values and node identity;
+- if Figma exists but Inspect cannot be read, keep unread values `Unknown`.
+
+## UI Project Profile
+
+Follow `shared/templates/UI-Project-Profile.md`:
+
+- record Project ID, Figma URL, Inspect Access, Website URL, Viewport, Frame Scope, Screen ID, and Environment;
+- Inspect Access is `Readable` or `Blocked`;
+- do not store secrets;
+- a new project adapts by filling this profile rather than creating a new skill or oracle model.
+
+## Design Baseline
+
+Follow `shared/templates/Design-Baseline.md`:
+
+- record baseline identity, approval status, inventory path/checksum, UI suite path, frame, screen, viewport, and screenshot reference;
+- AI may write `Review` and must not write `Approved`;
+- regression execution requires `Approval Status` = `Approved`.
+
+## UI Verification Report
+
+Follow `shared/templates/UI-Verification-Report.md`:
+
+- verification inventory is **one** canonical Markdown table under `## Verification Results`;
+- reuse `UI-*` when a UI inventory is in scope, otherwise use `UV-*`;
+- status is `Pass`, `Fail`, or `Blocked`;
+- Pass and Fail rows must include evidence;
+- do not invent a default visual tolerance;
+- compare observed running-UI inspect values with Confirmed Figma Inspect values;
+- if Figma exists but Inspect cannot be read, stop affected checks at `Blocked`.
+
 ## UI Tests
 
 Follow `shared/templates/UI-Test.md`:

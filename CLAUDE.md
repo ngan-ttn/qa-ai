@@ -71,7 +71,7 @@ NOT an authoritative executable assertion
 
 ## Capability Routing
 
-Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, SQL validation, UI/Figma visual test design, end-to-end journey test design, performance test design, security test design, post-release smoke subset selection, and acceptance evidence packaging to the corresponding canonical skill under `skills/`.
+Route requirement analysis, rule extraction, risk analysis, scenario generation, testcase generation, test-data design, coverage review, regression impact, bug review, API test design, SQL validation, UI/Figma visual test design, UI/Figma design inspection, running-UI verification against a design oracle, end-to-end journey test design, performance test design, security test design, post-release smoke subset selection, and acceptance evidence packaging to the corresponding canonical skill under `skills/`.
 
 For coordinated multi-artifact work, follow the applicable canonical workflow under `workflows/`.
 
@@ -82,7 +82,11 @@ Canonical templates are mandatory contracts, not optional examples.
 - Coverage Review must apply `Covered`, `Weakly Covered`, `Gap`, and `Blocked` according to `skills/coverage-reviewer/README.md`. A broad/implicit reference is not automatically sufficient for `Covered`, and clarification-dependent behavior without an authoritative oracle is `Blocked`, not a false `Gap`.
 - When both a requirement and Figma/design are supplied, the review must list every gap between them. Do not silently choose one source; QC verifies against both documents.
 - Test Cases must follow `shared/templates/TestCase.md`: the executable `TC-*` inventory is one canonical Markdown table under `## Test Cases`; do not render section-per-testcase blocks or separate per-testcase steps tables.
-- UI Tests must follow `shared/templates/UI-Test.md`: the executable `UI-*` inventory is one canonical Markdown table under `## UI Tests`; visual expected results such as font size and color must come from Figma or another authoritative design source.
+- UI Tests must follow `shared/templates/UI-Test.md`: the executable `UI-*` inventory is one canonical Markdown table under `## UI Tests`; visual expected results such as font size and color must come from Figma Inspect or another authoritative design source when Figma is absent.
+- Design Inventory must follow `shared/templates/Design-Inventory.md`: the design-fact inventory is one canonical Markdown table under `## Design Facts`; unread values remain `Unknown`; do not take tokens from the running application. The Design Inventory is the design specification.
+- Design Baseline must follow `shared/templates/Design-Baseline.md`. AI must not mark a baseline `Approved`.
+- UI design verification must follow `shared/standards/UI-Design-Verification.md`. A project with Figma uses readable Inspect as the design oracle. Adapt a new project through `shared/templates/UI-Project-Profile.md`. Initial setup uses `workflows/ui-design-setup`. Repeatable execution uses `workflows/ui-regression-execution`.
+- UI Verification Report must follow `shared/templates/UI-Verification-Report.md`: the verification inventory is one canonical Markdown table under `## Verification Results`; reuse `UI-*` when a UI inventory is in scope, otherwise use `UV-*`; status is `Pass`, `Fail`, or `Blocked`; do not invent a default visual tolerance.
 - E2E Tests must follow `shared/templates/E2E-Test.md`: the executable `E2E-*` inventory is one canonical Markdown table under `## E2E Tests`; journey steps and outcomes must come from an authoritative actor-journey source.
 - Performance Tests must follow `shared/templates/Performance-Test.md`: the executable `PERF-*` inventory is one canonical Markdown table under `## Performance Tests`; thresholds and workloads must come from an authoritative performance source.
 - Security Tests must follow `shared/templates/Security-Test.md`: the executable `SEC-*` inventory is one canonical Markdown table under `## Security Tests`; controls and roles must come from an authoritative security source; steps must not include exploit procedures.

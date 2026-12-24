@@ -104,7 +104,7 @@ Contains reusable assets shared across skills and workflows: standards, template
 
 Contains the canonical QA skill library.
 
-Current baseline: **17 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma skill, `e2e-test-generator` is the specialized end-to-end skill, `smoke-test` selects a post-release smoke subset from the existing inventory, `acceptance-evidence` packages image/video evidence of executed defined test cases, `performance-test-generator` designs performance tests from stated objectives, and `security-test-generator` designs security tests from stated controls.
+Current baseline: **19 skills**. The original frozen set contains 11 skills; `ui-test-generator` is the specialized UI/Figma test-design skill, `ui-design-analyzer` inspects confirmed design facts, `ui-design-verifier` executes a running UI against that design oracle, `e2e-test-generator` is the specialized end-to-end skill, `smoke-test` selects a post-release smoke subset from the existing inventory, `acceptance-evidence` packages image/video evidence of executed defined test cases, `performance-test-generator` designs performance tests from stated objectives, and `security-test-generator` designs security tests from stated controls.
 
 ```text
 Requirement Understanding
@@ -129,6 +129,8 @@ Technical Validation
 ├── api-test-generator
 ├── sql-validation
 ├── ui-test-generator
+├── ui-design-analyzer
+├── ui-design-verifier
 ├── performance-test-generator
 └── security-test-generator
 ```
@@ -148,6 +150,9 @@ workflows/
 ├── testcase-quality-review/
 ├── regression-analysis/
 ├── e2e-test-generation/
+├── ui-design-setup/
+├── ui-regression-execution/
+├── ui-design-verification/
 ├── smoke-test-selection/
 ├── acceptance-evidence-packaging/
 ├── performance-test-generation/
@@ -155,7 +160,7 @@ workflows/
 └── sql-validation-generation/
 ```
 
-Current baseline: **12 workflows**.
+Current baseline: **15 workflows**.
 
 ### `scripts/`
 
@@ -190,6 +195,8 @@ AGENTS.md          → optional GPT Codex instructions when present
 These files route to `skills/`, `workflows/`, and `shared/`. They do not redefine canonical QA semantics.
 
 For a portable pack that can be copied into another project, use `.agent/` (see `.agent/README.md`).
+
+Running-UI inspect uses a runtime adapter. In this repository the local Playwright adapter is `tools/playwright-ui`. Playwright Test executes an approved UI suite. Playwright MCP is optional for exploration. Figma MCP is the design reader when available. Canonical skills remain independent of those connectors. If Figma exists and Inspect cannot be read, setup and verification stop at `Blocked`.
 
 ---
 
@@ -230,6 +237,10 @@ The current canonical framework supports reusable definitions and quality gates 
 - API-specific test design;
 - SQL/database validation from stated persistence outcomes;
 - UI/Figma visual test design;
+- UI/Figma design inspection through Figma Inspect;
+- running-UI verification against a Figma Inspect design oracle, adapted per project through a UI Project Profile;
+- UI design setup with QC approval of the suite and design baseline;
+- UI regression execution of an approved suite through Playwright Test;
 - performance-test design from stated objectives;
 - security-test design from stated controls;
 - acceptance evidence packaging for executed defined test cases;

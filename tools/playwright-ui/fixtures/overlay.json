@@ -1,0 +1,11 @@
+{
+  "locators": {
+    "UI-001": "#apply",
+    "UI-002": "#cartView h1"
+  },
+  "properties": {
+    "UI-001": "text",
+    "UI-002": "text"
+  },
+  "visualTolerance": null
+}

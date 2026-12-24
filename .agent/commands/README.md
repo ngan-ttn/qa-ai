@@ -13,6 +13,9 @@ Each command routes to a canonical workflow or skill. It does not redefine QA se
 | `generate-testcases.md` | `workflows/testcase-generation` |
 | `analyze-requirement.md` | `requirement-analyzer` / related understanding skills |
 | `generate-ui-tests.md` | `ui-test-generator` |
+| `setup-ui-design.md` | `workflows/ui-design-setup` |
+| `run-ui-regression.md` | `workflows/ui-regression-execution` |
+| `verify-ui-design.md` | `workflows/ui-design-verification` |
 | `generate-e2e-tests.md` | `workflows/e2e-test-generation` |
 | `review-testcases.md` | `workflows/testcase-quality-review` |
 | `analyze-regression.md` | `workflows/regression-analysis` |

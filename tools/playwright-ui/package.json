@@ -1,0 +1,19 @@
+{
+  "name": "qa-ai-playwright-ui",
+  "private": true,
+  "type": "module",
+  "description": "Runtime Playwright adapter for inspecting a running UI. Not a canonical QA-AI skill.",
+  "scripts": {
+    "setup": "playwright install chromium",
+    "inspect": "node inspect.mjs",
+    "regress": "node run-regression.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

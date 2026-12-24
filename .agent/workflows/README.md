@@ -15,6 +15,9 @@ Examples of workflows include:
 - Testcase quality review
 - Regression impact analysis
 - End-to-end / actor-journey test generation
+- UI design inspection and running-UI verification against Figma
+- UI design setup with QC-approved baseline
+- UI regression execution of an approved suite
 - Post-release smoke subset selection from an existing suite
 - Acceptance evidence packaging for executed defined test cases
 - Performance-test generation from a stated performance objective
@@ -272,6 +275,9 @@ Current workflows:
 | `testcase-quality-review` | Evaluate completeness, consistency, and traceability of structured test cases |
 | `regression-analysis` | Analyze regression impact and determine regression scope from validated QA artifacts |
 | `e2e-test-generation` | Generate executable end-to-end tests from an authoritative actor journey |
+| `ui-design-setup` | Read Figma Inspect, write the Design Inventory specification, generate the UI suite, review coverage, and stop for QC approval of the baseline |
+| `ui-regression-execution` | Rerun an approved UI suite against an approved design baseline with Playwright Test |
+| `ui-design-verification` | Read Figma Inspect, adapt through a UI Project Profile, and verify a running UI against that oracle |
 | `smoke-test-selection` | Select a post-release smoke subset from the existing confirmed test inventory |
 | `acceptance-evidence-packaging` | Package image/video evidence for executed defined test cases |
 | `performance-test-generation` | Generate executable performance tests from a stated performance objective |

@@ -31,6 +31,7 @@ These standards exist to:
 | `Export.md` | Defines canonical-source preservation, normalized export models, XLSX/CSV rendering, provenance, freshness, profiles, and export-integrity validation. |
 | `Execution.md` | Defines execution runs/results, canonical statuses, lifecycle, provenance, blockers, defect linkage, retest history, current disposition, and summary reconciliation. |
 | `Change-Intelligence.md` | Defines change-set, impact, and incremental QA planning contracts for change-driven QA work. |
+| `UI-Design-Verification.md` | Defines the canonical Figma Inspect architecture, project adaptation profile, and design-versus-UI comparison rules. |
 
 ---
 
@@ -48,6 +49,8 @@ Operational project artifacts under `workspace/` must additionally follow `Works
 Derived spreadsheet/CSV/import artifacts must follow `Export.md`; exported representations do not become canonical merely because they are easier to execute or import.
 
 Execution records under `workspace/.../executions/` must follow `Execution.md`; result history must remain auditable, `Blocked` must not be conflated with `Fail`, and retest attempts must not overwrite prior results.
+
+UI verification against Figma must follow `UI-Design-Verification.md`. A new project adapts by supplying `shared/templates/UI-Project-Profile.md`. When Figma exists, readable Inspect is the design oracle. Initial setup uses `workflows/ui-design-setup`. Repeatable execution uses `workflows/ui-regression-execution` against an approved `Design-Baseline.md`. If Inspect cannot be read, the run stops at `Blocked`.
 
 ---
 

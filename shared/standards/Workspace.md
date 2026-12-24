@@ -2,7 +2,7 @@
 
 > Version: 1.2.0  
 > Status: Draft  
-> Last Updated: 2026-08-21
+> Last Updated: 2026-12-24
 
 ## Purpose
 
@@ -39,6 +39,8 @@ workspace/
 ```
 
 `workspace/projects/<project-id>/features/<feature-id>/` is the canonical project/feature source of truth. `workspace/current/` is an optional working convenience layer and MUST NOT become the authoritative long-term artifact store.
+
+When UI verification is in scope, store Figma URL snapshots and `UI-Project-Profile.md` under `source/supporting/`. Store `Design-Inventory.md`, `UI-Tests.md`, `Design-Baseline.md`, and `UI-Verification-Report.md` under `artifacts/`. Project-specific folder names MAY differ; source authority MUST follow `UI-Design-Verification.md`. AI MUST NOT mark a design baseline `Approved`.
 
 `artifacts/` contains canonical QA-AI artifacts. `exports/` contains derived operational representations. `executions/` contains Phase 18 structured execution evidence governed by `Execution.md`. An export MUST NOT become a canonical artifact baseline merely because it is edited, executed, or imported elsewhere.
 

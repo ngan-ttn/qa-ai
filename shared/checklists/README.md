@@ -36,6 +36,7 @@ The module defines validation criteria for structured QA artifacts, including:
 - Test Scenarios
 - Test Cases
 - UI Tests
+- UI Verification
 - E2E Tests
 - Performance Tests
 - Security Tests
@@ -60,6 +61,7 @@ shared/
     ├── Scenario.md
     ├── Testcase.md
     ├── UI-Test-Review.md
+    ├── UI-Verification-Review.md
     ├── E2E-Test-Review.md
     ├── Performance-Test-Review.md
     ├── Security-Test-Review.md

@@ -44,6 +44,11 @@ build/
 dist/
 *.egg-info/
 
+# Node / Playwright runtime adapter
+node_modules/
+tools/playwright-ui/test-results/
+tools/playwright-ui/playwright-report/
+
 # QA-AI generated runtime artifacts
 output/
 

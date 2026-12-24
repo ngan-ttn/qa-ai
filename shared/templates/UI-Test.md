@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This template provides a structured approach for creating executable UI tests from Figma, design specifications, mockups, and other authoritative UI sources.
+This template provides a structured approach for creating executable UI tests from Figma Inspect, design specifications, mockups, and other authoritative UI sources.
 
 Its purpose is to define **how visible interface behavior and visual properties should be verified**, including cases where design exists before a detailed requirement.
 
@@ -12,7 +12,7 @@ Its purpose is to define **how visible interface behavior and visual properties 
 
 Use this template when:
 
-- Writing UI tests from Figma frames, components, or design tokens.
+- Writing UI tests from Figma Inspect frames, components, or design tokens.
 - Checking visual properties such as font size, color, spacing, radius, or layout.
 - Covering designed screens, states, copy, and responsive variants.
 - Expanding generic functional cases with design-specific UI assertions.
@@ -130,7 +130,7 @@ Use one primary check type per row whenever practical. Do not combine unrelated 
 When creating UI tests:
 
 - Verify one logical UI objective per test whenever practical.
-- Trace every executable row to a Figma frame, design token, or other authoritative UI source.
+- Trace every executable row to a Figma Inspect node, design token, Design Inventory fact, or other authoritative UI source.
 - Use exact design values for font size, color, spacing, and similar properties when those values are confirmed.
 - Keep basic flow tests at the design's visible abstraction level when no detailed requirement exists.
 - Do not invent visual tokens from screenshots, generic UI kits, or implementation guesses.

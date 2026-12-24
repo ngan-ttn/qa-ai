@@ -18,6 +18,10 @@ Each template provides a standardized document structure that can be adapted to 
 | `Scenario.md` | Define high-level test scenarios covering functional and business behaviors. | Hybrid + scenario inventory table |
 | `TestCase.md` | Create detailed and executable test cases for validation. | Hybrid + executable testcase table |
 | `UI-Test.md` | Create executable UI tests from Figma/design, including visual checks such as font size and color. | Hybrid + executable UI test table |
+| `UI-Project-Profile.md` | Record project-specific Figma, Inspect, website, screen, viewport, frame, and environment inputs. | Section-based with required-input table |
+| `Design-Inventory.md` | Record confirmed design facts from Figma Inspect or another design source. This inventory is the design specification. | Hybrid + design-fact table |
+| `Design-Baseline.md` | Record the QC-approved design baseline for UI regression execution. | Section-based with baseline-input table |
+| `UI-Verification-Report.md` | Record Pass/Fail/Blocked results of a running UI against a design oracle. | Hybrid + verification-result table |
 | `E2E-Test.md` | Create executable end-to-end tests from authoritative actor journeys. | Hybrid + executable e2e test table |
 | `Smoke-Test.md` | Select a post-release smoke subset from the existing confirmed test inventory. | Hybrid + smoke-scope reference table |
 | `Performance-Test.md` | Create executable performance tests from stated SLAs and performance objectives. | Hybrid + executable performance test table |
@@ -32,7 +36,7 @@ Each template provides a standardized document structure that can be adapted to 
 
 ## Table-Oriented QA Artifacts
 
-Business Rules, Risk Analysis, Test Scenarios, Test Cases, UI Tests, E2E Tests, Performance Tests, Security Tests, SQL Validations, Smoke Test Scope, Acceptance Evidence, and Regression Analysis represent collections of comparable QA records. Their core inventories therefore use canonical Markdown tables.
+Business Rules, Risk Analysis, Test Scenarios, Test Cases, UI Tests, Design Inventory, UI Verification Report, E2E Tests, Performance Tests, Security Tests, SQL Validations, Smoke Test Scope, Acceptance Evidence, and Regression Analysis represent collections of comparable QA records. Their core inventories therefore use canonical Markdown tables.
 
 Document-level context remains in surrounding sections when useful. The table is the canonical record representation and should not be replaced by repeated per-item subsections in normal generated output.
 

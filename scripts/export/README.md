@@ -24,6 +24,7 @@ Canonical Markdown
 | `record_execution.py` | Append execution results to `## Execution History` of a canonical `Test-Cases.md` and export the sibling `Test-Cases.xlsx` again. Keeps a linked BUG ID. |
 | `sync_bugs.py` | Update `## Bug Tracking` (type, priority, status) from Jira for every BUG ID of a canonical `Test-Cases.md` and export the sibling `Test-Cases.xlsx` again. |
 | `validate_acceptance_evidence.py` | Validate that an acceptance-evidence pack lists every defined test case and that Complete rows point to existing evidence files. |
+| `validate_ui_verification.py` | Validate UI Project Profile, Design Inventory, Design Baseline, and UI Verification Report canonical tables, IDs, classifications, approval status, and Pass/Fail/Blocked status. |
 
 ## Execution History
 

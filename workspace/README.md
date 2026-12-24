@@ -44,6 +44,8 @@ workspace/
 
 `artifacts/` contains canonical QA-AI Markdown artifacts. `exports/` contains derived operational representations and is not a canonical artifact baseline. `executions/` contains structured execution evidence and derived execution summaries.
 
+When a project verifies a running UI against Figma, place `UI-Project-Profile.md` and the Figma URL snapshot under `source/supporting/`. The profile records Figma URL, Inspect access, website URL, screen ID, viewport, frame scope, and environment. Store the approved suite and `Design-Baseline.md` with the other UI artifacts. Skills and workflows stay unchanged.
+
 ---
 
 ## Initialize a Feature Workspace

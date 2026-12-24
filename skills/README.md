@@ -4,7 +4,7 @@
 
 The `skills` module defines reusable, platform-independent QA capabilities for QA-AI. Each skill owns one primary capability, exposes explicit input/output contracts, and composes with other skills without embedding workflow orchestration.
 
-The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills. `ui-test-generator` is an additional specialized skill for Figma/design-based UI and visual test design. `e2e-test-generator` is an additional specialized skill for actor-journey / end-to-end test design. `smoke-test` is an additional specialized skill for selecting a post-release smoke subset from the existing test inventory. `acceptance-evidence` is an additional specialized skill for packaging image and video evidence of executed defined test cases. `performance-test-generator` is an additional specialized skill for performance-test design. `security-test-generator` is an additional specialized skill for security-test design.
+The frozen target baseline contains six Phase 4 foundation skills plus five Phase 11 expansion skills. `ui-test-generator` is an additional specialized skill for Figma/design-based UI and visual test design. `ui-design-analyzer` is an additional specialized skill for reading confirmed design facts from Figma Inspect or another design source. `ui-design-verifier` is an additional specialized skill for executing a running UI against that design oracle. `e2e-test-generator` is an additional specialized skill for actor-journey / end-to-end test design. `smoke-test` is an additional specialized skill for selecting a post-release smoke subset from the existing test inventory. `acceptance-evidence` is an additional specialized skill for packaging image and video evidence of executed defined test cases. `performance-test-generator` is an additional specialized skill for performance-test design. `security-test-generator` is an additional specialized skill for security-test design.
 
 ---
 
@@ -27,6 +27,8 @@ The frozen target baseline contains six Phase 4 foundation skills plus five Phas
 | Technical Validation | `api-test-generator` | Phase 11 | Structured API Test Model |
 | Technical Validation | `sql-validation` | Phase 11 | Structured SQL Validation Model |
 | Technical Validation | `ui-test-generator` | Extension | Structured UI Test Model |
+| Technical Validation | `ui-design-analyzer` | Extension | Structured Design Inventory |
+| Technical Validation | `ui-design-verifier` | Extension | Structured UI Verification Report |
 | Technical Validation | `performance-test-generator` | Extension | Structured Performance Test Model |
 | Technical Validation | `security-test-generator` | Extension | Structured Security Test Model |
 
@@ -59,6 +61,8 @@ Technical Validation
 ├── api-test-generator
 ├── sql-validation
 ├── ui-test-generator
+├── ui-design-analyzer
+├── ui-design-verifier
 ├── performance-test-generator
 └── security-test-generator
 ```
@@ -87,7 +91,7 @@ Requirement-to-test work can form a refinement chain, while review and technical
 
 ### Generic Core vs Technical Specialization
 
-`scenario-generator` and `testcase-generator` own technology-neutral test design. `api-test-generator` owns API-specific expansion; `sql-validation` owns database/SQL verification logic; `ui-test-generator` owns Figma/design-based UI and visual verification; `e2e-test-generator` owns actor-journey / end-to-end verification; `performance-test-generator` owns performance-objective verification; `security-test-generator` owns dedicated security-control verification. Specialized skills must add journey or technical evidence rather than duplicate generic cases unchanged.
+`scenario-generator` and `testcase-generator` own technology-neutral test design. `api-test-generator` owns API-specific expansion; `sql-validation` owns database/SQL verification logic; `ui-test-generator` owns Figma/design-based UI and visual test design; `ui-design-analyzer` owns design-fact inspection; `ui-design-verifier` owns running-UI comparison against the design oracle; `e2e-test-generator` owns actor-journey / end-to-end verification; `performance-test-generator` owns performance-objective verification; `security-test-generator` owns dedicated security-control verification. Specialized skills must add journey or technical evidence rather than duplicate generic cases unchanged.
 
 ### Feedback Is Not a Hard Dependency Cycle
 
@@ -142,6 +146,8 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `api-test-generator` | API-specific test design, contract/protocol/security/reliability assertions | Generic test-design ownership, API implementation |
 | `sql-validation` | QA-oriented database/SQL verification logic | Schema design, DBA work, query optimization |
 | `ui-test-generator` | Figma/design-based UI flow and visual test design, including font size, color, spacing, layout, and designed states | Generic functional testcase ownership, UI implementation, visual-diff execution |
+| `ui-design-analyzer` | Confirmed design-fact inspection from Figma Inspect or another design source | UI test generation, UI execution, visual comparison |
+| `ui-design-verifier` | Running-UI execution and comparison against a design oracle | Rewriting the UI inventory, inventing tokens or tolerances, defect logging |
 | `performance-test-generator` | Performance-test design from stated SLAs, workloads, and metrics | Inventing thresholds, load-test execution, generic functional testcase ownership |
 | `security-test-generator` | Dedicated security-test design from stated controls, roles, and trust boundaries | Inventing controls, exploit procedures, generic functional testcase ownership |
 
@@ -161,6 +167,8 @@ Skills define QA behavior, not ChatGPT/Claude/platform packaging.
 | `api-test-generator` | Structured API Test Model | coverage, test data, SQL validation where persistence is relevant |
 | `sql-validation` | Structured SQL Validation Model | testcases/API tests as optional enrichment, coverage, QA execution |
 | `ui-test-generator` | Structured UI Test Model | coverage, testcases as optional design reference, QA execution |
+| `ui-design-analyzer` | Structured Design Inventory | UI test design, UI verification, coverage |
+| `ui-design-verifier` | Structured UI Verification Report | acceptance evidence, defect review, coverage |
 | `performance-test-generator` | Structured Performance Test Model | coverage, regression evidence, QA execution |
 | `security-test-generator` | Structured Security Test Model | coverage, regression evidence, QA execution |
 | `coverage-reviewer` | Structured Coverage Assessment | regression and conditional remediation paths |
